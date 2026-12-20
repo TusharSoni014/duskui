@@ -88,7 +88,8 @@ export function Dock({
     const prevKey = vertical ? "ArrowUp" : "ArrowLeft";
     const nextKey = vertical ? "ArrowDown" : "ArrowRight";
     if (![prevKey, nextKey, "Home", "End"].includes(event.key)) return;
-    const targets = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("[data-dock-target]"));
+    const targets = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("[data-dock-target]"))
+      .filter((item) => item.getClientRects().length && !item.matches(":disabled, [aria-disabled=true]"));
     const index = targets.indexOf(document.activeElement as HTMLElement);
     if (index === -1) return;
     event.preventDefault();
@@ -110,8 +111,8 @@ export function Dock({
         data-slot="dock"
         data-position={position}
         className={cn(
-          "relative inline-flex rounded-2xl border border-white/10 bg-background/90 shadow-lg",
-          "supports-[backdrop-filter]:bg-background/70 supports-[backdrop-filter]:backdrop-blur-md",
+          "relative inline-flex rounded-2xl border border-border bg-card shadow-md",
+          "supports-[backdrop-filter]:bg-card/85 supports-[backdrop-filter]:backdrop-blur-md",
           className
         )}
         style={{ ...(vertical ? { width: iconSize + pad * 2 } : { height: iconSize + pad * 2 }), ...style }}
@@ -134,6 +135,7 @@ export function Dock({
               if (!magnify || event.pointerType !== "mouse") return;
               pointer.set(vertical ? event.clientY : event.clientX);
             }}
+            onPointerCancel={() => pointer.set(Infinity)}
             onPointerLeave={() => pointer.set(Infinity)}
             onKeyDown={handleKeyDown}
           >
@@ -234,7 +236,7 @@ export function DockItem({
             exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.1 } }}
             transition={{ duration: 0.15, ease: "easeOut" }}
             className={cn(
-              "pointer-events-none absolute z-10 rounded-md border border-white/10 bg-popover px-2 py-1 text-xs font-medium whitespace-nowrap text-popover-foreground",
+              "pointer-events-none absolute z-10 rounded-md border border-border bg-popover px-2 py-1 text-xs font-medium whitespace-nowrap text-popover-foreground",
               "shadow-md",
               labelPlacement[position]
             )}
@@ -251,11 +253,11 @@ export function DockItem({
         {...(Comp === "button" ? { type: "button" } : {})}
         {...(href && !asChild ? { href } : {})}
         className={cn(
-          "flex size-full items-center justify-center rounded-[28%] border border-white/10 bg-white/[0.06] text-foreground outline-none",
-          "transition-colors duration-150 hover:border-white/20 hover:bg-white/10",
+          "flex size-full items-center justify-center rounded-[28%] border border-border bg-foreground/[0.045] text-foreground outline-none",
+          "transition-colors duration-150 hover:border-primary/40 hover:bg-foreground/10",
           "focus-visible:ring-[3px] focus-visible:ring-ring/60",
           "[&_svg]:pointer-events-none [&_svg]:size-[45%] [&_svg]:shrink-0",
-          active && "border-white/20 bg-white/10",
+          active && "border-primary/30 bg-primary/15 text-primary",
           className
         )}
         onPointerEnter={(event: React.PointerEvent<HTMLButtonElement>) => {
@@ -266,6 +268,7 @@ export function DockItem({
           onPointerLeave?.(event);
           setHovered(false);
         }}
+        onPointerCancel={() => setHovered(false)}
         onFocus={(event: React.FocusEvent<HTMLButtonElement>) => {
           onFocus?.(event);
           if (!event.currentTarget.matches(":focus-visible")) return;
@@ -307,7 +310,7 @@ export function DockSeparator({ className, ...props }: React.ComponentProps<"li"
       aria-hidden
       data-slot="dock-separator"
       className={cn(
-        "shrink-0 self-center bg-white/12",
+        "shrink-0 self-center bg-foreground/15",
         vertical ? "mx-1 h-px w-[calc(100%-0.5rem)]" : "my-1 h-[70%] w-px",
         className
       )}

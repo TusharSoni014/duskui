@@ -13,16 +13,16 @@ export default function CustomCursorSprings() {
           key={preset.name}
           spring={preset.spring}
           ringSize={preset.ringSize}
-          className="flex h-56 flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border border-white/10 bg-background"
+          className="flex h-56 flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border border-border bg-background"
         >
-          <p className="text-lg font-semibold text-white">{preset.name}</p>
-          <code className="font-mono text-[11px] text-white/55">
+          <p className="text-lg font-semibold text-foreground">{preset.name}</p>
+          <code className="font-mono text-[11px] text-muted-foreground">
             stiffness {preset.spring.stiffness} · damping {preset.spring.damping}
           </code>
           <button
             type="button"
             data-cursor="hover"
-            className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-white/80"
+            className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-foreground/80"
           >
             Hover me
           </button>

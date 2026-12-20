@@ -6,7 +6,7 @@ export default function SparklesTextColors() {
       <SparklesText as="p" colors={["#facc15", "#fde68a"]} seed={3} className="text-4xl font-semibold text-amber-100">
         Golden hour
       </SparklesText>
-      <SparklesText as="p" colors={["#c4b5fd", "#a5f3fc"]} seed={21} className="text-4xl font-semibold text-white">
+      <SparklesText as="p" colors={["#c4b5fd", "#a5f3fc"]} seed={21} className="text-4xl font-semibold text-foreground">
         Cool tones
       </SparklesText>
     </div>

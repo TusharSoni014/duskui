@@ -12,7 +12,7 @@ export default function SplitTextEffectsDemo() {
       <SplitText as="p" effect="blur" stagger={0.05}>
         Out of focus
       </SplitText>
-      <SplitText as="p" effect="fade" stagger={0.06} className="text-white/70">
+      <SplitText as="p" effect="fade" stagger={0.06} className="text-foreground/70">
         Quiet fade
       </SplitText>
     </div>

@@ -8,7 +8,7 @@ export default function MorphingTextHeadlineDemo() {
         words={["fast", "fluid", "effortless", "yours"]}
         align="start"
         interval={2600}
-        className="text-white/60"
+        className="text-muted-foreground"
       />
     </h2>
   );

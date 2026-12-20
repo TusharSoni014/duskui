@@ -8,7 +8,7 @@ export default function CountdownFlip() {
   const [target] = React.useState(() => Date.now() + 2 * 3_600_000 + 15 * 60_000);
 
   return (
-    <div className="flex w-full flex-col items-center gap-4 rounded-xl border border-white/10 bg-background px-6 py-10">
+    <div className="flex w-full flex-col items-center gap-4 rounded-xl border border-border bg-background px-6 py-10">
       <Countdown
         target={target}
         units={["hours", "minutes", "seconds"]}

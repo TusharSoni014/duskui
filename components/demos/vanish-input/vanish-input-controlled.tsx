@@ -9,7 +9,7 @@ export default function VanishInputControlled() {
   const limit = 60;
 
   return (
-    <div className="flex w-full flex-col items-center gap-3 rounded-xl border border-white/10 bg-background px-6 py-10">
+    <div className="flex w-full flex-col items-center gap-3 rounded-xl border border-border bg-background px-6 py-10">
       <VanishInput
         value={value}
         onValueChange={(v) => setValue(v.slice(0, limit))}
@@ -19,7 +19,7 @@ export default function VanishInputControlled() {
         containerClassName="max-w-md"
        
       />
-      <p className="text-xs tabular-nums text-white/50">
+      <p className="text-xs tabular-nums text-muted-foreground">
         {value.length}/{limit} characters
       </p>
     </div>

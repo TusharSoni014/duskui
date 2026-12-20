@@ -24,8 +24,8 @@ export default function NumberTickerFormatsDemo() {
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-3 last:border-0">
-      <span className="text-sm text-white/50">{label}</span>
+    <div className="flex items-baseline justify-between gap-4 border-b border-border pb-3 last:border-0">
+      <span className="text-sm text-muted-foreground">{label}</span>
       <span className="text-2xl">{children}</span>
     </div>
   );

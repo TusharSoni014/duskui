@@ -18,7 +18,7 @@ export default function ConfettiSideCannons() {
         <Rocket />
         Ship it
       </Button>
-      <p className="text-sm text-white/60">Two cannons from the bottom corners of the screen.</p>
+      <p className="text-sm text-muted-foreground">Two cannons from the bottom corners of the screen.</p>
     </div>
   );
 }

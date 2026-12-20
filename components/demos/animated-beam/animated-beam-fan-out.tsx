@@ -9,7 +9,7 @@ function Service({ ref, label, children }: { ref: React.Ref<HTMLDivElement>; lab
   return (
     <div
       ref={ref}
-      className="relative z-10 flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-card px-3 py-2.5 text-xs text-white/70 [&_svg]:size-5 [&_svg]:text-white/80"
+      className="relative z-10 flex flex-col items-center gap-2 rounded-xl border border-border bg-card px-3 py-2.5 text-xs text-foreground/70 [&_svg]:size-5 [&_svg]:text-foreground/80"
     >
       {children}
       {label}
@@ -34,7 +34,7 @@ export default function AnimatedBeamFanOut() {
     <div ref={containerRef} className="relative flex h-72 w-full max-w-md flex-col items-center justify-between py-6">
       <div
         ref={userRef}
-        className="relative z-10 flex items-center gap-2 rounded-full border border-white/10 bg-card px-4 py-2 text-sm text-white/80"
+        className="relative z-10 flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground/80"
       >
         <User className="size-4" aria-hidden />
         Checkout

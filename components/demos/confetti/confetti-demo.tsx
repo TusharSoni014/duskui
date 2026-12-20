@@ -11,7 +11,7 @@ export default function ConfettiDemo() {
         <PartyPopper />
         Celebrate
       </ConfettiButton>
-      <p className="text-sm text-white/60">The burst starts from the button itself.</p>
+      <p className="text-sm text-muted-foreground">The burst starts from the button itself.</p>
     </div>
   );
 }

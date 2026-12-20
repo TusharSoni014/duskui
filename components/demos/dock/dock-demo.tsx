@@ -20,16 +20,16 @@ export default function DockDemo() {
   const [active, setActive] = React.useState("Browser");
 
   return (
-    <div className="flex h-56 w-full items-end justify-center">
-      {/* Phones get a shorter dock: apps 5–8 hide below sm. */}
-      <Dock aria-label="Applications" className="max-sm:[&_li:nth-child(n+5):nth-child(-n+8)]:hidden">
+    <div className="@container/dock flex h-52 w-full items-center justify-center">
+      {/* Fit the preview pane even when the page itself is wide. */}
+      <Dock aria-label="Applications" iconSize={38} magnification={54} distance={85} className="@max-[505px]/dock:[&_li:nth-child(n+5):nth-child(-n+8)]:hidden @max-[320px]/dock:[&_li:nth-child(4)]:hidden">
         {apps.map(({ label, icon: Icon }) => (
           <DockItem key={label} label={label} active={active === label} onClick={() => setActive(label)}>
             <Icon />
           </DockItem>
         ))}
         <DockSeparator />
-        <DockItem label="Trash">
+        <DockItem label="Trash" active={active === "Trash"} onClick={() => setActive("Trash")}>
           <Trash2 />
         </DockItem>
       </Dock>

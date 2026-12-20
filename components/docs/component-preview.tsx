@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "motion/react";
-import { Moon, RotateCcw, Sun } from "lucide-react";
+import { LayoutGroup, motion } from "motion/react";
+import { Code2, Eye, Grid2X2, Moon, RotateCcw, Sun } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -28,30 +28,32 @@ export function ComponentPreview({
   const id = React.useId();
   const [tab, setTab] = React.useState<Tab>("Preview");
   const [light, setLight] = React.useState(false);
+  const [grid, setGrid] = React.useState(true);
   const [replay, setReplay] = React.useState(0);
   const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
 
   const onKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    const next = (tabs.indexOf(tab) + 1) % tabs.length;
+    const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (tabs.indexOf(tab) + 1) % tabs.length;
     setTab(tabs[next]);
     tabRefs.current[next]?.focus();
   };
 
   return (
     <div className={cn("my-7 min-w-0", className)}>
-      <div className="mb-3 flex items-center justify-between border-b border-white/10">
+      <div className="mb-3 flex min-h-10 flex-wrap items-center justify-between gap-1.5">
         <div
           role="tablist"
           aria-label="Preview or code"
-          className="flex"
+          className="flex rounded-xl border bg-card p-1"
           onKeyDown={onKeyDown}
         >
           {tabs.map((t, i) => {
             const active = t === tab;
             return (
               <button
+                type="button"
                 key={t}
                 ref={(el) => {
                   tabRefs.current[i] = el;
@@ -63,19 +65,20 @@ export function ComponentPreview({
                 tabIndex={active ? 0 : -1}
                 onClick={() => setTab(t)}
                 className={cn(
-                  "relative px-3 pb-2.5 pt-1 text-sm font-medium outline-none transition-colors focus-visible:text-white",
-                  active ? "text-white" : "text-white/55 hover:text-white/80",
+                  "relative isolate inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring sm:px-3",
+                  active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >
+                {i === 0 ? <Eye aria-hidden className="hidden size-4 sm:block" /> : <Code2 aria-hidden className="hidden size-4 sm:block" />}
                 {t}
                 {active && (
                   <motion.span
                     layoutId={`${id}-indicator`}
-                    className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-primary"
+                    className="absolute inset-0 -z-10 rounded-lg border border-white/10 bg-white/10 shadow-sm"
                     transition={{
                       type: "spring",
-                      duration: 0.35,
-                      bounce: 0.15,
+                      duration: 0.23,
+                      bounce: 0,
                     }}
                   />
                 )}
@@ -84,7 +87,12 @@ export function ComponentPreview({
           })}
         </div>
         {tab === "Preview" && (
-          <div className="mb-1 flex items-center gap-1">
+          <div className="flex items-center gap-0.5 text-muted-foreground">
+            <Button variant="ghost" size="icon-sm" aria-label="Grid background"
+              aria-pressed={grid} title={grid ? "Hide grid" : "Show grid"}
+              onClick={() => setGrid(!grid)} className="aria-pressed:text-primary">
+              <Grid2X2 />
+            </Button>
             <Button
               variant="ghost"
               size="icon-sm"
@@ -121,10 +129,10 @@ export function ComponentPreview({
           <div
             key={replay}
             data-preview-theme={light ? "light" : "dark"}
-            className="preview-grid relative isolate flex flex-wrap items-center justify-center gap-3 overflow-hidden rounded-2xl border p-3 text-foreground sm:p-8"
+            className={cn("relative isolate flex flex-wrap items-center justify-center gap-3 overflow-hidden rounded-2xl border bg-background p-3 text-foreground sm:p-8", grid && "preview-grid")}
             style={{ minHeight }}
           >
-            {children}
+            <LayoutGroup id={id}>{children}</LayoutGroup>
           </div>
         </React.Activity>
       </div>

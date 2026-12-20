@@ -9,7 +9,7 @@ export default function CountdownCompact() {
   const [ends] = React.useState(() => Date.now() + 5 * 3_600_000 + 33 * 60_000 + 20_000);
 
   return (
-    <div className="flex w-full items-center justify-center rounded-xl border border-white/10 bg-background p-6">
+    <div className="flex w-full items-center justify-center rounded-xl border border-border bg-background p-6">
       <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-full border bg-card px-4 py-2 text-sm">
         <Zap aria-hidden className="size-4 text-muted-foreground" />
         <span className="text-foreground">Spring sale: 40% off annual plans</span>

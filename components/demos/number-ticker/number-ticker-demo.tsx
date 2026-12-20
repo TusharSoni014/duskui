@@ -12,10 +12,10 @@ export default function NumberTickerDemo() {
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="flex flex-col-reverse gap-1 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-6"
+          className="flex flex-col-reverse gap-1 rounded-xl border border-border bg-foreground/[0.03] px-4 py-6"
         >
-          <dt className="text-sm text-white/55">{stat.label}</dt>
-          <dd className="text-4xl font-semibold tracking-tight text-white">{stat.ticker}</dd>
+          <dt className="text-sm text-muted-foreground">{stat.label}</dt>
+          <dd className="text-4xl font-semibold tracking-tight text-foreground">{stat.ticker}</dd>
         </div>
       ))}
     </dl>

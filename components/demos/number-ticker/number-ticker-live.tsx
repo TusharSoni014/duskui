@@ -12,8 +12,8 @@ export default function NumberTickerLiveDemo() {
   const [items, setItems] = React.useState(3);
 
   return (
-    <div className="w-full max-w-xs rounded-xl border border-white/10 bg-white/[0.03] p-5">
-      <p className="text-sm text-white/55">Cart total · {items} items</p>
+    <div className="w-full max-w-xs rounded-xl border border-border bg-foreground/[0.03] p-5">
+      <p className="text-sm text-muted-foreground">Cart total · {items} items</p>
       <NumberTicker
         as="p"
         value={items * PRICE}

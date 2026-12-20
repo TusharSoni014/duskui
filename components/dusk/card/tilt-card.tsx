@@ -86,19 +86,20 @@ export function TiltCard({
       style={{ perspective }}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
+      onPointerCancel={handleLeave}
     >
       <MotionCard
         className={cn(
           // isolation-auto: `isolate` would flatten the 3D scene. Card parts
           // (header, content, footer) keep it 3D so their children can use translateZ.
-          "isolation-auto transform-3d will-change-transform [&>[data-slot]]:transform-3d",
+          "isolation-auto transform-3d motion-safe:group-hover/tilt:will-change-transform [&>[data-slot]]:transform-3d",
           className
         )}
-        style={{ ...style, rotateX, rotateY, scale }}
+        style={reduceMotion ? style : { ...style, rotateX, rotateY, scale }}
         {...props}
       >
         {children}
-        {glare && (
+        {glare && !reduceMotion && (
           <motion.div
             aria-hidden
             className="pointer-events-none absolute inset-0 rounded-[inherit]"

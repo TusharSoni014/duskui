@@ -17,19 +17,19 @@ const notifications = [
 
 function Notification({ icon: Icon, title, body }: (typeof notifications)[number]) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-card p-3">
+    <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3">
       <span
         aria-hidden
-        className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-white/70"
+        className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-foreground/[0.06] text-foreground/70"
       >
         <Icon className="size-4.5" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="flex items-center gap-2 text-sm font-medium text-white">
+        <p className="flex items-center gap-2 text-sm font-medium text-foreground">
           {title}
-          <span className="text-xs font-normal text-white/55">· just now</span>
+          <span className="text-xs font-normal text-muted-foreground">· just now</span>
         </p>
-        <p className="truncate text-sm text-white/55">{body}</p>
+        <p className="truncate text-sm text-muted-foreground">{body}</p>
       </div>
     </div>
   );

@@ -14,7 +14,7 @@ export default function MotionCollapsibleDemo() {
       <MotionCollapsible defaultOpen>
         <MotionCollapsibleTrigger>
           <span className="flex items-center gap-3">
-            <span className="flex size-8 items-center justify-center rounded-lg border border-white/10 text-muted-foreground">
+            <span className="flex size-8 items-center justify-center rounded-lg border border-border text-muted-foreground">
               <Package className="size-4" aria-hidden />
             </span>
             <span className="flex flex-col">

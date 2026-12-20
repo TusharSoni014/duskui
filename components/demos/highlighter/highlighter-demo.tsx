@@ -2,7 +2,7 @@ import { Highlighter } from "@/components/dusk/highlighter/highlighter";
 
 export default function HighlighterDemo() {
   return (
-    <p className="max-w-lg text-center text-xl leading-relaxed text-white/75">
+    <p className="max-w-lg text-center text-xl leading-relaxed text-foreground/75">
       DuskUI components are{" "}
       <Highlighter as="mark" action="highlight">
         free to copy

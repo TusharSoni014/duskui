@@ -5,7 +5,7 @@ import { ExpandableCard, type ExpandableCardItem } from "@/components/dusk/expan
 function Art({ icon: Icon, tone }: { icon: typeof Mountain; tone: string }) {
   return (
     <span className="grid size-full place-items-center" style={{ background: tone }}>
-      <Icon className="size-9 text-white/60" aria-hidden />
+      <Icon className="size-9 text-muted-foreground" aria-hidden />
     </span>
   );
 }

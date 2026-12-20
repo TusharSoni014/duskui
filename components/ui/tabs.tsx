@@ -37,14 +37,14 @@ function Tabs({
 
 const tabsListVariants = cva(
   [
-    "inline-flex w-fit items-center justify-center text-muted-foreground",
+    "inline-flex w-fit max-w-full items-center justify-start overflow-x-auto text-muted-foreground [scrollbar-width:thin] data-[orientation=vertical]:overflow-visible",
     "data-[orientation=vertical]:h-fit data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
   ],
   {
     variants: {
       variant: {
         default:
-          "h-9 rounded-lg bg-muted p-[3px] data-[orientation=vertical]:gap-0.5",
+          "h-9 rounded-xl border bg-muted p-[3px] data-[orientation=vertical]:gap-0.5",
         line: "h-9 gap-1 border-b border-border data-[orientation=vertical]:gap-0.5 data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-s",
       },
     },
@@ -58,7 +58,7 @@ const tabsTriggerVariants = cva(
   [
     "relative inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-transparent px-2.5 py-1 text-sm font-medium text-muted-foreground outline-none select-none",
     "transition-[color,background-color,border-color,box-shadow] duration-150 ease-out motion-reduce:transition-none",
-    "hover:text-foreground data-[state=active]:text-foreground",
+    "hover:text-foreground",
     "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
     "disabled:pointer-events-none disabled:opacity-50",
     "data-[orientation=vertical]:w-full data-[orientation=vertical]:flex-none data-[orientation=vertical]:justify-start",
@@ -69,11 +69,11 @@ const tabsTriggerVariants = cva(
       variant: {
         default: [
           "h-[calc(100%-1px)] data-[orientation=vertical]:h-8",
-          "data-[state=active]:border-white/10 data-[state=active]:bg-background",
+          "data-[state=active]:border-border data-[state=active]:bg-background data-[state=active]:text-primary",
           "data-[state=active]:shadow-sm",
         ],
         line: [
-          "h-full rounded-b-none data-[orientation=vertical]:h-8 data-[orientation=vertical]:rounded-s-none data-[orientation=vertical]:rounded-e-md",
+          "h-full data-[state=active]:text-foreground rounded-b-none data-[orientation=vertical]:h-8 data-[orientation=vertical]:rounded-s-none data-[orientation=vertical]:rounded-e-md",
           // The underline: grows from the center on the active trigger.
           "after:pointer-events-none after:absolute after:inset-x-1.5 after:-bottom-px after:h-0.5 after:rounded-full after:bg-primary",
           "after:scale-x-0 after:transition-[scale] after:duration-200 after:ease-out data-[state=active]:after:scale-x-100",

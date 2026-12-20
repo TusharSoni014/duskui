@@ -19,7 +19,7 @@ export default function FileTreeControlled() {
   return (
     <div className="w-full max-w-sm">
       <div className="mb-2 flex items-center justify-between">
-        <p className="font-mono text-xs text-white/55">{expanded.length} open</p>
+        <p className="font-mono text-xs text-muted-foreground">{expanded.length} open</p>
         <div className="flex gap-1">
           <Button variant="ghost" size="sm" onClick={() => setExpanded(allFolders)}>
             <ChevronsUpDown aria-hidden /> Expand all
@@ -34,7 +34,7 @@ export default function FileTreeControlled() {
         items={projectFiles}
         expanded={expanded}
         onExpandedChange={setExpanded}
-        className="max-h-80 overflow-y-auto rounded-xl border border-white/10 bg-background p-2"
+        className="max-h-80 overflow-y-auto rounded-xl border border-border bg-background p-2"
       />
     </div>
   );

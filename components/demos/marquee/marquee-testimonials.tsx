@@ -23,7 +23,7 @@ function initials(name: string) {
 
 function Review({ name, handle, text }: (typeof reviews)[number]) {
   return (
-    <figure className="w-72 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+    <figure className="w-72 rounded-xl border border-border bg-foreground/[0.03] p-4">
       <div className="flex items-center gap-3">
         <span
           aria-hidden
@@ -32,11 +32,11 @@ function Review({ name, handle, text }: (typeof reviews)[number]) {
           {initials(name)}
         </span>
         <figcaption className="min-w-0">
-          <p className="truncate text-sm font-medium text-white">{name}</p>
-          <p className="truncate text-xs text-white/55">{handle}</p>
+          <p className="truncate text-sm font-medium text-foreground">{name}</p>
+          <p className="truncate text-xs text-muted-foreground">{handle}</p>
         </figcaption>
       </div>
-      <blockquote className="mt-3 text-sm leading-relaxed text-white/70">{text}</blockquote>
+      <blockquote className="mt-3 text-sm leading-relaxed text-foreground/70">{text}</blockquote>
     </figure>
   );
 }

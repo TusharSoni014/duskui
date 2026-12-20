@@ -9,7 +9,7 @@ export default function HyperTextHover() {
         <a
           key={label}
           href="#"
-          className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-sm text-white/80 transition-colors outline-none hover:border-white/20 hover:text-white focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="rounded-lg border border-border bg-foreground/[0.03] px-4 py-2 font-mono text-sm text-foreground/80 transition-colors outline-none hover:border-white/20 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           <HyperText trigger="hover" duration={500}>
             {label}

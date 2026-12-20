@@ -5,6 +5,19 @@ import { useInView, usePageInView, useReducedMotion } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
+// A typing step must never split an emoji, a combining mark or a conjunct.
+const segmenter = typeof Intl.Segmenter === "function"
+  ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
+  : null;
+
+function characters(text: string) {
+  return segmenter
+    ? Array.from(segmenter.segment(text), part => part.segment)
+    : Array.from(text);
+}
+
+const noCharacters: string[] = [];
+
 type TypewriterTag = "span" | "p" | "div" | "strong" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
 export interface TypewriterProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"> {
@@ -93,9 +106,11 @@ export function Typewriter({
   const signature = JSON.stringify(phrases);
   const list = React.useMemo(() => JSON.parse(signature) as string[], [signature]);
 
+  const glyphs = React.useMemo(() => list.map(characters), [list]);
+
   const initial = React.useCallback(
-    (): Step => ({ index: 0, chars: typeFirst ? 0 : (list[0]?.length ?? 0), deleting: false }),
-    [list, typeFirst]
+    (): Step => ({ index: 0, chars: typeFirst ? 0 : (glyphs[0]?.length ?? 0), deleting: false }),
+    [glyphs, typeFirst]
   );
   const [step, setStep] = React.useState<Step>(initial);
   const started = React.useRef(false);
@@ -108,7 +123,7 @@ export function Typewriter({
   }
 
   const count = list.length;
-  const current = list[step.index] ?? "";
+  const current = glyphs[step.index] ?? noCharacters;
   const running = (!startOnView || inView) && pageVisible;
 
   // The typing state machine: one timeout per keystroke, always cleaned up.
@@ -122,9 +137,9 @@ export function Typewriter({
     if (reduceMotion) {
       // No typing: show a finished phrase (the last one when not looping).
       const target = loop ? 0 : count - 1;
-      if (step.index === target && step.chars === list[target].length && !step.deleting) return;
+      if (step.index === target && step.chars === glyphs[target].length && !step.deleting) return;
       delay = 0;
-      next = { index: target, chars: list[target].length, deleting: false };
+      next = { index: target, chars: glyphs[target].length, deleting: false };
     } else if (!running) {
       return;
     } else if (!step.deleting && step.chars < current.length) {
@@ -148,13 +163,13 @@ export function Typewriter({
       setStep(next);
     }, delay);
     return () => clearTimeout(timer);
-  }, [step, list, count, current, running, reduceMotion, loop, pause, startDelay, typeSpeed, deleteSpeed]);
+  }, [step, glyphs, count, current, running, reduceMotion, loop, pause, startDelay, typeSpeed, deleteSpeed]);
 
   const typing = step.chars > 0 && step.chars < current.length;
   const caret = (blink: boolean) =>
     cursor === "none" ? null : (
       <span
-        data-blink={blink || undefined}
+        data-blink={(blink && running && !reduceMotion) || undefined}
         className={cn(
           "dusk-typewriter-caret inline-block rounded-[1px] bg-current align-baseline opacity-80",
           caretShape[cursor],
@@ -163,13 +178,13 @@ export function Typewriter({
       />
     );
 
-  const stack = "[grid-area:1/1] whitespace-pre-wrap";
+  const stack = "[grid-area:1/1] min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]";
 
   return (
     <Comp
       ref={rootRef}
       data-slot="typewriter"
-      className={cn(as === "span" || as === "strong" ? "inline-grid" : "grid", className)}
+      className={cn("max-w-full", as === "span" || as === "strong" ? "inline-grid" : "grid", className)}
       {...props}
     >
       <style href="duskui-typewriter" precedence="duskui">
@@ -188,7 +203,7 @@ export function Typewriter({
       ))}
 
       <span aria-hidden className={stack}>
-        {current.slice(0, step.chars)}
+        {current.slice(0, step.chars).join("")}
         {caret(!typing && !step.deleting)}
       </span>
     </Comp>

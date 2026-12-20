@@ -10,7 +10,7 @@ export default function CountdownComplete() {
   const [launches, setLaunches] = React.useState(0);
 
   return (
-    <div className="flex w-full flex-col items-center gap-5 rounded-xl border border-white/10 bg-background px-6 py-10">
+    <div className="flex w-full flex-col items-center gap-5 rounded-xl border border-border bg-background px-6 py-10">
       <Countdown
         target={target}
         units={["minutes", "seconds"]}
@@ -23,7 +23,7 @@ export default function CountdownComplete() {
           </div>
         }
       />
-      <div className="flex items-center gap-4 text-sm text-white/60">
+      <div className="flex items-center gap-4 text-sm text-muted-foreground">
         <span>onComplete fired {launches}×</span>
         <button
           type="button"

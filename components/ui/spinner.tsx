@@ -30,7 +30,7 @@ export interface SpinnerProps
  *   so the busy state is announced instead of being a silent icon.
  * - A faint track with a rounded arc.
  * - `size`: sm, default, lg, xl. Colored with `currentColor` (use `text-*`).
- * - Under `prefers-reduced-motion` it turns slowly instead of spinning.
+ * - Under `prefers-reduced-motion` the arc stays still.
  * CSS only, so it works in Server Components.
  */
 function Spinner({ className, size, label = "Loading", ...props }: SpinnerProps) {
@@ -45,15 +45,16 @@ function Spinner({ className, size, label = "Loading", ...props }: SpinnerProps)
         viewBox="0 0 24 24"
         fill="none"
         aria-hidden
-        className="size-full animate-spin [animation-duration:0.8s] motion-reduce:[animation-duration:2.4s]"
+        className="size-full motion-safe:animate-spin [animation-duration:0.9s]"
       >
         <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="2.5" className="opacity-20" />
         <path
-          d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5"
+          d="M12 2.5a9.5 9.5 0 0 1 8.23 14.25"
           stroke="currentColor"
           strokeWidth="2.5"
           strokeLinecap="round"
         />
+        <circle cx="3.77" cy="16.75" r="1.25" fill="currentColor" />
       </svg>
       <span className="sr-only">{label}</span>
     </span>

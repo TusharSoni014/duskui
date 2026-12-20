@@ -3,6 +3,17 @@
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
+// A typing step must never split an emoji, a combining mark or a conjunct.
+const segmenter = typeof Intl.Segmenter === "function"
+  ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
+  : null;
+
+function characters(text: string) {
+  return segmenter
+    ? Array.from(segmenter.segment(text), part => part.segment)
+    : Array.from(text);
+}
+
 export function SplitFlap({
   text,
   className,
@@ -19,11 +30,11 @@ export function SplitFlap({
       )}
     >
       <span className="sr-only">{text}</span>
-      {Array.from(text).map((char, i) => (
+      {characters(text).map((char, i) => (
         <span
           key={i}
           aria-hidden
-          className="relative inline-grid h-[1.5em] w-[1.08em] place-items-center rounded-md border border-white/20 bg-zinc-900 text-zinc-100 shadow-md [perspective:150px]"
+          className="relative inline-grid h-[1.5em] w-[1.08em] place-items-center rounded-md border border-white/20 bg-zinc-900 bg-linear-to-b from-white/10 to-transparent text-zinc-100 shadow-md [perspective:150px]"
         >
           <motion.span
             key={char}

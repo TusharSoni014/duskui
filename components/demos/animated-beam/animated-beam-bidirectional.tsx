@@ -13,16 +13,16 @@ export default function AnimatedBeamBidirectional() {
   return (
     <div ref={containerRef} className="relative flex h-56 w-full max-w-md items-center justify-between px-8">
       <div ref={clientRef} className="relative z-10 flex flex-col items-center gap-2">
-        <span className="flex size-14 items-center justify-center rounded-2xl border border-white/10 bg-card text-white/80">
+        <span className="flex size-14 items-center justify-center rounded-2xl border border-border bg-card text-foreground/80">
           <Laptop className="size-6" aria-hidden />
         </span>
-        <span className="text-xs text-white/60">Client</span>
+        <span className="text-xs text-muted-foreground">Client</span>
       </div>
       <div ref={serverRef} className="relative z-10 flex flex-col items-center gap-2">
-        <span className="flex size-14 items-center justify-center rounded-2xl border border-white/10 bg-card text-white/80">
+        <span className="flex size-14 items-center justify-center rounded-2xl border border-border bg-card text-foreground/80">
           <Server className="size-6" aria-hidden />
         </span>
-        <span className="text-xs text-white/60">Server</span>
+        <span className="text-xs text-muted-foreground">Server</span>
       </div>
 
       {/* Request goes over the top, response comes back underneath. */}

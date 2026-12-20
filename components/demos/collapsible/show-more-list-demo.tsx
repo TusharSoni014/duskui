@@ -23,7 +23,7 @@ export default function ShowMoreListDemo() {
         listClassName="divide-y divide-white/5 rounded-xl border"
         renderItem={(item) => (
           <div className="flex items-center gap-3 px-3 py-2.5 text-sm">
-            <span className="rounded-md bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-white/70">{item.version}</span>
+            <span className="rounded-md bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-xs text-foreground/70">{item.version}</span>
             <span className="truncate text-muted-foreground">{item.note}</span>
           </div>
         )}

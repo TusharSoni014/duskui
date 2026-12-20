@@ -4,7 +4,7 @@ import { ExpandableCard, type ExpandableCardItem } from "@/components/dusk/expan
 function Cover({ icon: Icon, tone }: { icon: typeof Disc3; tone: string }) {
   return (
     <span className="grid size-full place-items-center" style={{ background: tone }}>
-      <Icon className="size-1/3 min-h-5 min-w-5 text-white/60" aria-hidden />
+      <Icon className="size-1/3 min-h-5 min-w-5 text-muted-foreground" aria-hidden />
     </span>
   );
 }

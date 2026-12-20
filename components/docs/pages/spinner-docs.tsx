@@ -122,7 +122,7 @@ export function Loading() {
     <>Every spinner and loader is a <Code>role=&quot;status&quot;</Code> live region with visually hidden text, so the loading state is announced instead of being a silent icon.</>,
     <>Pass a specific <Code>label</Code> (&quot;Loading invoices&quot;) when several things can load at once.</>,
     <>Mark the busy container with <Code>aria-busy=&quot;true&quot;</Code> while content loads, and remove the spinner when it&apos;s done.</>,
-    "Under prefers-reduced-motion the Spinner turns slowly and the loaders fade instead of moving, so progress is still visible without motion.",
+    "Under prefers-reduced-motion the Spinner stays still and the loaders fade gently to indicate progress.",
   ],
 };
 

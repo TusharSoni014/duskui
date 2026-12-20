@@ -43,7 +43,7 @@ export default function ConfettiFireworks() {
         <Sparkles />
         Fireworks
       </Button>
-      <p className="text-sm text-white/60">Six 360° bursts at random spots, fired from a click handler.</p>
+      <p className="text-sm text-muted-foreground">Six 360° bursts at random spots, fired from a click handler.</p>
     </div>
   );
 }

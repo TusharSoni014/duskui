@@ -23,15 +23,15 @@ const items: FileTreeItem[] = [
       {
         id: "src/db",
         name: "db",
-        icon: <Database className="size-4 text-white/55" />,
+        icon: <Database className="size-4 text-muted-foreground" />,
         children: [
-          { id: "src/db/schema.sql", name: "schema.sql", badge: status("U", "text-white/50") },
+          { id: "src/db/schema.sql", name: "schema.sql", badge: status("U", "text-muted-foreground") },
           { id: "src/db/seed.ts", name: "seed.ts" },
         ],
       },
     ],
   },
-  { id: "secrets", name: "secrets.enc", icon: <Lock className="size-4 text-white/55" />, disabled: true },
+  { id: "secrets", name: "secrets.enc", icon: <Lock className="size-4 text-muted-foreground" />, disabled: true },
   { id: "tsconfig.json", name: "tsconfig.json" },
 ];
 
@@ -44,7 +44,7 @@ export default function FileTreeBadges() {
       defaultSelected="src/auth.ts"
       indentGuides={false}
       indent={20}
-      className="w-full max-w-xs rounded-xl border border-white/10 bg-background p-2"
+      className="w-full max-w-xs rounded-xl border border-border bg-background p-2"
     />
   );
 }

@@ -27,15 +27,15 @@ export default function AnimatedListActivityDemo() {
   const { items } = useListStream(events, { initial: 2, interval: 1600, paused: !inView });
 
   return (
-    <div ref={ref} className="w-full max-w-md rounded-xl border border-white/10 bg-card p-4">
-      <p className="mb-3 text-sm font-medium text-white/80">Activity</p>
+    <div ref={ref} className="w-full max-w-md rounded-xl border border-border bg-card p-4">
+      <p className="mb-3 text-sm font-medium text-foreground/80">Activity</p>
       <div className="h-[9.5rem] overflow-hidden">
         <AnimatedList as="ol" max={4} className="gap-1.5" aria-label="Deployment activity">
           {items.map(({ id, item }) => (
-            <div key={id} className="flex items-center gap-3 rounded-md bg-white/[0.03] px-3 py-2 font-mono text-xs">
+            <div key={id} className="flex items-center gap-3 rounded-md bg-foreground/[0.03] px-3 py-2 font-mono text-xs">
               <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${dot[item.status]}`} />
-              <span className="truncate text-white/80">{item.text}</span>
-              <span className="ml-auto shrink-0 text-white/55">{item.meta}</span>
+              <span className="truncate text-foreground/80">{item.text}</span>
+              <span className="ml-auto shrink-0 text-muted-foreground">{item.meta}</span>
             </div>
           ))}
         </AnimatedList>

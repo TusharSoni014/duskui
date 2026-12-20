@@ -5,7 +5,7 @@ export default function MorphingTextDemo() {
     <MorphingText
       as="p"
       words={["Design", "Prototype", "Build", "Ship"]}
-      className="text-6xl font-semibold tracking-tight text-white sm:text-7xl"
+      className="text-6xl font-semibold tracking-tight text-foreground sm:text-7xl"
     />
   );
 }

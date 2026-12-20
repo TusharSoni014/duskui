@@ -26,14 +26,14 @@ export default function AnimatedListManualDemo() {
         <Button size="sm" onClick={push}>
           <Plus aria-hidden /> Add notification
         </Button>
-        <div role="group" aria-label="Visible items" className="flex rounded-md border border-white/10 p-0.5">
+        <div role="group" aria-label="Visible items" className="flex rounded-md border border-border p-0.5">
           {[3, 5].map((n) => (
             <button
               key={n}
               type="button"
               aria-pressed={max === n}
               onClick={() => setMax(n)}
-              className="rounded px-2.5 py-1 text-xs text-white/60 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-ring/50 aria-pressed:bg-white/10 aria-pressed:text-white"
+              className="rounded px-2.5 py-1 text-xs text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-pressed:bg-white/10 aria-pressed:text-foreground"
             >
               Max {n}
             </button>
@@ -42,14 +42,14 @@ export default function AnimatedListManualDemo() {
       </div>
       <div className="h-[17.5rem]">
         {items.length === 0 && (
-          <p className="pt-10 text-center text-sm text-white/55">No notifications yet. Add one.</p>
+          <p className="pt-10 text-center text-sm text-muted-foreground">No notifications yet. Add one.</p>
         )}
         <AnimatedList max={max} className="gap-2" aria-label="Notifications">
           {items.map(({ id, item }) => (
-            <div key={id} className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2.5">
+            <div key={id} className="flex items-center gap-3 rounded-lg border border-border bg-foreground/[0.03] px-3 py-2.5">
               <Bell aria-hidden className="size-4 text-muted-foreground" />
-              <span className="text-sm text-white/80">{item}</span>
-              <span className="ml-auto text-xs tabular-nums text-white/55">#{id + 1}</span>
+              <span className="text-sm text-foreground/80">{item}</span>
+              <span className="ml-auto text-xs tabular-nums text-muted-foreground">#{id + 1}</span>
             </div>
           ))}
         </AnimatedList>

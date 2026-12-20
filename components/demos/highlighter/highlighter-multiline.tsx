@@ -2,7 +2,7 @@ import { Highlighter } from "@/components/dusk/highlighter/highlighter";
 
 export default function HighlighterMultiline() {
   return (
-    <p className="max-w-xs text-lg leading-loose text-white/70">
+    <p className="max-w-xs text-lg leading-loose text-foreground/70">
       Strokes are measured from the text&apos;s own line boxes, so{" "}
       <Highlighter as="mark" action="highlight" duration={1.4}>
         a long highlight follows the sentence across every line break

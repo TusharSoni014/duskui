@@ -8,7 +8,7 @@ export default function SplitTextWordsDemo() {
       effect="blur"
       once={false}
       duration={0.8}
-      className="max-w-lg text-center text-xl leading-relaxed text-white/75"
+      className="max-w-lg text-center text-xl leading-relaxed text-foreground/75"
     >
       Words arrive one after another every time this paragraph scrolls back into view, and line breaks only ever
       happen between them.

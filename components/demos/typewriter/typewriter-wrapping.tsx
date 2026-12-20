@@ -2,7 +2,7 @@ import { Typewriter } from "@/components/dusk/text/typewriter";
 
 export default function TypewriterWrappingDemo() {
   return (
-    <div className="w-full max-w-xs rounded-xl border border-white/10 bg-white/[0.03] p-5">
+    <div className="w-full max-w-xs rounded-xl border border-border bg-foreground/[0.03] p-5">
       <Typewriter
         as="h3"
         phrases={[
@@ -12,7 +12,7 @@ export default function TypewriterWrappingDemo() {
         ]}
         className="text-xl font-semibold leading-snug"
       />
-      <p className="mt-3 text-sm leading-relaxed text-white/55">
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
         This paragraph never moves: the heading is always as tall as its longest phrase.
       </p>
     </div>

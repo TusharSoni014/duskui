@@ -18,10 +18,10 @@ export default function BlurFadeDirections() {
           key={direction}
           direction={direction}
           delay={i * 0.1}
-          className="flex flex-col items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-5"
+          className="flex flex-col items-center gap-3 rounded-xl border border-border bg-foreground/[0.03] p-5"
         >
-          <Icon className="size-5 text-white/60" aria-hidden />
-          <code className="font-mono text-xs text-white/70">&quot;{direction}&quot;</code>
+          <Icon className="size-5 text-muted-foreground" aria-hidden />
+          <code className="font-mono text-xs text-foreground/70">&quot;{direction}&quot;</code>
         </BlurFade>
       ))}
     </div>

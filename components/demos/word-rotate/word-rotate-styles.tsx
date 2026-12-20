@@ -18,7 +18,7 @@ export default function WordRotateStylesDemo() {
         <WordRotate
           words={["clear", "quiet", "fast", "yours"]}
           interval={1800}
-          wordClassName="text-white/60"
+          wordClassName="text-muted-foreground"
         />
       </p>
       <p className="font-serif text-4xl italic">

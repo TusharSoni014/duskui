@@ -129,9 +129,9 @@ export function ComponentDocs({ config }: { config: DocConfig }) {
           <Link href="/components" className="mb-3 inline-block text-sm font-medium text-primary hover:underline">
             Components
           </Link>
-          <h1 className="text-4xl font-bold tracking-tight">{config.title}</h1>
-          <p className="mt-3 text-lg leading-relaxed text-white/60">{config.intro}</p>
-          <ul className="mt-5 flex flex-wrap gap-2 text-xs text-white/60">
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{config.title}</h1>
+          <p className="mt-3 max-w-[68ch] text-base leading-relaxed text-muted-foreground">{config.intro}</p>
+          <ul className="mt-4 flex flex-wrap gap-2 text-xs text-muted-foreground">
             {config.tags.map((tag) => (
               <li key={tag} className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1">
                 {tag}

@@ -17,7 +17,7 @@ const brands = [
 
 function Logo({ name, icon: Icon }: (typeof brands)[number]) {
   return (
-    <div className="flex items-center gap-2 px-4 text-white/50 transition-colors hover:text-white">
+    <div className="flex items-center gap-2 px-4 text-muted-foreground transition-colors hover:text-foreground">
       <Icon aria-hidden className="size-5" />
       <span className="text-lg font-semibold tracking-tight">{name}</span>
     </div>

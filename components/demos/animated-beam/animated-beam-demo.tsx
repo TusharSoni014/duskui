@@ -22,7 +22,7 @@ function Node({
       ref={ref}
       title={label}
       className={cn(
-        "relative z-10 flex size-12 items-center justify-center rounded-full border border-white/10 bg-card text-white/80 [&_svg]:size-5",
+        "relative z-10 flex size-12 items-center justify-center rounded-full border border-border bg-card text-foreground/80 [&_svg]:size-5",
         className
       )}
     >
