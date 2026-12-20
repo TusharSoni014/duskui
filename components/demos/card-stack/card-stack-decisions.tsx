@@ -20,7 +20,7 @@ export default function CardStackDecisions() {
   const [round, setRound] = React.useState(0);
 
   return (
-    <div className="grid w-full gap-8 rounded-xl border border-white/10 bg-background p-6 sm:grid-cols-[1fr_200px] sm:p-10">
+    <div className="grid w-full gap-8 rounded-xl border border-border bg-background p-6 sm:grid-cols-[1fr_200px] sm:p-10">
       <CardStack
         // A new key starts a fresh stack.
         key={round}
@@ -42,7 +42,7 @@ export default function CardStackDecisions() {
                 setDecisions([]);
                 setRound((r) => r + 1);
               }}
-              className="inline-flex items-center gap-1.5 rounded-md border border-white/10 px-3 py-1.5 text-xs text-white transition-colors hover:border-white/20 hover:bg-white/[0.04]"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs text-foreground transition-colors hover:border-foreground/20 hover:bg-foreground/[0.04]"
             >
               <RotateCcw className="size-3.5" /> Vote again
             </button>
@@ -50,24 +50,24 @@ export default function CardStackDecisions() {
         }
         renderItem={(f) => (
           <div className="flex h-36 flex-col justify-between">
-            <p className="text-sm text-white/50">Would you use this?</p>
+            <p className="text-sm text-muted-foreground">Would you use this?</p>
             <div>
-              <p className="text-lg font-semibold text-white">{f.title}</p>
-              <p className="mt-1 text-sm text-white/60">{f.detail}</p>
+              <p className="text-lg font-semibold text-foreground">{f.title}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{f.detail}</p>
             </div>
           </div>
         )}
       />
       <div>
-        <p className="text-sm font-medium text-white">Your votes</p>
+        <p className="text-sm font-medium text-foreground">Your votes</p>
         <ul className="mt-3 space-y-2 text-sm">
-          {decisions.length === 0 && <li className="text-white/55">Swipe, click or use ← →</li>}
+          {decisions.length === 0 && <li className="text-muted-foreground">Swipe, click or use ← →</li>}
           {decisions.map((d) => (
-            <li key={d.title} className="flex items-center gap-2 text-white/70">
+            <li key={d.title} className="flex items-center gap-2 text-foreground/70">
               {d.direction === "right" ? (
                 <Check aria-label="Want it" className="size-4 text-foreground" />
               ) : (
-                <X aria-label="Skip" className="size-4 text-white/55" />
+                <X aria-label="Skip" className="size-4 text-muted-foreground" />
               )}
               {d.title}
             </li>

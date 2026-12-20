@@ -34,13 +34,13 @@ const EASE = [0.21, 0.47, 0.32, 0.98] as const;
 function hiddenFrame(direction: Direction, offset: number, blur: number): DOMKeyframesDefinition {
   const x = direction === "left" ? offset : direction === "right" ? -offset : 0;
   const y = direction === "up" ? offset : direction === "down" ? -offset : 0;
-  return { opacity: 0, filter: `blur(${blur}px)`, transform: `translate3d(${x}px, ${y}px, 0)` };
+  return { opacity: 0, filter: `blur(${blur}px)`, transform: `translate(${x}px, ${y}px)` };
 }
 
 const SHOWN: DOMKeyframesDefinition = {
   opacity: 1,
   filter: "blur(0px)",
-  transform: "translate3d(0px, 0px, 0)",
+  transform: "translate(0px, 0px)",
 };
 
 /** `false` while React hydrates server HTML, `true` for any render that happens purely on the client. */
@@ -186,7 +186,7 @@ export function BlurFade({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && entry.intersectionRatio >= amount) {
           show(false);
           if (!replay) observer.disconnect();
         } else if (replay) {
@@ -261,8 +261,9 @@ export function BlurFadeGroup({
     if (!el || trigger === "mount") return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setInView(entry.isIntersecting);
-        if (entry.isIntersecting && once) observer.disconnect();
+        const visible = entry.isIntersecting && entry.intersectionRatio >= amount;
+        setInView(visible);
+        if (visible && once) observer.disconnect();
       },
       { rootMargin: inViewMargin, threshold: amount }
     );

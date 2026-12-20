@@ -58,11 +58,11 @@ const items: IconCloudItem[] = icons.map(([Icon, label]) => ({ label, icon: <Ico
 
 export default function IconCloudDemo() {
   return (
-    <div className="flex w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-background p-6">
+    <div className="flex w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-background p-6">
       <IconCloud
         items={items}
         label="Our stack"
-        itemClassName="rounded-xl border border-white/10 bg-card text-foreground/80 shadow-sm"
+        itemClassName="rounded-xl border border-border bg-card text-foreground/80 shadow-sm"
       />
     </div>
   );

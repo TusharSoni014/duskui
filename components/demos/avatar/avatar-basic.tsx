@@ -15,9 +15,7 @@ export default function AvatarBasicDemo() {
         <AvatarImage src="https://i.pravatar.cc/150?img=32" alt="Ines Duarte" />
         <AvatarFallback>ID</AvatarFallback>
       </Avatar>
-      {/* A broken URL shows the fallback. */}
-      <Avatar className="size-10">
-        <AvatarImage src="/missing-avatar.png" alt="Sam Okafor" />
+      <Avatar className="size-10" role="img" aria-label="Sam Okafor">
         <AvatarFallback>SO</AvatarFallback>
       </Avatar>
       <Avatar className="size-10 rounded-lg">

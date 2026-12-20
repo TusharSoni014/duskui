@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import * as React from "react";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,10 +17,10 @@ export default function BannerAlertDemo() {
           open={open}
           onOpenChange={setOpen}
           action={
-            <a href="#" className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline">
+            <Link href="/components/pricing-table" className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline">
               See what changes
               <ArrowRight className="size-3.5" aria-hidden />
-            </a>
+            </Link>
           }
         >
           <span className="font-medium">Usage-based billing starts June 1.</span>

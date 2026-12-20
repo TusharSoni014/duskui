@@ -10,9 +10,9 @@ function TerminalVisual() {
   const lines = ["$ dusk deploy --prod", "✓ Built in 2.1s", "✓ Uploaded 48 files", "✓ Live on 32 regions"];
   return (
     <div className="absolute inset-0">
-      <div className="absolute top-6 right-6 left-6 rounded-lg border border-white/10 bg-black/50 p-4 font-mono text-xs leading-6 text-white/60 sm:left-auto sm:w-72">
+      <div className="absolute top-6 right-6 left-6 rounded-lg border border-white/10 bg-zinc-950/90 p-4 font-mono text-xs leading-6 text-white/60 sm:left-auto sm:w-72">
         {lines.map((line, i) => (
-          <p key={line} className={i === 0 ? "text-white/80" : "text-white/50"}>
+          <p key={line} className={i === 0 ? "text-white/80" : "text-white/75"}>
             {line}
           </p>
         ))}
@@ -71,10 +71,10 @@ function PreviewVisual() {
       {previews.map((preview) => (
         <div
           key={preview.branch}
-          className="flex items-center justify-between gap-3 rounded-md border border-white/10 bg-black/40 px-3 py-2 text-xs"
+          className="flex items-center justify-between gap-3 rounded-md border border-white/10 bg-zinc-950/90 px-3 py-2 text-xs"
         >
           <span className="font-mono text-white/70">{preview.branch}</span>
-          <span className="truncate text-white/55">{preview.url}</span>
+          <span className="truncate text-white/75">{preview.url}</span>
         </div>
       ))}
     </div>
@@ -86,7 +86,7 @@ export default function BentoGridDemo() {
     <BentoGrid className="max-w-4xl">
       <BentoCard
         colSpan={2}
-        href="#examples"
+        href="/components/terminal-window"
         linkAs={Link}
         icon={<Rocket />}
         title="Deploy in one command"
@@ -96,7 +96,7 @@ export default function BentoGridDemo() {
       />
       <BentoCard
         rowSpan={2}
-        href="#examples"
+        href="/components/globe"
         linkAs={Link}
         icon={<Globe />}
         title="Global edge network"
@@ -104,7 +104,7 @@ export default function BentoGridDemo() {
         background={<GlobeVisual />}
       />
       <BentoCard
-        href="#examples"
+        href="/components/chart"
         linkAs={Link}
         icon={<BarChart3 />}
         title="Built-in analytics"
@@ -112,7 +112,7 @@ export default function BentoGridDemo() {
         background={<ChartVisual />}
       />
       <BentoCard
-        href="#examples"
+        href="/components/input"
         linkAs={Link}
         icon={<Lock />}
         title="Secure by default"
@@ -120,7 +120,7 @@ export default function BentoGridDemo() {
       />
       <BentoCard
         colSpan={3}
-        href="#examples"
+        href="/components/card-stack"
         linkAs={Link}
         icon={<GitPullRequest />}
         title="Previews for every pull request"

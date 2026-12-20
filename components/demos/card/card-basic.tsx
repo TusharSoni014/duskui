@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -31,7 +32,7 @@ export default function CardBasicDemo() {
         </ul>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">Upgrade</Button>
+        <Button asChild className="w-full"><Link href="/components/pricing-table">Compare plans</Link></Button>
       </CardFooter>
     </Card>
   );

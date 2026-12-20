@@ -1,10 +1,11 @@
+import { Landscape } from "@/components/demos/art/landscape";
 import { BlurFade } from "@/components/dusk/blur-fade/blur-fade";
 
-const tones = ["bg-zinc-800", "bg-zinc-700/60", "bg-stone-800", "bg-neutral-800/80", "bg-zinc-800/70", "bg-stone-700/50"];
+const scenes = ["dusk", "tide", "dawn", "forest", "violet"] as const;
 
 const shots = Array.from({ length: 18 }, (_, i) => ({
   id: i + 1,
-  tone: tones[i % tones.length],
+  scene: scenes[i % scenes.length],
   tall: i % 5 === 1 || i % 5 === 3,
 }));
 
@@ -27,9 +28,10 @@ export default function BlurFadeScroll() {
             className="mb-3 break-inside-avoid"
           >
             <div
-              className={`flex items-end rounded-lg border border-white/5 ${shot.tone} p-3 ${shot.tall ? "h-44" : "h-28"}`}
+              className={`group/scene relative flex items-end overflow-hidden rounded-lg p-3 ${shot.tall ? "h-44" : "h-28"}`}
             >
-              <span className="font-mono text-xs text-muted-foreground">#{String(shot.id).padStart(2, "0")}</span>
+              <Landscape scene={shot.scene} />
+              <span className="relative rounded bg-black/60 px-1.5 py-0.5 font-mono text-xs text-white">#{String(shot.id).padStart(2, "0")}</span>
             </div>
           </BlurFade>
         ))}

@@ -8,17 +8,17 @@ import { cn } from "@/lib/utils";
 
 const tones = {
   clear: [
-    "border-white/25 text-white",
-    "bg-zinc-900/85 supports-[backdrop-filter]:bg-white/10",
-    "hover:bg-zinc-800/90 supports-[backdrop-filter]:hover:bg-white/[0.16]",
+    "border-foreground/20 text-foreground",
+    "bg-card/90 supports-[backdrop-filter]:bg-card/50",
+    "hover:bg-card supports-[backdrop-filter]:hover:bg-card/75",
   ],
   dark: [
     "border-white/12 text-white",
-    "bg-zinc-950/90 supports-[backdrop-filter]:bg-black/30",
-    "hover:bg-zinc-900/90 supports-[backdrop-filter]:hover:bg-black/40",
+    "bg-zinc-950/90 supports-[backdrop-filter]:bg-black/70",
+    "hover:bg-zinc-900/90 supports-[backdrop-filter]:hover:bg-black/80",
   ],
   primary: [
-    "border-primary/35 text-white",
+    "border-primary/35 text-foreground",
     "bg-[color-mix(in_oklab,var(--primary)_30%,var(--background))] supports-[backdrop-filter]:bg-primary/20",
     "hover:bg-[color-mix(in_oklab,var(--primary)_38%,var(--background))] supports-[backdrop-filter]:hover:bg-primary/[0.28]",
   ],
@@ -130,7 +130,7 @@ export function FrostButton({
       disabled={disabled}
       data-tone={tone}
       className={cn(
-        "overflow-hidden border font-medium [text-shadow:0_1px_2px_rgb(0_0_0/0.35)]",
+        "overflow-hidden border font-medium ",
         "supports-[backdrop-filter]:backdrop-blur-md supports-[backdrop-filter]:backdrop-saturate-150",
         "shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(0_0_0/0.3)]",
         tones[tone],

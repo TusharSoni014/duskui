@@ -41,8 +41,8 @@ const dots = (color: string, r: number) =>
  * or when the cursor leaves, the light rests dimly in the center.
  */
 export function DotSpotlight({
-  color = "rgb(255 255 255 / 0.4)",
-  dotColor = "rgb(255 255 255 / 0.1)",
+  color = "color-mix(in oklab, currentColor 40%, transparent)",
+  dotColor = "color-mix(in oklab, currentColor 12%, transparent)",
   gap = 20,
   dotSize = 1.25,
   radius = 160,

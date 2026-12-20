@@ -75,7 +75,7 @@ export function Hero() {
     props: [
       { name: "count", type: "number", default: "6", description: "Number of meteors." },
       { name: "angle", type: "number", default: "135", description: "Direction of travel in degrees: 0 is right, 90 is down." },
-      { name: "color", type: "string", default: '"rgb(255 255 255 / 0.7)"', description: "Tail color. Any CSS color." },
+      { name: "color", type: "string", default: '"color-mix(in oklab, currentColor 70%, transparent)"', description: "Tail color. Any CSS color." },
       { name: "speed", type: "number", default: "1", description: "Speed multiplier; also shortens the pause between passes." },
       { name: "tailLength", type: "number", default: "100", description: "Average tail length in px." },
       { name: "stars", type: "number", default: "20", description: "Faint still stars scattered behind the meteors." },

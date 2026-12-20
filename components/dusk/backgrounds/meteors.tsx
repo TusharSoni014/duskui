@@ -91,7 +91,7 @@ function makeSky(count: number, stars: number, tailLength: number, seed: number)
 export function Meteors({
   count = 6,
   angle = 135,
-  color = "rgb(255 255 255 / 0.7)",
+  color = "color-mix(in oklab, currentColor 70%, transparent)",
   speed = 1,
   tailLength = 100,
   stars = 20,
@@ -232,7 +232,7 @@ export function Meteors({
       {field.map((star, i) => (
         <span
           key={`s${i}`}
-          className="absolute rounded-full bg-white"
+          className="absolute rounded-full bg-current"
           style={{ left: star.left, top: star.top, width: star.size, height: star.size, opacity: star.opacity }}
         />
       ))}

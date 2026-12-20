@@ -60,7 +60,7 @@ const SUN_SINK = "22%";
 export function RetroGrid({
   angle = 65,
   cellSize = 56,
-  color = "rgb(255 255 255)",
+  color = "var(--foreground, currentColor)",
   speed = 1,
   sun = false,
   sunColors,

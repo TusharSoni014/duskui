@@ -55,7 +55,7 @@ export function NeonButton({
     "--neon": color,
     "--neon-fg": solid
       ? "oklch(0.16 0.02 260)"
-      : "color-mix(in oklab, var(--neon) 72%, white)",
+      : "color-mix(in oklab, var(--neon) 38%, var(--foreground, white))",
     "--neon-bg": solid ? "var(--neon)" : "color-mix(in oklab, var(--neon) 6%, transparent)",
     "--neon-bg-hover": solid
       ? "color-mix(in oklab, var(--neon) 90%, white)"

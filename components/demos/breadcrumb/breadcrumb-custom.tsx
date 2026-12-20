@@ -15,7 +15,7 @@ export default function BreadcrumbCustomDemo() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="#home">
+          <BreadcrumbLink href="/">
             <House aria-hidden />
             Home
           </BreadcrumbLink>
@@ -26,14 +26,14 @@ export default function BreadcrumbCustomDemo() {
         </BreadcrumbItem>
         <BreadcrumbSeparator>/</BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbLink href="#projects">
+          <BreadcrumbLink href="/components">
             <FolderOpen aria-hidden />
-            Projects
+            Components
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>/</BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbPage>Night Market</BreadcrumbPage>
+          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

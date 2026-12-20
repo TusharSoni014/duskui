@@ -83,7 +83,7 @@ export function RainbowButton({
             ]
           : [
               // Gradient masked down to a ring, so the fill stays see-through.
-              "hover:bg-white/[0.04]",
+              "text-foreground hover:bg-foreground/[0.04]",
               "before:p-(--rb-w) before:[background:var(--rb-gradient)_var(--rb-x)_0/200%_100%_repeat-x]",
               "before:[mask-image:linear-gradient(#000_0_0),linear-gradient(#000_0_0)] before:[mask-clip:content-box,border-box] before:[mask-composite:exclude]",
             ],

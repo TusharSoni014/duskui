@@ -22,12 +22,20 @@ const plans: PricingPlan[] = [
 ];
 
 export default function PricingTableControlledDemo() {
+  const [selection, setSelection] = React.useState("");
+  const choices = plans.map((plan) => ({
+    ...plan,
+    cta: {
+      label: selection === plan.id ? "Selected" : plan.cta.label,
+      onClick: () => setSelection(plan.id),
+    },
+  }));
   const [billing, setBilling] = React.useState<BillingPeriod>("monthly");
 
   return (
     <div className="flex w-full max-w-xl flex-col items-center gap-4">
       <PricingTable
-        plans={plans}
+        plans={choices}
         billing={billing}
         onBillingChange={setBilling}
         currency="EUR"

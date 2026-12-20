@@ -11,10 +11,10 @@ export default function FlickeringGridColors() {
       {grids.map((grid) => (
         <div
           key={grid.label}
-          className="relative flex h-56 items-end overflow-hidden rounded-xl border border-white/10 bg-background p-4"
+          className="relative flex h-56 items-end overflow-hidden rounded-xl border border-border bg-background p-4"
         >
           <FlickeringGrid {...grid.props} />
-          <span className="relative rounded bg-background/80 px-1.5 py-0.5 font-mono text-xs text-white/70">
+          <span className="relative rounded bg-background/80 px-1.5 py-0.5 font-mono text-xs text-foreground/70">
             {grid.label}
           </span>
         </div>

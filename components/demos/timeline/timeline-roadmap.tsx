@@ -21,7 +21,7 @@ export default function TimelineRoadmapDemo() {
       ref={scroller}
       tabIndex={0}
       aria-label="Roadmap, scrollable"
-      className="relative h-96 w-full max-w-md overflow-y-auto rounded-xl border border-white/10 bg-black/30 px-6 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 [scrollbar-width:thin]"
+      className="relative h-96 w-full max-w-md overflow-y-auto rounded-xl border border-border bg-muted/40 px-6 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 [scrollbar-width:thin]"
     >
       <div className="h-24" />
       <Timeline container={scroller} anchor={0.7}>

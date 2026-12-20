@@ -78,7 +78,7 @@ export function Nearby() {
       { name: "mainCircleSize", type: "number", default: "140", description: "Diameter in px of the innermost ring, where rings are born." },
       { name: "numCircles", type: "number", default: "4", description: "Rings in the loop; 0 turns the loop off." },
       { name: "circleGap", type: "number", default: "80", description: "Diameter difference in px between neighbouring rings." },
-      { name: "color", type: "string", default: '"rgb(255 255 255)"', description: "Ring color. Any CSS color." },
+      { name: "color", type: "string", default: '"var(--foreground, currentColor)"', description: "Ring color. Any CSS color." },
       { name: "duration", type: "number", default: "8", description: "Seconds for one ring to travel from center to edge." },
       { name: "interactive", type: "boolean", default: "false", description: "Spawn ripples where the pointer presses inside the parent." },
       { name: "clickSize", type: "number", default: "280", description: "Final diameter in px of a pointer ripple." },

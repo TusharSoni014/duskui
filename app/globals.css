@@ -144,6 +144,17 @@
 
 [data-preview-theme="light"] {
   color-scheme: light;
+  /* Resolve theme aliases here as well, including inline SVG and canvas colors. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --chart-1: var(--primary);
+  --chart-2: #036a9c;
+  --chart-3: #ad620b;
+  --chart-4: #9141b4;
+  --chart-5: #b92f47;
   --background: #f8f8fa;
   --foreground: #181720;
   --card: #fff;

@@ -16,7 +16,7 @@ const tracks = [
 export default function ProgressiveBlurDemo() {
   return (
     // The blur sits on a non-scrolling wrapper so it stays pinned while the list moves.
-    <div className="relative h-96 w-full max-w-sm overflow-hidden rounded-xl border border-white/10 bg-background">
+    <div className="relative h-96 w-full max-w-sm overflow-hidden rounded-xl border border-border bg-background">
       <div
         role="region"
         tabIndex={0}
@@ -25,14 +25,20 @@ export default function ProgressiveBlurDemo() {
       >
         <ol className="space-y-1">
           {tracks.map((track, i) => (
-            <li key={track.title} className="flex items-center gap-3 rounded-lg p-2 hover:bg-white/[0.04]">
-              <span className="w-5 text-right text-xs text-white/55 tabular-nums">{i + 1}</span>
-              <div className="size-11 shrink-0 rounded-md" style={{ background: `oklch(0.32 0.04 ${track.tone})` }} />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-white">{track.title}</p>
-                <p className="truncate text-xs text-white/50">{track.artist}</p>
+            <li key={track.title} className="flex items-center gap-3 rounded-lg p-2 hover:bg-foreground/[0.04]">
+              <span className="w-5 text-right text-xs text-muted-foreground tabular-nums">{i + 1}</span>
+              <div
+                aria-hidden
+                className="grid size-11 shrink-0 place-items-center rounded-md"
+                style={{ background: `linear-gradient(${30 + i * 25}deg, oklch(.34 .1 ${track.tone}), oklch(.8 .14 ${track.tone + 60}))` }}
+              >
+                <span className="size-7 rounded-full border-4 border-black/60 bg-[radial-gradient(white_10%,transparent_12%_40%,#111_44%)]" />
               </div>
-              <span className="text-xs text-white/55 tabular-nums">{track.time}</span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium text-foreground">{track.title}</p>
+                <p className="truncate text-xs text-muted-foreground">{track.artist}</p>
+              </div>
+              <span className="text-xs text-muted-foreground tabular-nums">{track.time}</span>
             </li>
           ))}
         </ol>

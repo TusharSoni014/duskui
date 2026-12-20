@@ -14,7 +14,7 @@ const testimonials = [
 
 export default function CardStackDemo() {
   return (
-    <div className="flex w-full justify-center rounded-xl border border-white/10 bg-background px-6 py-10">
+    <div className="flex w-full justify-center rounded-xl border border-border bg-background px-6 py-10">
       <CardStack
         items={testimonials}
         getKey={(t) => t.name}
@@ -22,18 +22,18 @@ export default function CardStackDemo() {
         cardClassName="p-6"
         renderItem={(t) => (
           <figure className="flex h-52 flex-col">
-            <Quote aria-hidden className="size-5 text-white/30" />
-            <blockquote className="mt-3 flex-1 text-[15px] leading-relaxed text-white/80">{t.quote}</blockquote>
+            <Quote aria-hidden className="size-5 text-foreground/30" />
+            <blockquote className="mt-3 flex-1 text-[15px] leading-relaxed text-foreground/80">{t.quote}</blockquote>
             <figcaption className="mt-4 flex items-center gap-3">
               <span
                 aria-hidden
-                className="flex size-9 items-center justify-center rounded-full bg-white/10 text-sm font-semibold text-foreground"
+                className="flex size-9 items-center justify-center rounded-full bg-foreground/10 text-sm font-semibold text-foreground"
               >
                 {t.name.split(" ").map((n) => n[0]).join("")}
               </span>
               <span>
-                <span className="block text-sm font-medium text-white">{t.name}</span>
-                <span className="block text-xs text-white/50">{t.role}</span>
+                <span className="block text-sm font-medium text-foreground">{t.name}</span>
+                <span className="block text-xs text-muted-foreground">{t.role}</span>
               </span>
             </figcaption>
           </figure>

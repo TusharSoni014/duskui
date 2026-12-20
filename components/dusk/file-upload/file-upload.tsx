@@ -354,24 +354,24 @@ export function FileUpload({
           addFiles(Array.from(event.dataTransfer.files));
         }}
         className={cn(
-          "group/drop relative isolate flex cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border border-dashed border-white/15 bg-white/[0.02] px-6 py-10 text-center",
-          "transition-colors duration-150 hover:border-white/30 hover:bg-white/[0.04]",
+          "group/drop relative isolate flex cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border border-dashed border-foreground/15 bg-foreground/[0.02] px-6 py-10 text-center",
+          "transition-colors duration-150 hover:border-foreground/30 hover:bg-foreground/[0.04]",
           "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/50",
-          "data-dragging:border-primary/60 data-dragging:bg-white/[0.04]",
+          "data-dragging:border-primary/60 data-dragging:bg-foreground/[0.04]",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
           dropzoneClassName
         )}
       >
         <motion.span
           aria-hidden
-          className="flex size-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/70 transition-colors duration-150 group-hover/drop:text-white group-data-dragging/drop:text-white"
+          className="flex size-12 items-center justify-center rounded-full border border-border bg-foreground/[0.04] text-foreground/70 transition-colors duration-150 group-hover/drop:text-foreground group-data-dragging/drop:text-foreground"
           animate={dragging && !reduceMotion ? { y: -3 } : { y: 0 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
         >
           <UploadCloud className="size-6" />
         </motion.span>
         <span className="space-y-1">
-          <span className="block text-sm font-medium text-white">
+          <span className="block text-sm font-medium text-foreground">
             {dragging ? "Drop to upload" : (label ?? (
               <>
                 Drag & drop {multiple ? "files" : "a file"} here, or{" "}
@@ -380,7 +380,7 @@ export function FileUpload({
             ))}
           </span>
           {(hint ?? defaultHint) && (
-            <span id={hintId} className="block text-xs text-white/50">
+            <span id={hintId} className="block text-xs text-muted-foreground">
               {hint ?? defaultHint}
             </span>
           )}
@@ -421,15 +421,15 @@ export function FileUpload({
               animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1, x: [0, -4, 4, -2, 0] }}
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
               transition={{ duration: 0.3, x: { duration: 0.35, delay: 0.1 } }}
-              className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-red-200"
+              className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
             >
-              <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0 text-red-400" />
+              <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0 text-destructive" />
               <span className="min-w-0 flex-1 break-words">{r.message}</span>
               <button
                 type="button"
                 aria-label="Dismiss"
                 onClick={() => setRejections((list) => list.filter((x) => x.id !== r.id))}
-                className="rounded text-red-200/70 outline-none hover:text-red-100 focus-visible:ring-2 focus-visible:ring-ring/50"
+                className="rounded text-destructive/85 outline-none hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <X aria-hidden className="size-4" />
               </button>
@@ -452,18 +452,18 @@ export function FileUpload({
                 exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -16, transition: { duration: 0.18 } }}
                 transition={reduceMotion ? { duration: 0.15 } : { type: "spring", stiffness: 420, damping: 42 }}
                 data-status={item.status}
-                className="group/file flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-3 data-[status=error]:border-destructive/40"
+                className="group/file flex items-center gap-3 rounded-lg border border-border bg-foreground/[0.03] p-3 data-[status=error]:border-destructive/40"
               >
                 <span
                   aria-hidden
-                  className="flex size-9 shrink-0 items-center justify-center rounded-md bg-white/[0.06] text-white/70 group-data-[status=error]/file:text-red-400"
+                  className="flex size-9 shrink-0 items-center justify-center rounded-md bg-foreground/[0.06] text-foreground/70 group-data-[status=error]/file:text-destructive"
                 >
                   <Icon className="size-4.5" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-3">
-                    <p className="truncate text-sm font-medium text-white">{item.file.name}</p>
-                    <span className="shrink-0 text-xs tabular-nums text-white/50">
+                    <p className="truncate text-sm font-medium text-foreground">{item.file.name}</p>
+                    <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                       {item.status === "uploading"
                         ? `${item.progress}%`
                         : item.status === "error"
@@ -493,7 +493,7 @@ export function FileUpload({
                           animate={{ opacity: 1 }}
                           className={cn(
                             "flex items-center gap-1 truncate text-xs",
-                            item.status === "error" ? "text-red-300" : "text-white/50"
+                            item.status === "error" ? "text-destructive" : "text-muted-foreground"
                           )}
                         >
                           {item.status === "done" ? (

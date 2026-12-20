@@ -12,7 +12,7 @@ const themes = [
 
 export default function CardStackGradients() {
   return (
-    <div className="flex w-full justify-center rounded-xl border border-white/10 bg-background px-6 py-10">
+    <div className="flex w-full justify-center rounded-xl border border-border bg-background px-6 py-10">
       <CardStack
         items={themes}
         getKey={(t) => t.name}
@@ -22,13 +22,13 @@ export default function CardStackGradients() {
         controls={false}
         label="Themes"
         className="max-w-[260px]"
-        cardClassName="overflow-hidden border-white/15"
+        cardClassName="overflow-hidden border-foreground/15"
         renderItem={(t) => (
           <div className="flex aspect-[3/4] flex-col justify-end">
             <div className="flex-1" style={{ background: t.color }} />
             <div className="p-4">
-              <p className="text-sm font-medium text-white">{t.name}</p>
-              <p className="font-mono text-xs text-white/50">{t.color}</p>
+              <p className="text-sm font-medium text-foreground">{t.name}</p>
+              <p className="font-mono text-xs text-muted-foreground">{t.color}</p>
             </div>
           </div>
         )}

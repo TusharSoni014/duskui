@@ -29,9 +29,9 @@ const items: IconCloudItem[] = icons.map(([Icon, label], i) => ({
 
 export default function IconCloudColors() {
   return (
-    <div className="flex w-full flex-col items-center gap-2 rounded-xl border border-white/10 bg-background p-6">
+    <div className="flex w-full flex-col items-center gap-2 rounded-xl border border-border bg-background p-6">
       <IconCloud items={items} iconSize={48} speed={0.2} steerOnHover={false} maxScale={1.3} className="max-w-[300px]" label="Nature icons" />
-      <p className="text-sm text-white/60">Drag to spin: it keeps its momentum, then settles back to a slow drift.</p>
+      <p className="text-sm text-muted-foreground">Drag to spin: it keeps its momentum, then settles back to a slow drift.</p>
     </div>
   );
 }

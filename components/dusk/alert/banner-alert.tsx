@@ -15,19 +15,19 @@ const variantStyles: Record<BannerVariant, { surface: string; icon: string }> = 
   },
   info: {
     surface: "border-sky-400/20 bg-sky-950/60",
-    icon: "bg-sky-400/15 text-sky-300",
+    icon: "bg-sky-400/15 text-sky-800 dark:text-sky-300",
   },
   success: {
     surface: "border-emerald-400/20 bg-emerald-950/60",
-    icon: "bg-emerald-400/15 text-emerald-300",
+    icon: "bg-emerald-400/15 text-emerald-800 dark:text-emerald-300",
   },
   warning: {
     surface: "border-amber-400/20 bg-amber-950/60",
-    icon: "bg-amber-400/15 text-amber-300",
+    icon: "bg-amber-400/15 text-amber-800 dark:text-amber-300",
   },
   destructive: {
     surface: "border-destructive/30 bg-red-950/60",
-    icon: "bg-destructive/20 text-red-300",
+    icon: "bg-destructive/20 text-red-800 dark:text-red-300",
   },
 };
 

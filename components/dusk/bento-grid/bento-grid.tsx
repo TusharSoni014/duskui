@@ -120,8 +120,8 @@ export function BentoCard({
       data-slot="bento-card"
       href={href}
       className={cn(
-        "group/bento relative isolate flex flex-col justify-end overflow-hidden rounded-xl border border-white/10 bg-card p-6 text-card-foreground",
-        "transition-[border-color,box-shadow] duration-200 ease-out hover:border-white/20",
+        "group/bento relative isolate flex flex-col justify-end overflow-hidden rounded-xl border border-border bg-card p-6 text-card-foreground",
+        "transition-[border-color,box-shadow] duration-200 ease-out hover:border-foreground/20",
         // Movement distances as variables so reduced motion can zero them in one place.
         "[--bento-shift:2.75rem] [--bento-nudge:0.125rem]",
         "motion-reduce:[--bento-shift:0px] motion-reduce:[--bento-nudge:0px]",
@@ -156,12 +156,12 @@ export function BentoCard({
         )}
       >
         {icon && (
-          <div className="mb-3 inline-flex size-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-white/80 [&_svg]:size-5">
+          <div className="mb-3 inline-flex size-10 items-center justify-center rounded-lg border border-border bg-foreground/[0.04] text-foreground/80 [&_svg]:size-5">
             {icon}
           </div>
         )}
-        <Title className="text-lg font-semibold tracking-tight text-white">{title}</Title>
-        {description && <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-white/60">{description}</p>}
+        <Title className="text-lg font-semibold tracking-tight text-foreground">{title}</Title>
+        {description && <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-muted-foreground">{description}</p>}
         {children}
         {isLink && cta && (
           <span

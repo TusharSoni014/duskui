@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import * as React from "react";
 import {
   NavigationMenu,
@@ -13,20 +14,20 @@ import {
 } from "@/components/ui/navigation-menu";
 
 const components = [
-  { title: "Dialog", href: "#dialog", description: "A window overlaid on the page that traps focus." },
-  { title: "Hover Card", href: "#hover-card", description: "Preview content behind a link on hover." },
-  { title: "Progress", href: "#progress", description: "Shows how far along a task is." },
-  { title: "Tabs", href: "#tabs", description: "Layered panels shown one at a time." },
+  { title: "Dialog", href: "/components/dialog", description: "A window overlaid on the page that traps focus." },
+  { title: "Hover Card", href: "/components/hover-card", description: "Preview content behind a link on hover." },
+  { title: "Progress", href: "/components/progress", description: "Shows how far along a task is." },
+  { title: "Tabs", href: "/components/tabs", description: "Layered panels shown one at a time." },
 ];
 
 function ListItem({ title, href, children }: { title: string; href: string; children: React.ReactNode }) {
   return (
     <li>
       <NavigationMenuLink asChild>
-        <a href={href}>
+        <Link href={href}>
           <span className="text-sm font-medium leading-none">{title}</span>
           <span className="line-clamp-2 text-sm leading-snug text-muted-foreground">{children}</span>
-        </a>
+        </Link>
       </NavigationMenuLink>
     </li>
   );
@@ -45,22 +46,22 @@ export default function NavigationMenuBasicDemo() {
                   asChild
                   className="h-full justify-end rounded-md bg-muted/50 p-4"
                 >
-                  <a href="#intro">
+                  <Link href="/">
                     <span className="text-base font-semibold">DuskUI</span>
                     <span className="text-sm leading-snug text-muted-foreground">
                       Animated components on shadcn/ui and Motion.
                     </span>
-                  </a>
+                  </Link>
                 </NavigationMenuLink>
               </li>
-              <ListItem title="Introduction" href="#introduction">
+              <ListItem title="Introduction" href="/">
                 What DuskUI is and how it fits with shadcn/ui.
               </ListItem>
               <ListItem title="Installation" href="#installation">
                 Add components with the shadcn CLI.
               </ListItem>
-              <ListItem title="Theming" href="#theming">
-                Tokens, colors and reduced motion.
+              <ListItem title="Theming" href="/components/theme-toggle">
+                Switch between light and dark modes.
               </ListItem>
             </ul>
           </NavigationMenuContent>
@@ -79,7 +80,7 @@ export default function NavigationMenuBasicDemo() {
         </NavigationMenuItem>
         <NavigationMenuItem className="max-sm:hidden">
           <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <a href="#docs">Docs</a>
+            <Link href="/components">Docs</Link>
           </NavigationMenuLink>
         </NavigationMenuItem>
         <NavigationMenuIndicator />

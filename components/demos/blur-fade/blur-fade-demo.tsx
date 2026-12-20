@@ -17,15 +17,15 @@ export default function BlurFadeDemo() {
           step.
         </p>
         <div className="flex gap-3">
-          <button
-            type="button"
+          <a
+            href="#installation"
             className="inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
           >
             Get started <ArrowRight className="size-4" aria-hidden />
-          </button>
-          <button type="button" className="rounded-md border border-white/15 px-4 py-2 text-sm font-medium text-foreground/80">
+          </a>
+          <a href="#api-reference" className="rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground/80">
             Docs
-          </button>
+          </a>
         </div>
       </BlurFadeGroup>
       <BlurFade delay={0.55} className="mt-8 text-xs text-muted-foreground">

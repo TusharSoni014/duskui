@@ -16,7 +16,7 @@ export default function IceInputInvalid() {
     <>
       <GlassBackdrop />
       <div className="relative grid w-full max-w-xs gap-1.5">
-        <label htmlFor="ice-invalid" className="text-sm font-medium text-white/85">
+        <label htmlFor="ice-invalid" className="text-sm font-medium text-foreground/85">
           Work email
         </label>
         <IceInput

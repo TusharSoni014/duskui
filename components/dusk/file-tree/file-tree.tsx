@@ -67,18 +67,18 @@ const isFolder = (item: FileTreeItem) => Array.isArray(item.children);
 
 const ICONS: Array<[RegExp, LucideIcon, string]> = [
   // Lock and config files first, so `package-lock.json` or `next.config.ts` don't read as plain code.
-  [/(\.lock|-lock\.json|-lock\.ya?ml)$/i, FileLock, "text-white/55"],
-  [/(\.config\.[a-z]+|^\.[\w.-]+)$/i, FileCog, "text-white/55"],
-  [/\.(tsx?|jsx?|mjs|cjs|vue|svelte|astro|py|rb|go|rs|java|kt|swift|c|cpp|h|php)$/i, FileCode, "text-white/55"],
-  [/\.(json|jsonc|ya?ml|toml)$/i, FileBraces, "text-white/55"],
-  [/\.(css|scss|sass|less)$/i, FileType, "text-white/55"],
-  [/\.(mdx?|txt|rst)$/i, FileText, "text-white/55"],
-  [/\.(png|jpe?g|gif|webp|avif|svg|ico)$/i, FileImage, "text-white/55"],
-  [/\.(mp4|mov|webm|mkv)$/i, FileVideoCamera, "text-white/55"],
-  [/\.(mp3|wav|ogg|flac)$/i, FileMusic, "text-white/55"],
-  [/\.(zip|tar|gz|tgz|rar|7z)$/i, FileArchive, "text-white/55"],
-  [/\.(csv|tsv|xlsx?)$/i, FileSpreadsheet, "text-white/55"],
-  [/\.(sh|bash|zsh|ps1)$/i, FileTerminal, "text-white/55"],
+  [/(\.lock|-lock\.json|-lock\.ya?ml)$/i, FileLock, "text-muted-foreground"],
+  [/(\.config\.[a-z]+|^\.[\w.-]+)$/i, FileCog, "text-muted-foreground"],
+  [/\.(tsx?|jsx?|mjs|cjs|vue|svelte|astro|py|rb|go|rs|java|kt|swift|c|cpp|h|php)$/i, FileCode, "text-muted-foreground"],
+  [/\.(json|jsonc|ya?ml|toml)$/i, FileBraces, "text-muted-foreground"],
+  [/\.(css|scss|sass|less)$/i, FileType, "text-muted-foreground"],
+  [/\.(mdx?|txt|rst)$/i, FileText, "text-muted-foreground"],
+  [/\.(png|jpe?g|gif|webp|avif|svg|ico)$/i, FileImage, "text-muted-foreground"],
+  [/\.(mp4|mov|webm|mkv)$/i, FileVideoCamera, "text-muted-foreground"],
+  [/\.(mp3|wav|ogg|flac)$/i, FileMusic, "text-muted-foreground"],
+  [/\.(zip|tar|gz|tgz|rar|7z)$/i, FileArchive, "text-muted-foreground"],
+  [/\.(csv|tsv|xlsx?)$/i, FileSpreadsheet, "text-muted-foreground"],
+  [/\.(sh|bash|zsh|ps1)$/i, FileTerminal, "text-muted-foreground"],
 ];
 
 /** The lucide icon and color class used for a file name. */
@@ -86,7 +86,7 @@ export function fileIcon(name: string): { Icon: LucideIcon; className: string } 
   for (const [pattern, Icon, className] of ICONS) {
     if (pattern.test(name)) return { Icon, className };
   }
-  return { Icon: File, className: "text-white/55" };
+  return { Icon: File, className: "text-muted-foreground" };
 }
 
 function flatten(items: FileTreeItem[], open: Set<string>, depth = 0, parentId: string | null = null, out: Row[] = []) {
@@ -352,9 +352,9 @@ function TreeNode({
         }}
         className={cn(
           "relative flex h-8 cursor-pointer items-center gap-1.5 rounded-md pr-2 transition-colors duration-150",
-          "text-white/70 hover:bg-white/[0.04] hover:text-white",
+          "text-foreground/70 hover:bg-foreground/[0.04] hover:text-foreground",
           "[li:focus-visible>&]:ring-2 [li:focus-visible>&]:ring-ring/60",
-          isSelected && "text-white hover:bg-transparent",
+          isSelected && "text-foreground hover:bg-transparent",
           item.disabled && "cursor-not-allowed opacity-50"
         )}
         style={{ paddingLeft: padding }}
@@ -367,7 +367,7 @@ function TreeNode({
             transition={ctx.instant ? { duration: 0 } : { type: "spring", bounce: 0.1, duration: 0.3 }}
           />
         )}
-        <span aria-hidden className="relative grid size-4 shrink-0 place-items-center text-white/55">
+        <span aria-hidden className="relative grid size-4 shrink-0 place-items-center text-muted-foreground">
           {folder && (
             <ChevronRight
               className={cn(
@@ -381,16 +381,16 @@ function TreeNode({
           {item.icon ??
             (folder ? (
               isOpen ? (
-                <FolderOpen className="size-4 text-white/55" />
+                <FolderOpen className="size-4 text-muted-foreground" />
               ) : (
-                <Folder className="size-4 text-white/55" />
+                <Folder className="size-4 text-muted-foreground" />
               )
             ) : (
               <Icon className={cn("size-4", iconColor)} />
             ))}
         </span>
         <span className={cn("relative truncate", isSelected && "font-medium")}>{item.name}</span>
-        {item.badge != null && <span className="relative ml-auto pl-2 text-xs text-white/55">{item.badge}</span>}
+        {item.badge != null && <span className="relative ml-auto pl-2 text-xs text-muted-foreground">{item.badge}</span>}
       </div>
 
       {folder && (
@@ -410,7 +410,7 @@ function TreeNode({
                   aria-hidden
                   className={cn(
                     "pointer-events-none absolute inset-y-1 w-px transition-colors duration-200",
-                    ctx.branch.has(item.id) ? "bg-white/25" : "bg-white/10"
+                    ctx.branch.has(item.id) ? "bg-foreground/25" : "bg-foreground/10"
                   )}
                   style={{ left: padding + 7.5 }}
                 />

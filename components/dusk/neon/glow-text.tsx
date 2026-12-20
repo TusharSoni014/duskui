@@ -84,7 +84,7 @@ export function GlowText({
   const vars = {
     "--glow": 1,
     "--glow-color": color,
-    color: "color-mix(in oklab, var(--glow-color) 35%, white)",
+    color: "color-mix(in oklab, var(--glow-color) 35%, var(--foreground, white))",
     // One soft layer: enough to read as neon, not a bloom.
     textShadow:
       i === 0

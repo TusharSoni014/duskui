@@ -6,17 +6,17 @@ export default function HologramCardDemo() {
     <HologramCard className="flex aspect-[1.586] w-full max-w-sm flex-col justify-between">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-xs text-white/50">Access pass</p>
-          <p className="mt-1 text-lg font-semibold text-white">Dusk Conf 2026</p>
+          <p className="text-xs text-muted-foreground">Access pass</p>
+          <p className="mt-1 text-lg font-semibold text-foreground">Dusk Conf 2026</p>
         </div>
-        <Cpu className="size-6 text-white/60" aria-hidden />
+        <Cpu className="size-6 text-muted-foreground" aria-hidden />
       </div>
       <div className="flex items-end justify-between">
         <div>
-          <p className="text-sm font-medium text-white">Mira Okafor</p>
-          <p className="text-xs text-white/50">Speaker · All areas</p>
+          <p className="text-sm font-medium text-foreground">Mira Okafor</p>
+          <p className="text-xs text-muted-foreground">Speaker · All areas</p>
         </div>
-        <p className="text-xs tabular-nums text-white/55">#0042</p>
+        <p className="text-xs tabular-nums text-muted-foreground">#0042</p>
       </div>
     </HologramCard>
   );

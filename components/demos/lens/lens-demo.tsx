@@ -65,7 +65,7 @@ function Skyline() {
 export default function LensDemo() {
   return (
     <div className="w-full max-w-xl">
-      <Lens className="border border-white/10">
+      <Lens className="border border-border">
         <Skyline />
       </Lens>
       <p className="mt-3 text-center text-sm text-muted-foreground">Hover, press and hold on touch, or Tab in and use the arrow keys.</p>

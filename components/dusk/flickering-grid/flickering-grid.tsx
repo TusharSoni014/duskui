@@ -67,7 +67,7 @@ export function FlickeringGrid({
   squareSize = 4,
   gap = 6,
   flickerChance = 0.15,
-  color = "rgb(255 255 255)",
+  color = "var(--foreground, currentColor)",
   maxOpacity = 0.15,
   seed = 1,
   text,

@@ -5,7 +5,7 @@ import { ScratchToReveal } from "@/components/dusk/scratch-to-reveal/scratch-to-
 export default function ScratchToRevealHolo() {
   return (
     <ScratchToReveal
-      className="h-52 w-full max-w-sm border border-white/10"
+      className="h-52 w-full max-w-sm border border-border"
       gradientColors={["#44403c", "#78716c", "#d6d3d1", "#78716c", "#44403c"]}
       brushSize={28}
       showRevealButton
@@ -17,9 +17,9 @@ export default function ScratchToRevealHolo() {
           <Ticket className="size-6 text-muted-foreground" aria-hidden />
         </div>
         <div>
-          <p className="text-xs text-white/50">Admit one</p>
-          <p className="text-lg font-semibold tracking-tight text-white">Row F, Seat 12</p>
-          <p className="mt-1 text-xs text-white/50">Sat 21:00 · Hall B</p>
+          <p className="text-xs text-muted-foreground">Admit one</p>
+          <p className="text-lg font-semibold tracking-tight text-foreground">Row F, Seat 12</p>
+          <p className="mt-1 text-xs text-muted-foreground">Sat 21:00 · Hall B</p>
         </div>
       </div>
     </ScratchToReveal>

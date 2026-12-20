@@ -42,7 +42,7 @@ export function Ripple({
   mainCircleSize = 140,
   numCircles = 4,
   circleGap = 80,
-  color = "rgb(255 255 255)",
+  color = "var(--foreground, currentColor)",
   duration = 8,
   interactive = false,
   clickSize = 280,

@@ -12,7 +12,7 @@ export default function TooltipBasicDemo() {
   return (
     <>
       {actions.map(({ label, icon: Icon }) => (
-        <Tooltip key={label}>
+        <Tooltip tapToOpen key={label}>
           <TooltipTrigger asChild>
             <Button variant="outline" size="icon" aria-label={label}>
               <Icon />

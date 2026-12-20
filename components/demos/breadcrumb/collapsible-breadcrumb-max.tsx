@@ -3,11 +3,11 @@ import { Slash } from "lucide-react";
 import { CollapsibleBreadcrumb } from "@/components/dusk/breadcrumb/collapsible-breadcrumb";
 
 const trail = [
-  { label: "Docs", href: "#docs" },
-  { label: "Guides", href: "#guides" },
-  { label: "Deployment", href: "#deployment" },
-  { label: "Edge", href: "#edge" },
-  { label: "Caching" },
+  { label: "Home", href: "/" },
+  { label: "Components", href: "/components" },
+  { label: "Navigation", href: "/components/navigation-menu" },
+  { label: "Breadcrumb", href: "/components/breadcrumb" },
+  { label: "Max items" },
 ];
 
 export default function CollapsibleBreadcrumbMaxDemo() {

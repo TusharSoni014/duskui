@@ -14,15 +14,15 @@ const regions: GlobeMarker[] = [
 
 export default function GlobeDemo() {
   return (
-    <div className="relative flex w-full flex-col items-center overflow-hidden rounded-xl border border-white/10 bg-background px-6 pt-10">
+    <div className="relative flex w-full flex-col items-center overflow-hidden rounded-xl border border-border bg-background px-6 pt-10">
       <h3 className="text-center text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
         Every deploy reaches nine regions
       </h3>
-      <p className="mt-2 max-w-sm text-center text-sm text-white/60">Drag the globe to spin it, or focus it and use the arrow keys.</p>
-      <div className="relative -mb-40 mt-8 w-full max-w-[460px]">
-        <Globe markers={regions} label="Globe showing nine edge regions" />
+      <p className="mt-2 max-w-sm text-center text-sm text-muted-foreground">Drag the globe to spin it, or focus it and use the arrow keys.</p>
+      <div className="relative -mb-8 mt-4 sm:-mb-20 w-full max-w-[460px]">
+        <Globe baseColor="#c5cee9" glowColor="#393a64" markers={regions} label="Globe showing nine edge regions" />
       </div>
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-linear-to-t from-background to-transparent" />
     </div>
   );
 }

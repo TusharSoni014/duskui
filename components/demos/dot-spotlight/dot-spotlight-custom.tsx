@@ -11,10 +11,10 @@ export default function DotSpotlightCustom() {
       {variants.map((variant) => (
         <div
           key={variant.label}
-          className="relative flex h-56 items-end overflow-hidden rounded-xl border border-white/10 bg-background p-4"
+          className="relative flex h-56 items-end overflow-hidden rounded-xl border border-border bg-background p-4"
         >
           <DotSpotlight {...variant.props} />
-          <span className="relative font-mono text-xs text-white/70">{variant.label}</span>
+          <span className="relative font-mono text-xs text-foreground/70">{variant.label}</span>
         </div>
       ))}
     </div>

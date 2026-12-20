@@ -2,7 +2,7 @@ import { Globe } from "@/components/dusk/globe/globe";
 
 export default function GlobeColors() {
   return (
-    <div className="grid w-full gap-6 rounded-xl border border-white/10 bg-background p-6 sm:grid-cols-2">
+    <div className="grid w-full gap-6 rounded-xl border border-border bg-background p-6 sm:grid-cols-2">
       <figure className="flex flex-col items-center gap-3">
         <Globe
           className="max-w-[240px]"
@@ -13,7 +13,7 @@ export default function GlobeColors() {
           mapBrightness={5}
           label="Blue globe"
         />
-        <figcaption className="text-sm text-white/60">Custom colors</figcaption>
+        <figcaption className="text-sm text-muted-foreground">Custom colors</figcaption>
       </figure>
       <figure className="flex flex-col items-center gap-3">
         <Globe
@@ -29,7 +29,7 @@ export default function GlobeColors() {
           markers={[{ location: [-1.2921, 36.8219], size: 0.08 }]}
           label="Static warm-gray globe centred on Africa"
         />
-        <figcaption className="text-sm text-white/60">Static: no rotation or dragging</figcaption>
+        <figcaption className="text-sm text-muted-foreground">Static: no rotation or dragging</figcaption>
       </figure>
     </div>
   );

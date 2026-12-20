@@ -9,7 +9,7 @@ export default function ShineBorderWidthDemo() {
       <ShineBorder borderWidth={2} duration={6} color={["#f9a8d4", "#a5b4fc"]}>
         <div className="px-8 py-6 text-center">
           <p className="text-lg font-semibold">Thicker border</p>
-          <p className="text-sm text-white/60">borderWidth 2, duration 6</p>
+          <p className="text-sm text-muted-foreground">borderWidth 2, duration 6</p>
         </div>
       </ShineBorder>
     </>

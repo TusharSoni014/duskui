@@ -7,9 +7,9 @@ export default function ShineBorderDemo() {
       color={["#c4b5fd", "#7dd3fc"]}
       contentClassName="p-6"
     >
-      <p className="text-sm font-medium text-white/60">Team plan</p>
+      <p className="text-sm font-medium text-muted-foreground">Team plan</p>
       <p className="mt-2 text-xl font-semibold">$24 per seat, billed monthly</p>
-      <p className="mt-2 text-sm leading-relaxed text-white/60">
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
         Shared projects, role-based access and audit logs for your whole team.
       </p>
     </ShineBorder>

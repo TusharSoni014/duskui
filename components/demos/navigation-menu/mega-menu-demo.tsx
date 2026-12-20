@@ -21,24 +21,24 @@ const items: MegaMenuItem[] = [
     label: "Product",
     featured: {
       eyebrow: "New",
-      title: "Dusk Edge",
-      description: "Deploy animated UIs to 300+ regions in one push.",
-      href: "#edge",
+      title: "Globe",
+      description: "Plot your regions and spin the world.",
+      href: "/components/globe",
     },
     columns: [
       {
         heading: "Platform",
         links: [
-          { title: "Components", href: "#components", description: "60+ animated, accessible pieces.", icon: <Blocks /> },
-          { title: "Motion engine", href: "#motion", description: "Springs, layout and gestures.", icon: <Zap /> },
-          { title: "Analytics", href: "#analytics", description: "See what users interact with.", icon: <BarChart3 />, badge: "Beta" },
+          { title: "Components", href: "/components", description: "Explore the full library.", icon: <Blocks /> },
+          { title: "Card stack", href: "/components/card-stack", description: "Drag, swipe and reorder cards.", icon: <Zap /> },
+          { title: "Analytics", href: "/components/chart", description: "Compare metrics in interactive charts.", icon: <BarChart3 />, badge: "Beta" },
         ],
       },
       {
-        heading: "Security",
+        heading: "Workspace",
         links: [
-          { title: "Access control", href: "#access", description: "Roles, SSO and audit logs.", icon: <ShieldCheck /> },
-          { title: "Integrations", href: "#integrations", description: "Connect the tools you use.", icon: <Boxes /> },
+          { title: "Sign-in forms", href: "/components/input", description: "Email, passwords and one-time codes.", icon: <ShieldCheck /> },
+          { title: "Integrations", href: "/components/icon-cloud", description: "Browse tools in a rotating cloud.", icon: <Boxes /> },
         ],
       },
     ],
@@ -48,14 +48,14 @@ const items: MegaMenuItem[] = [
     columns: [
       {
         links: [
-          { title: "Startups", href: "#startups", description: "Ship a polished MVP fast.", icon: <Rocket /> },
-          { title: "Enterprise", href: "#enterprise", description: "Scale with governance.", icon: <Building2 /> },
+          { title: "Onboarding", href: "/components/stepper", description: "Step-by-step account setup.", icon: <Rocket /> },
+          { title: "Project boards", href: "/components/kanban", description: "Move tasks between columns.", icon: <Building2 /> },
         ],
       },
       {
         links: [
-          { title: "Design systems", href: "#design-systems", description: "Start from tokens, not scratch.", icon: <Sparkles /> },
-          { title: "Developers", href: "#developers", description: "Typed APIs, copy-paste code.", icon: <Code2 /> },
+          { title: "Themes", href: "/components/theme-toggle", description: "Switch between light and dark.", icon: <Sparkles /> },
+          { title: "Terminal", href: "/components/terminal-window", description: "Play a command sequence.", icon: <Code2 /> },
         ],
       },
     ],
@@ -66,14 +66,14 @@ const items: MegaMenuItem[] = [
       {
         heading: "Learn",
         links: [
-          { title: "Docs", href: "#docs", description: "Guides and API reference.", icon: <BookOpen /> },
-          { title: "Academy", href: "#academy", description: "Video courses on motion.", icon: <GraduationCap /> },
-          { title: "Support", href: "#support", description: "Talk to a human.", icon: <LifeBuoy /> },
+          { title: "Docs", href: "#api-reference", description: "Explore menu options.", icon: <BookOpen /> },
+          { title: "Text effects", href: "/components/text-animate", description: "Compare animation presets.", icon: <GraduationCap /> },
+          { title: "FAQs", href: "/components/accordion", description: "Expandable help topics.", icon: <LifeBuoy /> },
         ],
       },
     ],
   },
-  { label: "Pricing", href: "#pricing" },
+  { label: "Pricing", href: "/components/pricing-table" },
 ];
 
 export default function MegaMenuDemo() {

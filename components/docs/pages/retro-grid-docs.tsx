@@ -75,7 +75,7 @@ export function Hero() {
     props: [
       { name: "angle", type: "number", default: "65", description: "Tilt of the floor in degrees, clamped to 20–75." },
       { name: "cellSize", type: "number", default: "56", description: "Tile size in px at the bottom edge." },
-      { name: "color", type: "string", default: '"rgb(255 255 255)"', description: "Grid line and horizon color. Any CSS color." },
+      { name: "color", type: "string", default: '"var(--foreground, currentColor)"', description: "Grid line and horizon color. Any CSS color." },
       { name: "speed", type: "number", default: "1", description: "Scroll speed multiplier; 0 holds the floor still." },
       { name: "sun", type: "boolean", default: "false", description: "Show the striped sun on the horizon." },
       { name: "sunColors", type: "[string, string]", default: "shades of color", description: "Top and bottom colors of the sun gradient." },

@@ -71,6 +71,7 @@ function GroupMember({
 }) {
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = React.useState(false);
+  const from = reduceMotion ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.96 };
   // Pointer position across the avatar: -1 (left edge) … 1 (right edge).
   const pointer = useMotionValue(0);
   const rotate = useSpring(useTransform(pointer, [-1, 1], [-6, 6]), tiltSpring);
@@ -83,7 +84,7 @@ function GroupMember({
   };
 
   return (
-    <Tooltip open={open} onOpenChange={setOpen} delayDuration={0}>
+    <Tooltip tapToOpen={!onClick} open={open} onOpenChange={setOpen} delayDuration={0}>
       <TooltipTrigger asChild>
         <button
           type="button"
@@ -109,7 +110,8 @@ function GroupMember({
           <TooltipPrimitive.Portal forceMount key="tooltip">
             <TooltipPrimitive.Content
               forceMount
-              asChild
+              className="z-50"
+              aria-label={label}
               side="top"
               sideOffset={10}
               // Follow the avatar while it lifts on hover.
@@ -117,9 +119,9 @@ function GroupMember({
             >
               <motion.div
                 data-slot="tooltip-content"
-                initial={{ opacity: 0, y: 4, scale: 0.96 }}
+                initial={from}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 4, scale: 0.96, transition: { duration: 0.1 } }}
+                exit={{ ...from, transition: { duration: 0.1 } }}
                 transition={{ type: "spring", bounce: 0.1, duration: 0.25 }}
                 style={{ rotate, x, transformOrigin: "var(--radix-tooltip-content-transform-origin)" }}
                 className={cn(

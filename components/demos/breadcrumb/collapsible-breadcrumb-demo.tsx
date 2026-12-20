@@ -6,13 +6,13 @@ import { House } from "lucide-react";
 import { CollapsibleBreadcrumb } from "@/components/dusk/breadcrumb/collapsible-breadcrumb";
 
 const trail = [
-  { label: "Home", href: "#home", icon: <House aria-hidden /> },
-  { label: "Acme Inc.", href: "#acme" },
-  { label: "Projects", href: "#projects" },
-  { label: "Night Market", href: "#night-market" },
-  { label: "Design system", href: "#design-system" },
-  { label: "Components", href: "#components" },
-  { label: "Breadcrumb.tsx" },
+  { label: "Home", href: "/", icon: <House aria-hidden /> },
+  { label: "DuskUI", href: "https://github.com/TusharSoni014/duskui" },
+  { label: "Components", href: "/components" },
+  { label: "Navigation", href: "/components/navigation-menu" },
+  { label: "Breadcrumb", href: "/components/breadcrumb" },
+  { label: "Examples", href: "#examples" },
+  { label: "Responsive trail" },
 ];
 
 export default function CollapsibleBreadcrumbDemo() {

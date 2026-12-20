@@ -69,7 +69,7 @@ export function Hero() {
     intro: <>Any other <Code>div</Code> prop is passed to the root.</>,
     props: [
       { name: "variant", type: '"flat" | "perspective"', default: '"flat"', description: "Blueprint grid or receding floor." },
-      { name: "color", type: "string", default: '"rgb(255 255 255)"', description: "Line and scan color, mixed down to a faint tint. Any CSS color." },
+      { name: "color", type: "string", default: '"var(--foreground, currentColor)"', description: "Line and scan color, mixed down to a faint tint. Any CSS color." },
       { name: "cellSize", type: "number", default: "40", description: "Size of one grid cell in px." },
       { name: "speed", type: "number", default: "1", description: "Speed multiplier for the floor and the scan line." },
       { name: "scanLine", type: "boolean", default: "true", description: "Sweep a faint scan line across the grid." },

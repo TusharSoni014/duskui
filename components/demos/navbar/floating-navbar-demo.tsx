@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { Button } from "@/components/ui/button";
+import { Landscape } from "@/components/demos/art/landscape";
 import { FloatingNavbar } from "@/components/dusk/navbar/floating-navbar";
 
 const links = [
@@ -22,7 +23,7 @@ export default function FloatingNavbarDemo() {
     setActive(href);
     const section = scroller.current?.querySelector<HTMLElement>(`[data-section="${href.slice(1)}"]`);
     if (section && scroller.current) {
-      scroller.current.scrollTo({ top: section.offsetTop - 8, behavior: "smooth" });
+      scroller.current.scrollTo({ top: section.offsetTop - 74, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }
   };
 
@@ -32,7 +33,7 @@ export default function FloatingNavbarDemo() {
       role="region"
       tabIndex={0}
       aria-label="Scroll the preview to hide and reveal the navbar"
-      className="relative h-[26rem] w-full overflow-y-auto overscroll-contain rounded-xl border border-white/10 bg-background outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      className="relative h-[26rem] w-full overflow-y-auto overscroll-contain rounded-xl border border-border bg-background outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >
       <FloatingNavbar
         container={scroller}
@@ -44,24 +45,26 @@ export default function FloatingNavbarDemo() {
             dusk.ui
           </span>
         }
-        actions={<Button size="sm">Get started</Button>}
+        actions={<Button size="sm" onClick={(event) => navigate("#pricing", event)}>See plans</Button>}
       />
       <div className="space-y-4 px-4 pt-4 pb-[60vh]">
-        {links.map((link) => (
+        {links.map((link, i) => (
           <section
             key={link.href}
             data-section={link.href.slice(1)}
-            className="rounded-xl border border-white/10 bg-card p-6"
+            className="rounded-xl border border-border bg-card p-6"
           >
             <h3 className="text-lg font-semibold">{link.label}</h3>
             <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
-              Scroll down and the navbar slides away to give the content room; scroll up a little and
-              it drops right back. Click a link and the pill glides over.
+              {[
+                "Scroll down to hide the navbar. Scroll up to bring it back.",
+                "Explore animated backgrounds, interactive cards and text effects.",
+                "Browse all the examples and copy their source for free.",
+                "New in this release. Touch tooltips and responsive menus.",
+              ][i]}
             </p>
-            <div className="mt-4 grid grid-cols-3 gap-3">
-              {[0, 1, 2].map((n) => (
-                <div key={n} className="h-16 rounded-lg bg-white/5" />
-              ))}
+            <div className="group/scene relative mt-4 h-32 overflow-hidden rounded-lg">
+              <Landscape scene={(["tide", "forest", "violet", "dawn"] as const)[i]} />
             </div>
           </section>
         ))}

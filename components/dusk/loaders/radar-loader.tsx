@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 
 // Bearings are clockwise from north, distances are fractions of the radius.
 const contacts = [
@@ -11,6 +11,9 @@ const contacts = [
 ] as const;
 
 const styles = `
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="radar-loader"] { --dusk-radar-play: paused }
+}
 @keyframes dusk-radar-turn { to { transform: rotate(1turn) } }
 @keyframes dusk-radar-echo {
   0%, 100% { opacity: 1; transform: scale(1) }
@@ -32,8 +35,7 @@ export function RadarLoader({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const visible = useInView(ref);
-  const reduced = useReducedMotion();
-  const running = visible && !reduced && Number.isFinite(period) && period > 0;
+  const running = visible && Number.isFinite(period) && period > 0;
   const playState = running ? "running" : "paused";
 
   // Keep the sweep and all echoes on the same one-second timeline.
@@ -54,6 +56,7 @@ export function RadarLoader({
     <span
       ref={ref}
       role="status"
+      data-slot="radar-loader"
       className={className}
       style={{
         position: "relative",
@@ -106,7 +109,7 @@ export function RadarLoader({
         style={{
           background:
             "conic-gradient(transparent 260deg, color-mix(in srgb, currentColor 46%, transparent) 359.9deg, transparent 360deg)",
-          animation: `dusk-radar-turn 1s linear infinite ${playState}`,
+          animation: `dusk-radar-turn 1s linear infinite var(--dusk-radar-play, ${playState})`,
         }}
       >
         <span className="absolute top-0 left-1/2 h-1/2 w-[max(1px,2%)] -translate-x-1/2 rounded-full bg-current" />
@@ -121,7 +124,7 @@ export function RadarLoader({
             style={{
               left: `${(50 + 48 * distance * Math.sin(radians)).toFixed(3)}%`,
               top: `${(50 - 48 * distance * Math.cos(radians)).toFixed(3)}%`,
-              animation: `dusk-radar-echo 1s linear ${angle / 360 - 1}s infinite ${playState}`,
+              animation: `dusk-radar-echo 1s linear ${angle / 360 - 1}s infinite var(--dusk-radar-play, ${playState})`,
             }}
           />
         );

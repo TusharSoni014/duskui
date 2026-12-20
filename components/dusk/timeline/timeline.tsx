@@ -97,7 +97,7 @@ export function Timeline({
           {/* Rail: a dim track with the scroll-driven fill on top. */}
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-y-[calc(var(--tl-dot)/2)] left-[calc(var(--tl-dot)/2)] w-px -translate-x-1/2 bg-white/10 @xl:left-[calc(var(--tl-date)+var(--tl-gap)+var(--tl-dot)/2)]"
+            className="pointer-events-none absolute inset-y-[calc(var(--tl-dot)/2)] left-[calc(var(--tl-dot)/2)] w-px -translate-x-1/2 bg-foreground/10 @xl:left-[calc(var(--tl-date)+var(--tl-gap)+var(--tl-dot)/2)]"
           >
             <motion.span
               className={cn(
@@ -214,7 +214,7 @@ export function TimelineItem({
         <motion.time
           dateTime={dateTime}
           style={{ opacity }}
-          className="mb-1 block text-xs font-medium text-white/50 transition-colors duration-300 group-data-reached/tl:text-white/80 @xl:sticky @xl:top-(--tl-sticky) @xl:mb-0 @xl:pt-1 @xl:text-sm"
+          className="mb-1 block text-xs font-medium text-muted-foreground transition-colors duration-300 group-data-reached/tl:text-foreground/80 @xl:sticky @xl:top-(--tl-sticky) @xl:mb-0 @xl:pt-1 @xl:text-sm"
         >
           {date}
         </motion.time>
@@ -226,7 +226,7 @@ export function TimelineItem({
           ref={dotRef}
           aria-hidden
           className={cn(
-            "relative z-10 flex size-(--tl-dot) items-center justify-center rounded-full border border-white/15 bg-background text-white/55",
+            "relative z-10 flex size-(--tl-dot) items-center justify-center rounded-full border border-foreground/15 bg-background text-muted-foreground",
             "transition-[color,border-color] duration-300 [&_svg]:size-3.5",
             "group-data-reached/tl:border-primary group-data-reached/tl:text-primary"
           )}
@@ -238,8 +238,8 @@ export function TimelineItem({
       </div>
 
       <motion.div style={{ opacity, y }} className="col-start-2 row-start-2 min-w-0 @xl:col-start-3 @xl:row-start-1 @xl:row-span-2">
-        <Title className="text-base font-semibold tracking-tight text-white @xl:pt-0.5">{title}</Title>
-        {children && <div className="mt-2 text-sm leading-relaxed text-white/60">{children}</div>}
+        <Title className="text-base font-semibold tracking-tight text-foreground @xl:pt-0.5">{title}</Title>
+        {children && <div className="mt-2 text-sm leading-relaxed text-muted-foreground">{children}</div>}
       </motion.div>
     </li>
   );

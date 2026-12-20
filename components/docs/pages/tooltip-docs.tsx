@@ -93,6 +93,7 @@ export function CopyButton() {
         { name: "side", type: '"top" | "right" | "bottom" | "left"', default: '"top"', description: "Preferred side; flips on collision." },
         { name: "sideOffset", type: "number", default: "2 (8 without arrow)", description: "Distance from the trigger in px." },
         { name: "delayDuration", type: "number", default: "150", description: "Hover delay before opening, in ms." },
+        { name: "tapToOpen", type: "boolean", default: "false", description: "Tap to toggle an informational tooltip on touch screens." },
         { name: "showArrow", type: "boolean", default: "true", description: "Render the arrow." },
         { name: "open / defaultOpen / onOpenChange", type: "boolean / (open: boolean) => void", description: "Controlled or initial state." },
         { name: "align / collisionPadding / className…", type: "Radix TooltipContent props", description: "Forwarded to the content." },
@@ -135,6 +136,7 @@ export function CopyButton() {
     props: [
       { name: "side / align", type: '"top" | "right" | "bottom" | "left" / "start" | "center" | "end"', default: '"top" / "center"', description: "On TooltipContent." },
       { name: "sideOffset", type: "number", default: "0", description: "On TooltipContent: distance from the trigger (the arrow adds its own height)." },
+      { name: "tapToOpen", type: "boolean", default: "false", description: "On Tooltip. Allow tap to toggle when the trigger has no other action." },
       { name: "showArrow", type: "boolean", default: "true", description: "On TooltipContent: render the arrow." },
       { name: "delayDuration", type: "number", default: "0", description: "On TooltipProvider or Tooltip: hover delay in ms." },
       { name: "open / defaultOpen / onOpenChange", type: "boolean / (open: boolean) => void", description: "On Tooltip: controlled or initial state." },

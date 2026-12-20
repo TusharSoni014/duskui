@@ -15,8 +15,8 @@ export default function GlassCardBlur() {
         {levels.map((level) => (
           <GlassCard key={level.blur} blur={level.blur} tint={level.tint} className="p-5">
             <p className="text-sm font-semibold">{level.label}</p>
-            <p className="mt-1 text-xs text-white/70">blur={level.blur}</p>
-            <p className="mt-6 text-sm leading-relaxed text-white/80">
+            <p className="mt-1 text-xs text-foreground/70">blur={level.blur}</p>
+            <p className="mt-6 text-sm leading-relaxed text-foreground/80">
               Higher blur hides more of what sits behind the card.
             </p>
           </GlassCard>

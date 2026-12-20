@@ -84,7 +84,7 @@ function resolveColor(host: HTMLElement, color: string): string {
  */
 export function Particles({
   quantity = 50,
-  color = "rgb(255 255 255)",
+  color = "var(--foreground, currentColor)",
   size = 1.1,
   ease = 0.08,
   interaction = "repel",

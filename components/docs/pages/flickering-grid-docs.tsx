@@ -78,7 +78,7 @@ export function Status() {
       { name: "squareSize", type: "number", default: "4", description: "Side of each square in px." },
       { name: "gap", type: "number", default: "6", description: "Space between squares in px." },
       { name: "flickerChance", type: "number", default: "0.15", description: "Chance per square per second of changing brightness; 0 holds it still." },
-      { name: "color", type: "string", default: '"rgb(255 255 255)"', description: "Square color. Any CSS color, including theme variables." },
+      { name: "color", type: "string", default: '"var(--foreground, currentColor)"', description: "Square color. Any CSS color, including theme variables." },
       { name: "maxOpacity", type: "number", default: "0.15", description: "Opacity of the brightest square, 0–1." },
       { name: "seed", type: "number", default: "1", description: "Seed for a different, but stable, pattern." },
       { name: "text", type: "string", description: "Only draw squares inside this text." },

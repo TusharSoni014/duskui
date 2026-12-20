@@ -14,6 +14,7 @@ export default function AnimatedTooltipDemo() {
     <div role="toolbar" aria-label="Formatting" className="flex gap-1 rounded-xl border bg-card p-1.5">
       {tools.map(({ label, keys, icon: Icon }) => (
         <AnimatedTooltip
+          tapToOpen
           key={label}
           content={
             <span className="flex items-center gap-2">

@@ -14,7 +14,7 @@ export default function ScratchToRevealGrid() {
           <ScratchToReveal
             key={i}
             aria-label={`Tile ${i + 1}`}
-            className="size-24 rounded-lg border border-white/10"
+            className="size-24 rounded-lg border border-border"
             brushSize={12}
             minScratchPercentage={30}
             hint={null}
@@ -24,12 +24,12 @@ export default function ScratchToRevealGrid() {
               <span className="text-3xl" aria-hidden>
                 {prize.emoji}
               </span>
-              <span className="text-[11px] text-white/60">{prize.label}</span>
+              <span className="text-[11px] text-muted-foreground">{prize.label}</span>
             </div>
           </ScratchToReveal>
         ))}
       </div>
-      <p className="text-xs text-white/55">Small brush, 30% threshold</p>
+      <p className="text-xs text-muted-foreground">Small brush, 30% threshold</p>
     </div>
   );
 }

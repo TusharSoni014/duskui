@@ -110,13 +110,14 @@ export function ProfileHoverCard({
               asChild
               side={side}
               align={align}
+              collisionPadding={12}
               sideOffset={sideOffset}
               {...props}
             >
               <motion.div
                 data-slot="profile-hover-card"
                 className={cn(
-                  "z-50 w-80 overflow-hidden rounded-xl border bg-popover text-popover-foreground outline-none",
+                  "z-50 w-80 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-xl border bg-popover text-popover-foreground outline-none",
                   "origin-(--radix-hover-card-content-transform-origin)",
                   "shadow-lg",
                   className

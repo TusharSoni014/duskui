@@ -6,7 +6,7 @@ export default function LensPattern() {
       zoom={3.5}
       size={220}
       aria-label="Dot grid magnifier. Use the arrow keys to move the lens."
-      className="h-72 w-full max-w-xl border border-white/10"
+      className="h-72 w-full max-w-xl border border-border"
     >
       <div
         className="size-full bg-card"

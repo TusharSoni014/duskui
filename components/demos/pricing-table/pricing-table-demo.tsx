@@ -1,3 +1,6 @@
+"use client";
+
+import * as React from "react";
 import { PricingTable, type PricingPlan } from "@/components/dusk/pricing-table/pricing-table";
 
 const plans: PricingPlan[] = [
@@ -29,5 +32,13 @@ const plans: PricingPlan[] = [
 ];
 
 export default function PricingTableDemo() {
-  return <PricingTable plans={plans} defaultBilling="yearly" className="max-w-3xl" />;
+  const [selection, setSelection] = React.useState("");
+  const choices = plans.map((plan) => ({
+    ...plan,
+    cta: {
+      label: selection === plan.id ? "Selected" : plan.cta.label,
+      onClick: () => setSelection(plan.id),
+    },
+  }));
+  return <PricingTable plans={choices} defaultBilling="yearly" className="max-w-3xl" />;
 }

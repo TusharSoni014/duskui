@@ -6,7 +6,7 @@ export default function DataStreamDivider() {
       <div className="relative h-16 w-full">
         <DataStream lanes={5} density={0.4} direction="left" />
       </div>
-      <p className="text-center text-sm text-white/50">A thin band of lanes makes an animated section divider.</p>
+      <p className="text-center text-sm text-muted-foreground">A thin band of lanes makes an animated section divider.</p>
     </div>
   );
 }

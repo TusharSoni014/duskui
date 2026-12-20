@@ -5,11 +5,11 @@ export default function HoverCardBasicDemo() {
   return (
     <HoverCard>
       <HoverCardTrigger asChild>
-        <a href="#" className="rounded-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50">
+        <button type="button" className="rounded-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50">
           @duskui
-        </a>
+        </button>
       </HoverCardTrigger>
-      <HoverCardContent className="w-80" showArrow>
+      <HoverCardContent className="w-80 max-w-[calc(100vw-2rem)]" showArrow>
         <div className="flex gap-4">
           <span
             aria-hidden

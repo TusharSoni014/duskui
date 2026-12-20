@@ -12,7 +12,7 @@ export default function ShineBorderColorsDemo() {
       {cards.map((card) => (
         <ShineBorder key={card.title} color={card.color} contentClassName="p-5">
           <p className="font-semibold">{card.title}</p>
-          <p className="mt-1 text-sm text-white/60">
+          <p className="mt-1 text-sm text-muted-foreground">
             {Array.isArray(card.color) ? `${card.color.length} colors` : "Single color"}
           </p>
         </ShineBorder>

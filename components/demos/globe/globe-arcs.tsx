@@ -17,10 +17,10 @@ const arcs: GlobeArc[] = spokes.map((to) => ({ from: hub, to }));
 
 export default function GlobeArcs() {
   return (
-    <div className="flex w-full flex-col items-center gap-6 rounded-xl border border-white/10 bg-background p-6 sm:flex-row sm:justify-between sm:p-10">
+    <div className="flex w-full flex-col items-center gap-6 rounded-xl border border-border bg-background p-6 sm:flex-row sm:justify-between sm:p-10">
       <div className="max-w-xs">
-        <p className="text-sm font-medium text-white">Arcs</p>
-        <p className="mt-1 text-sm text-white/60">
+        <p className="text-sm font-medium text-foreground">Arcs</p>
+        <p className="mt-1 text-sm text-muted-foreground">
           Connect locations with curved arcs. The hub marker overrides the default color with its own.
         </p>
       </div>

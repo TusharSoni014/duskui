@@ -79,13 +79,13 @@ export function IceInput({
       ref={wrapperRef}
       data-slot="ice-input"
       className={cn(
-        "group/ice relative isolate w-full overflow-hidden rounded-md border border-white/15",
+        "group/ice relative isolate w-full overflow-hidden rounded-md border border-foreground/15",
         "[--ice:var(--ice-color)] has-aria-invalid:[--ice:var(--destructive)] has-aria-invalid:border-destructive/60",
         // Fallback first: an opaque field when backdrop-filter isn't supported.
         "bg-[color-mix(in_oklab,var(--background)_90%,transparent)]",
         "supports-[backdrop-filter]:bg-[color-mix(in_oklab,var(--background)_40%,rgb(255_255_255/0.06))] supports-[backdrop-filter]:backdrop-blur-md supports-[backdrop-filter]:backdrop-saturate-150",
         "shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] transition-[border-color,box-shadow] duration-200 ease-out motion-reduce:transition-none",
-        "hover:border-white/25",
+        "hover:border-foreground/25",
         "has-[input:focus]:border-[color-mix(in_oklab,var(--ice)_55%,transparent)]",
         "has-[input:focus]:shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_0_0_3px_color-mix(in_oklab,var(--ice)_20%,transparent)]",
         "has-[input:disabled]:opacity-60",
@@ -107,7 +107,7 @@ export function IceInput({
       {icon && (
         <span
           aria-hidden
-          className="pointer-events-none absolute left-3 top-1/2 flex -translate-y-1/2 text-white/55 transition-colors duration-200 group-has-[input:focus]/ice:text-white/80 [&_svg:not([class*='size-'])]:size-4"
+          className="pointer-events-none absolute left-3 top-1/2 flex -translate-y-1/2 text-muted-foreground transition-colors duration-200 group-has-[input:focus]/ice:text-foreground/80 [&_svg:not([class*='size-'])]:size-4"
         >
           {icon}
         </span>
@@ -115,7 +115,7 @@ export function IceInput({
 
       <Input
         className={cn(
-          "h-10 rounded-[inherit] border-0 bg-transparent text-white shadow-none placeholder:text-white/50",
+          "h-10 rounded-[inherit] border-0 bg-transparent text-foreground shadow-none placeholder:text-muted-foreground",
           "hover:bg-transparent focus-visible:ring-0 dark:bg-transparent dark:hover:bg-transparent",
           icon && "pl-9",
           className

@@ -11,10 +11,10 @@ export default function RetroGridAngles() {
       {floors.map((floor) => (
         <div
           key={floor.label}
-          className="relative flex h-60 items-start overflow-hidden rounded-xl border border-white/10 bg-background p-4"
+          className="relative flex h-60 items-start overflow-hidden rounded-xl border border-border bg-background p-4"
         >
           <RetroGrid {...floor.props} />
-          <span className="relative font-mono text-xs text-white/70">{floor.label}</span>
+          <span className="relative font-mono text-xs text-foreground/70">{floor.label}</span>
         </div>
       ))}
     </div>

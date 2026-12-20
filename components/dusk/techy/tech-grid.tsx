@@ -35,7 +35,7 @@ const lines = (color: string) =>
  */
 export function TechGrid({
   variant = "flat",
-  color = "rgb(255 255 255)",
+  color = "var(--foreground, currentColor)",
   cellSize = 40,
   speed = 1,
   scanLine = true,

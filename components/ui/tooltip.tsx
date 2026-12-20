@@ -31,22 +31,72 @@ function TooltipProvider({
   )
 }
 
+const TapContext = React.createContext<{
+  open: boolean
+  setOpen: (next: boolean) => void
+} | null>(null)
+
 /** Root. Wraps itself in a TooltipProvider, like shadcn, so it works anywhere. */
 function Tooltip({
+  tapToOpen = false,
+  open,
+  defaultOpen,
+  onOpenChange,
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Root>) {
+}: React.ComponentProps<typeof TooltipPrimitive.Root> & {
+  /** Allow a tap to toggle an informational trigger with no other click action. */
+  tapToOpen?: boolean
+}) {
+  const [local, setLocal] = React.useState(defaultOpen ?? false)
+  const visible = open ?? local
+
+  function setOpen(next: boolean) {
+    if (open === undefined) setLocal(next)
+    onOpenChange?.(next)
+  }
+
   return (
     <TooltipProvider>
-      <TooltipPrimitive.Root data-slot="tooltip" {...props} />
+      <TapContext.Provider value={tapToOpen ? { open: visible, setOpen } : null}>
+        <TooltipPrimitive.Root
+          data-slot="tooltip"
+          open={tapToOpen ? visible : open}
+          defaultOpen={defaultOpen}
+          onOpenChange={tapToOpen ? setOpen : onOpenChange}
+          {...props}
+        />
+      </TapContext.Provider>
     </TooltipProvider>
   )
 }
 
 /** The element that shows the tooltip on hover and keyboard focus. Use `asChild` for your own button. */
 function TooltipTrigger({
+  onPointerDown,
+  onClick,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
+  const tap = React.useContext(TapContext)
+  const next = React.useRef<boolean | null>(null)
+  return (
+    <TooltipPrimitive.Trigger
+      data-slot="tooltip-trigger"
+      {...props}
+      onPointerDown={(event) => {
+        onPointerDown?.(event)
+        // Radix closes an open tooltip on pointer down, before click fires.
+        next.current = tap && event.pointerType === "touch" ? !tap.open : null
+      }}
+      onClick={(event) => {
+        onClick?.(event)
+        if (tap && next.current !== null && event.detail > 0 && !event.defaultPrevented) {
+          event.preventDefault()
+          tap.setOpen(next.current)
+        }
+        next.current = null
+      }}
+    />
+  )
 }
 
 /** The floating label, portalled to `document.body`. */

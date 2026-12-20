@@ -11,12 +11,12 @@ export default function AuroraBackgroundColors() {
       {palettes.map((palette) => (
         <div
           key={palette.label}
-          className="relative flex h-56 items-end overflow-hidden rounded-xl border border-white/10 bg-background p-4"
+          className="relative flex h-56 items-end overflow-hidden rounded-xl border border-border bg-background p-4"
         >
           <AuroraBackground colors={palette.colors} />
           <div className="relative">
-            <p className="text-sm font-medium text-white">{palette.label}</p>
-            <p className="text-xs text-white/60">{palette.colors.length} colors</p>
+            <p className="text-sm font-medium text-foreground">{palette.label}</p>
+            <p className="text-xs text-muted-foreground">{palette.colors.length} colors</p>
           </div>
         </div>
       ))}

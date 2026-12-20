@@ -72,7 +72,11 @@ function ContextMenuRadioGroup({
 }
 
 const surface = [
-  "z-50 min-w-[8rem] overflow-x-hidden overflow-y-auto rounded-lg border bg-popover p-1 text-popover-foreground",
+  "z-50 min-w-[min(8rem,calc(100vw-16px))] overflow-x-hidden overflow-y-auto rounded-lg border bg-popover p-1 text-popover-foreground",
+  // A submenu can be wider than the gap beside its parent. Allow it to overlap
+  // the parent by the missing width, keeping an 8px gutter at the screen edge.
+  "[--menu-shift:max(0px,100%_-_var(--radix-context-menu-content-available-width)_+_8px)]",
+  "data-[side=left]:translate-x-(--menu-shift) data-[side=right]:-translate-x-(--menu-shift)",
   "origin-(--radix-context-menu-content-transform-origin)",
   "shadow-md ease-out",
   "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:duration-150",
@@ -91,7 +95,7 @@ function ContextMenuContent({
         data-slot="context-menu-content"
         className={cn(
           surface,
-          "max-h-(--radix-context-menu-content-available-height)",
+          "max-h-(--radix-context-menu-content-available-height) max-w-[calc(var(--radix-context-menu-content-available-width)-8px)]",
           className
         )}
         {...props}
@@ -173,6 +177,7 @@ function ContextMenuSubContent({
         data-slot="context-menu-sub-content"
         className={cn(
           surface,
+          "max-h-(--radix-context-menu-content-available-height) max-w-[calc(100vw-16px)]",
           "data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2",
           "motion-reduce:data-[side=left]:slide-in-from-right-0 motion-reduce:data-[side=right]:slide-in-from-left-0",
           className

@@ -29,10 +29,10 @@ const alertVariants = cva(
         destructive:
           "border-destructive/30 bg-destructive/[0.08] text-destructive *:data-[slot=alert-description]:text-destructive",
         success:
-          "border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-300 *:data-[slot=alert-description]:text-emerald-100/70",
+          "border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-800 dark:text-emerald-300 *:data-[slot=alert-description]:text-emerald-900 dark:*:data-[slot=alert-description]:text-emerald-100/70",
         warning:
-          "border-amber-400/20 bg-amber-400/[0.06] text-amber-300 *:data-[slot=alert-description]:text-amber-100/70",
-        info: "border-sky-400/20 bg-sky-400/[0.06] text-sky-300 *:data-[slot=alert-description]:text-sky-100/70",
+          "border-amber-400/20 bg-amber-400/[0.06] text-amber-800 dark:text-amber-300 *:data-[slot=alert-description]:text-amber-900 dark:*:data-[slot=alert-description]:text-amber-100/70",
+        info: "border-sky-400/20 bg-sky-400/[0.06] text-sky-800 dark:text-sky-300 *:data-[slot=alert-description]:text-sky-900 dark:*:data-[slot=alert-description]:text-sky-100/70",
       },
     },
     defaultVariants: {

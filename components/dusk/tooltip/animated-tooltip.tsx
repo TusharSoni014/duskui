@@ -25,6 +25,8 @@ export interface AnimatedTooltipProps
   /** Hover delay in ms before opening. */
   delayDuration?: number;
   showArrow?: boolean;
+  /** Tap to show the label on touch screens for triggers without another action. */
+  tapToOpen?: boolean;
 }
 
 const spring: Transition = { type: "spring", bounce: 0.1, duration: 0.2 };
@@ -54,6 +56,7 @@ export function AnimatedTooltip({
   onOpenChange,
   delayDuration = 150,
   showArrow = true,
+  tapToOpen = false,
   className,
   ...props
 }: AnimatedTooltipProps) {
@@ -61,6 +64,7 @@ export function AnimatedTooltip({
   const [uncontrolled, setUncontrolled] = React.useState(defaultOpen);
   const open = openProp ?? uncontrolled;
   const offset = reduceMotion ? {} : fromSide[side];
+  const startScale = reduceMotion ? 1 : 0.96;
 
   const setOpen = (next: boolean) => {
     if (openProp === undefined) setUncontrolled(next);
@@ -68,20 +72,20 @@ export function AnimatedTooltip({
   };
 
   return (
-    <Tooltip open={open} onOpenChange={setOpen} delayDuration={delayDuration}>
+    <Tooltip tapToOpen={tapToOpen} open={open} onOpenChange={setOpen} delayDuration={delayDuration}>
       <TooltipTrigger asChild>{children}</TooltipTrigger>
       <AnimatePresence>
         {open && (
           // forceMount lets AnimatePresence keep the content around for the exit animation.
           <TooltipPrimitive.Portal forceMount key="tooltip">
-            <TooltipPrimitive.Content forceMount asChild side={side} sideOffset={sideOffset ?? (showArrow ? 2 : 8)} {...props}>
+            <TooltipPrimitive.Content forceMount className="z-50" side={side} sideOffset={sideOffset ?? (showArrow ? 2 : 8)} {...props}>
               <motion.div
                 data-slot="tooltip-content"
-                initial={{ opacity: 0, scale: 0.96, ...offset }}
+                initial={{ opacity: 0, scale: startScale, ...offset }}
                 animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
                 exit={{
                   opacity: 0,
-                  scale: 0.96,
+                  scale: startScale,
                   ...offset,
                   transition: { duration: 0.1, ease: "easeIn" },
                 }}

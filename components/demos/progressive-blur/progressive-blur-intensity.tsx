@@ -15,13 +15,13 @@ export default function ProgressiveBlurIntensity() {
       {levels.map((level) => (
         <div
           key={level.blurIntensity}
-          className="relative h-56 overflow-hidden rounded-xl border border-white/10 bg-card p-4"
+          className="relative h-56 overflow-hidden rounded-xl border border-border bg-card p-4"
         >
-          <p className="text-sm leading-relaxed text-white/85">
+          <p className="text-sm leading-relaxed text-foreground/85">
             {text} {text}
           </p>
           <ProgressiveBlur position="bottom" blurIntensity={level.blurIntensity} height={level.height} />
-          <code className="absolute bottom-3 left-4 z-20 font-mono text-[11px] text-white">
+          <code className="absolute bottom-3 left-4 z-20 font-mono text-[11px] text-foreground">
             blurIntensity={level.blurIntensity}
           </code>
         </div>

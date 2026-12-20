@@ -55,17 +55,17 @@ export default function ProfileHoverCardDemo() {
     <p className="max-w-md text-center text-sm leading-7 text-muted-foreground">
       Reviewed by{" "}
       <ProfileHoverCard user={ada} action={<FollowButton />}>
-        <a href="#" className={mention}>
+        <button type="button" className={mention}>
           @adakim
-        </a>
+        </button>
       </ProfileHoverCard>{" "}
       and{" "}
       <ProfileHoverCard user={leo} action={<FollowButton />}>
-        <a href="#" className={mention}>
+        <button type="button" className={mention}>
           @leopark
-        </a>
+        </button>
       </ProfileHoverCard>
-      . Hover or focus a name to see their profile.
+      . Tap, hover or focus a name to see their profile.
     </p>
   );
 }

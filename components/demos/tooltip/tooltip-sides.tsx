@@ -7,7 +7,7 @@ export default function TooltipSidesDemo() {
   return (
     <>
       {sides.map((side) => (
-        <Tooltip key={side}>
+        <Tooltip tapToOpen key={side}>
           <TooltipTrigger asChild>
             <Button variant="outline" className="capitalize">
               {side}

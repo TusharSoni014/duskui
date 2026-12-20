@@ -91,7 +91,11 @@ function surfaceVariants(reduceMotion: boolean, stagger: number, fromX = 0): Var
 }
 
 const surfaceClass = cn(
-  "z-50 min-w-52 overflow-x-hidden overflow-y-auto rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg outline-none",
+  "z-50 min-w-[min(13rem,calc(100vw-16px))] overflow-x-hidden overflow-y-auto rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg outline-none",
+  // A submenu can be wider than the gap beside its parent. Allow it to overlap
+  // the parent by the missing width, keeping an 8px gutter at the screen edge.
+  "[--menu-shift:max(0px,100%_-_var(--radix-context-menu-content-available-width)_+_8px)]",
+  "data-[side=left]:translate-x-(--menu-shift) data-[side=right]:-translate-x-(--menu-shift)",
   "origin-(--radix-context-menu-content-transform-origin)"
 );
 
@@ -129,7 +133,7 @@ export function AnimatedContextMenuContent({
             {...props}
           >
             <motion.div
-              className={cn(surfaceClass, "max-h-(--radix-context-menu-content-available-height)", className)}
+              className={cn(surfaceClass, "max-h-(--radix-context-menu-content-available-height) max-w-[calc(var(--radix-context-menu-content-available-width)-8px)]", className)}
               variants={surfaceVariants(reduceMotion, stagger)}
               initial="closed"
               animate="open"
@@ -494,7 +498,7 @@ export function AnimatedContextMenuSubContent({
             {...props}
           >
             <motion.div
-              className={cn(surfaceClass, "min-w-44", className)}
+              className={cn(surfaceClass, "min-w-44 max-w-[calc(100vw-16px)] max-h-(--radix-context-menu-content-available-height)", className)}
               variants={surfaceVariants(reduceMotion, stagger, -8)}
               initial="closed"
               animate="open"

@@ -74,8 +74,8 @@ export function Hero() {
       </>
     ),
     props: [
-      { name: "color", type: "string", default: '"rgb(255 255 255 / 0.4)"', description: "Color of the lit dots." },
-      { name: "dotColor", type: "string", default: '"rgb(255 255 255 / 0.1)"', description: "Color of the resting dots." },
+      { name: "color", type: "string", default: '"color-mix(in oklab, currentColor 40%, transparent)"', description: "Color of the lit dots." },
+      { name: "dotColor", type: "string", default: '"color-mix(in oklab, currentColor 12%, transparent)"', description: "Color of the resting dots." },
       { name: "gap", type: "number", default: "20", description: "Distance between dots in px." },
       { name: "dotSize", type: "number", default: "1.25", description: "Dot radius in px." },
       { name: "radius", type: "number", default: "160", description: "Radius of the spotlight in px." },
