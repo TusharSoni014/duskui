@@ -13,8 +13,8 @@ import {
 import { InstallTabs } from "@/components/docs/install-tabs";
 import { Toc, type TocItem } from "@/components/docs/toc";
 import registry from "@/registry.json";
-import { createInstallResolver } from "@/lib/registry-dependencies";
-import { readSource } from "@/lib/source";
+import { createExampleResolver, createInstallResolver } from "@/lib/registry-dependencies";
+import { readExample, readSource } from "@/lib/source";
 import { registryUrl } from "@/lib/site";
 
 /** A live example. `file` is the demo path relative to the repo root; its source fills the Code tab. */
@@ -56,12 +56,33 @@ export type DocConfig = {
   accessibility?: React.ReactNode[];
 };
 
+const resolveExample = createExampleResolver(registry.items);
+
 async function Preview({ Demo, file, minHeight }: Pick<DocExample, "Demo" | "file" | "minHeight">) {
-  const code = await readSource(file);
+  const code = await readExample(file);
+  const { components, packages } = resolveExample(code);
+  const urls = components.map(name => name === "utils" ? name : registryUrl(name));
+  const commands = [
+    urls.length && "npx shadcn@latest add " + urls.join(" "),
+    packages.length && "npm install " + packages.join(" "),
+  ].filter(Boolean).join("\n");
   return (
     <ComponentPreview
       minHeight={minHeight}
-      code={<CodeBlock code={code} title={file.split("/").pop()} />}
+      code={
+        <>
+          <CodeBlock code={code} title={file.split("/").pop()} />
+          {commands && (
+            <CodeBlock
+              className="mt-3"
+              title="Install for this example"
+              lang="bash"
+              code={commands}
+              plain
+            />
+          )}
+        </>
+      }
     >
       <Demo />
     </ComponentPreview>

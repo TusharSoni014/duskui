@@ -22,6 +22,31 @@ export const readSource = cache(async (relativePath: string) => {
   return file.trimEnd();
 });
 
+// Copyable examples must not depend on private files from this docs app.
+// Inline the two shared fixtures from their real sources, including their imports.
+const fixtures = [
+  "components/demos/glass-card/glass-backdrop.tsx",
+  "components/demos/file-tree/project-files.ts",
+];
+
+export async function readExample(path: string) {
+  let code = await readSource(path);
+  if (!code.includes("@/components/demos/")) return code;
+  for (const file of fixtures) {
+    const specifier = "@/" + file.replace(/\.tsx?$/, "");
+    const line = code.split("\n").find(s => s.startsWith("import ") && s.includes(specifier));
+    if (!line) continue;
+    const source = await readSource(file);
+    if (source.startsWith('"use client";') && !code.startsWith('"use client";')) {
+      code = '"use client";\n\n' + code;
+    }
+    const helper = source.replace(/^"use client";\s*/, "").replace(/^export /m, "");
+    code = code.replace(line, () => helper);
+  }
+  if (code.includes("@/components/demos/")) throw new Error("Missing example fixture in " + path);
+  return code;
+}
+
 // One highlighter per process. It lives on globalThis so dev hot reloads reuse
 // it instead of piling up new instances. The JavaScript regex engine avoids the
 // Oniguruma WASM build, whose memory got corrupted in long-running dev servers

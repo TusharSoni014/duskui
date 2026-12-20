@@ -1,6 +1,8 @@
 // Run after building the registry. Pass a running site's origin to check rendered pages too.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { resolve as absolutePath } from "node:path";
+import ts from "typescript";
 import { createInstallResolver } from "../lib/registry-dependencies.ts";
 import { components } from "../lib/components-data.ts";
 
@@ -134,7 +136,12 @@ if (origin) {
   );
   const catalog = await get("/components");
   const queue = [...slugs];
-  let examples = 0;
+  const snippets = new Map();
+  const unescapeCode = (html) => html
+    .replace(/<[^>]+>/g, "")
+    .replace(/&#x([\da-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+    .replace(/&#(?:39|x27);/g, "'").replace(/&amp;/g, "&");
   async function checkPages() {
     while (queue.length) {
       const path = "/components/" + queue.shift();
@@ -144,19 +151,54 @@ if (origin) {
         "",
       );
       const previews = html.match(/aria-label="Preview or code"/g)?.length;
-      const code = html.match(
-        /id="[^"]+-Code-panel"[^>]*>[\s\S]*?<pre\b[^>]*><code>.+?<\/code>/gs,
-      );
-      assert(
-        previews && previews === code?.length,
-        `Missing preview or code at ${path}`,
-      );
-      assert(html.includes("shadcn@latest add"), `Missing install at ${path}`);
-      examples += previews;
+      const code = [...html.matchAll(
+        /id="[^"]+-Code-panel"[^>]*>.*?<pre\b[^>]*><code>(.+?)<\/code>/gs,
+      )];
+      assert(previews && previews === code.length, "Missing preview or code at " + path);
+      const commands = [...html.matchAll(
+        />Install for this example<\/span>.*?<pre\b[^>]*><code>(.+?)<\/code>/gs,
+      )];
+      assert.equal(commands.length, previews, "Missing example install at " + path);
+      code.forEach((match, index) => {
+        const source = unescapeCode(match[1]);
+        const command = unescapeCode(commands[index][1]);
+        const files = new Set();
+        const packages = new Set(["react", "react-dom", "next"]);
+        for (const arg of command.split(/\s+/)) {
+          if (/^https?:/.test(arg) || arg === "utils") {
+            const installed = resolve(arg.split("/").pop().replace(/\.json$/, ""));
+            installed.files.forEach((file) => files.add(file));
+            installed.packages.forEach((pkg) => packages.add(pkg));
+          }
+        }
+        for (const pkg of command.match(/npm install (.+)/)?.[1].split(" ") ?? [])
+          packages.add(pkg);
+        const name = path.slice(1).replace("/", "-") + "-" + (index + 1) + ".tsx";
+        for (const [, specifier] of source.matchAll(/\bfrom\s+["']([^"']+)["']/g)) {
+          const pkg = specifier.split("/").slice(0, specifier.startsWith("@") ? 2 : 1).join("/");
+          const installed = specifier.startsWith("@/")
+            ? [".ts", ".tsx"].some((ext) => files.has(specifier.slice(2) + ext))
+            : packages.has(pkg);
+          assert(installed, name + " needs " + specifier);
+        }
+        snippets.set(absolutePath(name).replaceAll("\\", "/"), source);
+      });
     }
   }
   await Promise.all(Array.from({ length: 4 }, checkPages));
   console.log(
-    `Checked ${examples} preview/code pairs across ${slugs.size} pages.`,
+    `Checked ${snippets.size} preview/code pairs across ${slugs.size} pages.`,
   );
+
+  // Compile the actual rendered snippets as standalone files. This catches errors
+  // introduced by highlighting or inlining helpers even if the docs app builds.
+  const config = ts.readConfigFile("tsconfig.json", ts.sys.readFile).config;
+  const { options } = ts.parseJsonConfigFileContent(config, ts.sys, process.cwd(), { incremental: false });
+  const host = ts.createCompilerHost(options);
+  const readFile = host.readFile;
+  host.readFile = (path) => snippets.get(path.replaceAll("\\", "/")) ?? readFile(path);
+  const program = ts.createProgram([...snippets.keys()], options, host);
+  const diagnostics = ts.getPreEmitDiagnostics(program);
+  assert.equal(diagnostics.length, 0, ts.formatDiagnostics(diagnostics.slice(0, 10), host));
+  console.log(`Type-checked all ${snippets.size} rendered snippets and verified example install commands.`);
 }

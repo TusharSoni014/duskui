@@ -38,3 +38,39 @@ export function createInstallResolver(items: Item[]) {
     return { packages, files };
   };
 }
+
+/** An example can combine multiple registry components and extra npm packages. */
+export function createExampleResolver(items: Item[]) {
+  const resolve = createInstallResolver(items);
+  const byImport = new Map<string, string>([["@/lib/utils", "utils"]]);
+  for (const item of items) {
+    for (const file of item.files) {
+      byImport.set("@/" + file.path.replace(/\.tsx?$/, ""), item.name);
+    }
+  }
+  return function resolveExample(code: string) {
+    const components = new Set<string>();
+    const packages = new Set<string>();
+    for (const [, specifier] of code.matchAll(/\bfrom\s+["']([^"']+)["']/g)) {
+      if (specifier.startsWith("@/") || specifier.startsWith(".")) {
+        const name = byImport.get(specifier);
+        if (!name) throw new Error("Unpublished example import " + specifier);
+        components.add(name);
+      } else {
+        const pkg = specifier.split("/").slice(0, specifier.startsWith("@") ? 2 : 1).join("/");
+        if (!["next", "react", "react-dom"].includes(pkg)) packages.add(pkg);
+      }
+    }
+
+    // Skip packages and nested components already installed by another item.
+    for (const name of components) {
+      const installed = resolve(name);
+      for (const dep of installed.packages) packages.delete(dep);
+      for (const path of installed.files) {
+        const dep = byImport.get("@/" + path.replace(/\.tsx?$/, ""));
+        if (dep && dep !== name) components.delete(dep);
+      }
+    }
+    return { components: [...components], packages: [...packages] };
+  };
+}

@@ -1,7 +1,7 @@
-import type { FileTreeItem } from "@/components/dusk/file-tree/file-tree";
+import type { FileTreeItem as ProjectFile } from "@/components/dusk/file-tree/file-tree";
 
 /** Sample data shared by the File Tree demos. */
-export const projectFiles: FileTreeItem[] = [
+export const projectFiles: ProjectFile[] = [
   {
     id: "app",
     name: "app",

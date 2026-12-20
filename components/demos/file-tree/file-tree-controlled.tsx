@@ -4,8 +4,8 @@ import * as React from "react";
 import { ChevronsDownUp, ChevronsUpDown } from "lucide-react";
 
 import { FileTree, type FileTreeItem } from "@/components/dusk/file-tree/file-tree";
-import { projectFiles } from "@/components/demos/file-tree/project-files";
 import { Button } from "@/components/ui/button";
+import { projectFiles } from "@/components/demos/file-tree/project-files";
 
 function folderIds(items: FileTreeItem[]): string[] {
   return items.flatMap((item) => (item.children ? [item.id, ...folderIds(item.children)] : []));

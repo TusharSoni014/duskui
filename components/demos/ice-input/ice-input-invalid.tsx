@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion as fieldMotion } from "motion/react";
 import { Mail } from "lucide-react";
 
 import { IceInput } from "@/components/dusk/glass/ice-input";
@@ -35,14 +35,14 @@ export default function IceInputInvalid() {
         <div id="ice-invalid-error" aria-live="polite" className="min-h-5">
           <AnimatePresence initial={false}>
             {invalid && (
-              <motion.p
+              <fieldMotion.p
                 className="text-sm text-rose-300"
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
               >
                 Enter a full email address, like ava@dusk.dev.
-              </motion.p>
+              </fieldMotion.p>
             )}
           </AnimatePresence>
         </div>
