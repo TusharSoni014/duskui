@@ -135,8 +135,53 @@ import { absoluteUrl, siteConfig } from "@/lib/site";
 
 type Params = { slug: string };
 
+import ParticleWaveDocs from "@/components/docs/pages/particle-wave-docs";
+import StarTunnelDocs from "@/components/docs/pages/star-tunnel-docs";
+import PrismGridDocs from "@/components/docs/pages/prism-grid-docs";
+import ConstellationDocs from "@/components/docs/pages/constellation-docs";
+import ContourLinesDocs from "@/components/docs/pages/contour-lines-docs";
+import DotRippleDocs from "@/components/docs/pages/dot-ripple-docs";
+import ShimmerButtonDocs from "@/components/docs/pages/shimmer-button-docs";
+import ReactionButtonDocs from "@/components/docs/pages/reaction-button-docs";
+import UndoButtonDocs from "@/components/docs/pages/undo-button-docs";
+import SplitFlapDocs from "@/components/docs/pages/split-flap-docs";
+import InkRevealDocs from "@/components/docs/pages/ink-reveal-docs";
+import KineticLinkDocs from "@/components/docs/pages/kinetic-link-docs";
+import FlashCardDocs from "@/components/docs/pages/flash-card-docs";
+import ChecklistCardDocs from "@/components/docs/pages/checklist-card-docs";
+import SparklineCardDocs from "@/components/docs/pages/sparkline-card-docs";
+import PocketNavDocs from "@/components/docs/pages/pocket-nav-docs";
+import ChapterRailDocs from "@/components/docs/pages/chapter-rail-docs";
+import PageJumperDocs from "@/components/docs/pages/page-jumper-docs";
+import PixelLoaderDocs from "@/components/docs/pages/pixel-loader-docs";
+import InfinityLoaderDocs from "@/components/docs/pages/infinity-loader-docs";
+import RadarLoaderDocs from "@/components/docs/pages/radar-loader-docs";
+import RecordButtonDocs from "@/components/docs/pages/record-button-docs";
+
 /** slug → docs page. Add new component docs here. */
 const docs: Record<string, React.ComponentType> = {
+  "particle-wave": ParticleWaveDocs,
+  "star-tunnel": StarTunnelDocs,
+  "prism-grid": PrismGridDocs,
+  "constellation": ConstellationDocs,
+  "contour-lines": ContourLinesDocs,
+  "dot-ripple": DotRippleDocs,
+  "shimmer-button": ShimmerButtonDocs,
+  "reaction-button": ReactionButtonDocs,
+  "undo-button": UndoButtonDocs,
+  "split-flap": SplitFlapDocs,
+  "ink-reveal": InkRevealDocs,
+  "kinetic-link": KineticLinkDocs,
+  "flash-card": FlashCardDocs,
+  "checklist-card": ChecklistCardDocs,
+  "sparkline-card": SparklineCardDocs,
+  "pocket-nav": PocketNavDocs,
+  "chapter-rail": ChapterRailDocs,
+  "page-jumper": PageJumperDocs,
+  "pixel-loader": PixelLoaderDocs,
+  "infinity-loader": InfinityLoaderDocs,
+  "radar-loader": RadarLoaderDocs,
+  "record-button": RecordButtonDocs,
   stepper: StepperDocs,
   rating: RatingDocs,
   kanban: KanbanDocs,

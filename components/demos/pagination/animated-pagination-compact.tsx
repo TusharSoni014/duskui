@@ -13,7 +13,7 @@ export default function AnimatedPaginationCompactDemo() {
           boundaryCount={2}
           labels={null}
           aria-label="Wide pagination"
-          className="mx-auto w-max"
+          className="mx-auto"
         />
       </div>
     </div>

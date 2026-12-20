@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flash-card",
+  "title": "Flash Card",
+  "description": "Flip a study card to check the answer. Both faces share a grid cell so the taller one sets the height and the page stays still.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/dusk/card/flash-card.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { RotateCw } from \"lucide-react\";\nexport function FlashCard({\n  question,\n  answer,\n}: {\n  question: string;\n  answer: string;\n}) {\n  const [open, setOpen] = useState(false);\n  const reduced = useReducedMotion();\n  return (\n    <button\n      type=\"button\"\n      aria-pressed={open}\n      onClick={() => setOpen(!open)}\n      className=\"w-full max-w-sm rounded-2xl break-words [perspective:900px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring\"\n    >\n      <motion.span\n        className=\"grid [transform-style:preserve-3d]\"\n        animate={{ rotateY: open ? 180 : 0 }}\n        transition={{ duration: reduced ? 0 : 0.42, ease: [0.3, 0.7, 0.3, 1] }}\n      >\n        {[question, answer].map((text, i) => (\n          <span\n            key={i}\n            aria-hidden={Number(open) !== i}\n            style={{ transform: i ? \"rotateY(180deg)\" : \"rotateY(0deg)\" }}\n            className=\"col-start-1 row-start-1 flex min-h-52 flex-col justify-between gap-4 rounded-2xl border bg-card p-5 text-card-foreground backface-hidden last:bg-primary last:text-primary-foreground\"\n          >\n            <span className=\"text-start text-xs font-medium opacity-80\">\n              {i ? \"Answer\" : \"Question\"}\n            </span>\n            <span className=\"font-serif text-2xl\">{text}</span>\n            <span className=\"flex items-center justify-end gap-2 text-xs\">\n              <RotateCw size={14} />\n              Flip card\n            </span>\n          </span>\n        ))}\n      </motion.span>\n    </button>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/dusk/card/flash-card.tsx"
+    }
+  ],
+  "categories": [
+    "card"
+  ],
+  "type": "registry:component"
+}

@@ -7,17 +7,15 @@ const frameworks = ["Next.js", "Remix", "Astro", "Vite", "Gatsby", "Nuxt", "Svel
 
 export default function SearchInputDemo() {
   const [query, setQuery] = React.useState("");
-  const [loading, setLoading] = React.useState(false);
-  const [results, setResults] = React.useState(frameworks);
+  const [settled, setSettled] = React.useState("");
+  const loading = query !== settled;
+  const results = frameworks.filter(f => f.toLowerCase().includes(settled.toLowerCase()));
 
   React.useEffect(() => {
-    setLoading(true);
-    const t = setTimeout(() => {
-      setResults(frameworks.filter((f) => f.toLowerCase().includes(query.toLowerCase())));
-      setLoading(false);
-    }, 400);
-    return () => clearTimeout(t);
-  }, [query]);
+    if (!loading) return;
+    const timer = setTimeout(() => setSettled(query), 400);
+    return () => clearTimeout(timer);
+  }, [query, loading]);
 
   return (
     <div className="w-full max-w-sm">
@@ -29,7 +27,7 @@ export default function SearchInputDemo() {
         placeholder="Search frameworks…"
         aria-label="Search frameworks"
       />
-      <p className="mt-3 text-xs text-muted-foreground">
+      <p aria-live="polite" className="mt-3 min-h-10 text-xs text-muted-foreground">
         {results.length ? results.join(" · ") : "No matches"}
       </p>
     </div>

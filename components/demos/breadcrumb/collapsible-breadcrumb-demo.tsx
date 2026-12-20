@@ -22,7 +22,7 @@ export default function CollapsibleBreadcrumbDemo() {
   return (
     <div className="flex w-full max-w-2xl flex-col gap-6">
       <div
-        className="rounded-xl border border-white/10 bg-card/60 px-4 py-3"
+        className="min-w-[min(100%,14rem)] rounded-xl border border-white/10 bg-card/60 px-4 py-3"
         style={{ width: `${width}%` }}
       >
         <CollapsibleBreadcrumb items={trail} />
@@ -38,7 +38,7 @@ export default function CollapsibleBreadcrumbDemo() {
           max={100}
           value={width}
           onChange={(e) => setWidth(Number(e.target.value))}
-          className="w-full accent-(--color-primary)"
+          className="min-w-0 w-full accent-(--color-primary)"
         />
         <span className="w-10 text-right tabular-nums">{width}%</span>
       </div>

@@ -8,7 +8,17 @@ import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 
 /** Reads a project file at build time so docs always show the real source. */
 export const readSource = cache(async (relativePath: string) => {
-  const file = await fs.readFile(path.join(process.cwd(), relativePath), "utf8");
+  const [root, ...parts] = relativePath.split("/");
+  if (!parts.length || parts.some(part => !/^[\w.-]+$/.test(part) || part === "..")) {
+    throw new Error(`Invalid documentation path: ${relativePath}`);
+  }
+  const name = parts.join("/");
+  const filePath = root === "components" ? path.join(process.cwd(), "components", name)
+    : root === "hooks" ? path.join(process.cwd(), "hooks", name)
+    : root === "lib" ? path.join(process.cwd(), "lib", name)
+    : null;
+  if (!filePath) throw new Error(`Unknown documentation source: ${relativePath}`);
+  const file = await fs.readFile(filePath, "utf8");
   return file.trimEnd();
 });
 

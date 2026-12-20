@@ -7,11 +7,7 @@ import { Countdown } from "@/components/dusk/countdown/countdown";
 const DAY = 86_400_000;
 
 export default function CountdownDemo() {
-  // Computed after mount so the server and the browser render the same placeholders.
-  const [launch, setLaunch] = React.useState<number | null>(null);
-  React.useEffect(() => {
-    setLaunch(Date.now() + 12 * DAY + 7 * 3_600_000 + 42 * 60_000);
-  }, []);
+  const [launch] = React.useState(() => Date.now() + 12 * DAY + 7 * 3_600_000 + 42 * 60_000);
 
   return (
     <div className="flex w-full flex-col items-center rounded-xl border border-white/10 bg-background px-6 py-12 text-center">

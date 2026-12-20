@@ -17,7 +17,7 @@ block, demo and page. When in doubt, remove the accessory.
    shadows on buttons, badges, dots, icons, inputs or cards. Depth comes from a
    1px border and, sparingly, a neutral shadow (`shadow-sm` / `shadow-md`, black).
    Exception: components named for the effect (`glow-text`, `neon-*`), toned down.
-5. **Accent sparingly.** Mint (`--color-primary`) marks the primary action, the
+5. **Accent sparingly.** Lavender (`--color-primary`) marks the primary action, the
    selected/active state and focus. It is not a decoration color, a section
    background tint, or a gradient.
 6. **No gradient decoration.** No gradient text, gradient washes or blurred color
@@ -39,7 +39,7 @@ block, demo and page. When in doubt, remove the accessory.
 | `--card` / `--popover` | Raised surfaces, one step lighter than background. |
 | `--border` / `white/10` | Every surface edge. 1px. |
 | `--muted-foreground` / `white/60` | Secondary text. |
-| `--primary` (mint) | Primary action, selected state, focus ring. Only. |
+| `--primary` (lavender) | Primary action, selected state, focus ring. |
 | `--destructive` | Errors and destructive actions. |
 
 **Radius:** controls `rounded-md`, cards and panels `rounded-xl`, pills only for
@@ -68,7 +68,7 @@ an `sr-only` label, or show one item fewer on phones, rather than overflow.
 
 - [ ] Remove one accessory. Does it still read well? Keep it removed.
 - [ ] No pointer-chasing glow, halo shadow or neon text-shadow (unless it's the named effect).
-- [ ] Mint only on the primary action / selected state / focus.
+- [ ] Lavender only on the primary action / selected state / focus.
 - [ ] Motion is caused by the user or by a state change, and is reduced-motion safe.
 - [ ] Keyboard focus visible; contrast AA; works at 375px wide.
 - [ ] No text sits on top of other text or a busy visual, at 375px and at 1280px.

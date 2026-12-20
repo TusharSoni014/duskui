@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checklist-card",
+  "title": "Checklist Card",
+  "description": "Track a small set of tasks with native checkboxes and an animated progress bar. The parent owns completion state so it can save the list.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/dusk/card/checklist-card.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\ntype Task = { id: string; label: string; done: boolean };\nexport function ChecklistCard({\n  title,\n  tasks,\n  onToggle,\n}: {\n  title: string;\n  tasks: Task[];\n  onToggle: (id: string) => void;\n}) {\n  const reduced = useReducedMotion();\n  const done = tasks.filter((t) => t.done).length;\n  return (\n    <fieldset className=\"flex w-full max-w-sm min-w-0 flex-col gap-2 rounded-2xl border bg-card p-5 text-card-foreground\">\n      <legend className=\"sr-only\">{title}</legend>\n      <span className=\"flex items-center justify-between gap-2 font-semibold\">\n        {title}\n        <span\n          role=\"status\"\n          className=\"text-sm font-normal text-muted-foreground tabular-nums\"\n        >\n          {done}/{tasks.length}\n        </span>\n      </span>\n      <span\n        aria-hidden\n        className=\"mt-1 mb-3 h-1.5 overflow-hidden rounded-full bg-muted\"\n      >\n        <motion.span\n          className=\"block size-full origin-left rounded-full bg-primary\"\n          initial={false}\n          animate={{ scaleX: done / Math.max(1, tasks.length) }}\n          transition={{ duration: reduced ? 0 : 0.25 }}\n        />\n      </span>\n      {tasks.map((t) => (\n        <label\n          key={t.id}\n          className=\"flex cursor-pointer items-center gap-3 py-1.5 text-sm\"\n        >\n          <input\n            type=\"checkbox\"\n            className=\"peer size-4 shrink-0 accent-primary\"\n            checked={t.done}\n            onChange={() => onToggle(t.id)}\n          />\n          <span className=\"min-w-0 break-words peer-checked:text-muted-foreground peer-checked:line-through\">\n            {t.label}\n          </span>\n        </label>\n      ))}\n    </fieldset>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/dusk/card/checklist-card.tsx"
+    }
+  ],
+  "categories": [
+    "card"
+  ],
+  "type": "registry:component"
+}

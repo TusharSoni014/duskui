@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-flap",
+  "title": "Split Flap",
+  "description": "A departure board for short labels, scores and status codes. Only changed characters flip, and screen readers get one complete string.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/dusk/text/split-flap.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function SplitFlap({\n  text,\n  className,\n}: {\n  text: string;\n  className?: string;\n}) {\n  const reduced = useReducedMotion();\n  return (\n    <span\n      className={cn(\n        \"inline-flex max-w-full flex-wrap justify-center gap-1 font-mono\",\n        className,\n      )}\n    >\n      <span className=\"sr-only\">{text}</span>\n      {Array.from(text).map((char, i) => (\n        <span\n          key={i}\n          aria-hidden\n          className=\"relative inline-grid h-[1.5em] w-[1.08em] place-items-center rounded-md border border-white/20 bg-zinc-900 text-zinc-100 shadow-md [perspective:150px]\"\n        >\n          <motion.span\n            key={char}\n            initial={reduced ? false : { rotateX: 90, opacity: 0 }}\n            animate={{ rotateX: 0, opacity: 1 }}\n            transition={{\n              delay: reduced ? 0 : Math.min(i * 0.045, 0.45),\n              duration: 0.25,\n            }}\n          >\n            {char}\n          </motion.span>\n          <span className=\"absolute top-1/2 h-px w-full bg-black/70\" />\n        </span>\n      ))}\n    </span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/dusk/text/split-flap.tsx"
+    }
+  ],
+  "categories": [
+    "text"
+  ],
+  "type": "registry:component"
+}

@@ -157,8 +157,8 @@ export function CollapsibleBreadcrumb({
   });
 
   return (
-    <Breadcrumb ref={navRef} className={cn("relative min-w-0", className)} {...props}>
-      <BreadcrumbList className="relative flex-nowrap whitespace-nowrap">
+    <Breadcrumb ref={navRef} className={cn("relative min-w-0 max-w-full", className)} {...props}>
+      <BreadcrumbList className="relative flex-nowrap overflow-x-auto whitespace-nowrap [scrollbar-width:thin]">
         {/* Remounting once after the first fit drops items without exit animations. */}
         <AnimatePresence key={fitted ? "fitted" : "initial"} initial={false} mode="popLayout">
           {parts.flatMap((part, i) => {
@@ -201,11 +201,10 @@ export function CollapsibleBreadcrumb({
       </BreadcrumbList>
 
       {/* Off-screen copy used only to measure natural widths. */}
+      <div aria-hidden inert className="pointer-events-none invisible absolute inset-0 overflow-hidden">
       <BreadcrumbList
         ref={measureRef}
-        aria-hidden
-        inert
-        className="pointer-events-none invisible absolute top-0 left-0 flex-nowrap whitespace-nowrap"
+        className="w-max flex-nowrap whitespace-nowrap"
       >
         {items.map((item, index) => (
           <BreadcrumbItem key={index}>
@@ -229,6 +228,7 @@ export function CollapsibleBreadcrumb({
           <span className="flex size-7 items-center justify-center" />
         </BreadcrumbItem>
       </BreadcrumbList>
+      </div>
     </Breadcrumb>
   );
 }

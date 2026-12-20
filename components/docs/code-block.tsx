@@ -9,6 +9,8 @@ interface CodeBlockProps {
   className?: string;
   /** Max height in px before the block scrolls. */
   maxHeight?: number;
+  /** Use plain text for long prerequisite files in the manual installer. */
+  plain?: boolean;
 }
 
 /** Server-rendered, syntax-highlighted code (Shiki). Ships no JS except the copy button. */
@@ -18,8 +20,9 @@ export async function CodeBlock({
   title,
   className,
   maxHeight = 480,
+  plain = false,
 }: CodeBlockProps) {
-  const html = await highlight(code, lang);
+  const html = plain ? null : await highlight(code, lang);
 
   return (
     <figure
@@ -42,8 +45,9 @@ export async function CodeBlock({
       <div
         className="overflow-auto text-[13px] leading-relaxed [&_code]:font-mono [&_pre]:w-max [&_pre]:min-w-full [&_pre]:bg-transparent! [&_pre]:p-4 [&_pre]:pr-12"
         style={{ maxHeight }}
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
+      >
+        {html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : <pre><code>{code}</code></pre>}
+      </div>
     </figure>
   );
 }

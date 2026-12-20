@@ -6,11 +6,8 @@ import { Rocket, RotateCcw } from "lucide-react";
 import { Countdown } from "@/components/dusk/countdown/countdown";
 
 export default function CountdownComplete() {
-  const [target, setTarget] = React.useState<number | null>(null);
+  const [target, setTarget] = React.useState(() => Date.now() + 10_000);
   const [launches, setLaunches] = React.useState(0);
-  React.useEffect(() => {
-    setTarget(Date.now() + 10_000);
-  }, []);
 
   return (
     <div className="flex w-full flex-col items-center gap-5 rounded-xl border border-white/10 bg-background px-6 py-10">

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sparkline-card",
+  "title": "Sparkline Card",
+  "description": "Compare a metric across two periods with an animated line chart. Choose a range to update the latest value and its trend.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/dusk/card/sparkline-card.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { motion, useReducedMotion } from \"motion/react\";\nexport function SparklineCard({\n  title,\n  series,\n  unit = \"\",\n}: {\n  title: string;\n  series: { label: string; values: number[] }[];\n  unit?: string;\n}) {\n  const [index, setIndex] = useState(0);\n  const reduced = useReducedMotion();\n  const current = series[index] ?? series[0];\n  const values = current?.values ?? [];\n  const min = Math.min(...values),\n    range = Math.max(...values) - min;\n  const line = values\n    .map(\n      (v, i) =>\n        (i ? \"L\" : \"M\") +\n        (i * 300) / Math.max(1, values.length - 1) +\n        \" \" +\n        (range ? 85 - (78 * (v - min)) / range : 45),\n    )\n    .join(\" \");\n  return (\n    <div className=\"w-full max-w-sm rounded-2xl border bg-card p-5 text-card-foreground\">\n      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <p className=\"text-sm text-muted-foreground\">{title}</p>\n        <div className=\"flex flex-wrap gap-1\">\n          {series.map((s, i) => (\n            <button\n              type=\"button\"\n              key={s.label}\n              aria-pressed={s === current}\n              onClick={() => setIndex(i)}\n              className=\"rounded-md px-2.5 py-1.5 text-xs hover:bg-accent aria-pressed:bg-secondary\"\n            >\n              {s.label}\n            </button>\n          ))}\n        </div>\n      </div>\n      <p\n        role=\"status\"\n        className=\"mt-2 text-3xl font-semibold tracking-tight tabular-nums\"\n      >\n        {values.length ? values[values.length - 1] + unit : \"No data\"}\n      </p>\n      {values.length > 1 && (\n        <svg\n          className=\"mt-4 w-full text-primary\"\n          viewBox=\"-2 0 304 92\"\n          role=\"img\"\n          aria-label={current.label + \": \" + values.join(\", \")}\n        >\n          <path\n            d=\"M0 8H300M0 45H300M0 85H300\"\n            stroke=\"currentColor\"\n            strokeOpacity=\".2\"\n            strokeDasharray=\"3 5\"\n          />\n          <motion.path\n            key={current.label}\n            d={line}\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth={2.5}\n            strokeLinecap=\"round\"\n            strokeLinejoin=\"round\"\n            initial={reduced ? false : { pathLength: 0 }}\n            animate={{ pathLength: 1 }}\n            transition={{ duration: 0.6 }}\n          />\n        </svg>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/dusk/card/sparkline-card.tsx"
+    }
+  ],
+  "categories": [
+    "card"
+  ],
+  "type": "registry:component"
+}

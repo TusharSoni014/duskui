@@ -30,9 +30,9 @@ export function LogoMark({
       {title && <title>{title}</title>}
       <defs>
         <linearGradient id={fill} x1="9" y1="4" x2="22" y2="28" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#C8FFE6" />
-          <stop offset="0.45" stopColor="#34E6A0" />
-          <stop offset="1" stopColor="#0B8F8C" />
+          <stop offset="0" stopColor="#f8dcff" />
+          <stop offset="0.45" stopColor="#cc9eff" />
+          <stop offset="1" stopColor="#9363d8" />
         </linearGradient>
         <mask id={cut} maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
           <rect width="32" height="32" fill="#fff" />
@@ -71,5 +71,5 @@ export function Logo({
 
 /** The mark as a data URI, for next/og images. */
 export const logoDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="f" x1="9" y1="4" x2="22" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C8FFE6"/><stop offset="0.45" stop-color="#34E6A0"/><stop offset="1" stop-color="#0B8F8C"/></linearGradient><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><circle cx="24" cy="8" r="6" fill="#000"/><rect x="0" y="18.2" width="32" height="1.4" fill="#000"/><rect x="0" y="21.6" width="32" height="1.9" fill="#000"/><rect x="0" y="25.2" width="32" height="3.2" fill="#000"/></mask></defs><circle cx="15" cy="16" r="12" fill="url(#f)" mask="url(#m)"/></svg>`
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="f" x1="9" y1="4" x2="22" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f8dcff"/><stop offset="0.45" stop-color="#cc9eff"/><stop offset="1" stop-color="#9363d8"/></linearGradient><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><circle cx="24" cy="8" r="6" fill="#000"/><rect x="0" y="18.2" width="32" height="1.4" fill="#000"/><rect x="0" y="21.6" width="32" height="1.9" fill="#000"/><rect x="0" y="25.2" width="32" height="3.2" fill="#000"/></mask></defs><circle cx="15" cy="16" r="12" fill="url(#f)" mask="url(#m)"/></svg>`
 )}`;

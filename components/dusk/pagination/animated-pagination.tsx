@@ -202,7 +202,7 @@ export function AnimatedPagination({
                 page - 1,
                 <>
                   <ChevronLeftIcon className="transition-transform duration-200 group-hover/pagination:-translate-x-0.5 motion-reduce:transition-none" />
-                  {labels && <span className="hidden sm:block">{labels.previous}</span>}
+                  {labels && <span className="hidden @min-[480px]/pagination:block">{labels.previous}</span>}
                 </>,
                 {
                   label: "Go to previous page",
@@ -270,7 +270,7 @@ export function AnimatedPagination({
               {renderLink(
                 page + 1,
                 <>
-                  {labels && <span className="hidden sm:block">{labels.next}</span>}
+                  {labels && <span className="hidden @min-[480px]/pagination:block">{labels.next}</span>}
                   <ChevronRightIcon className="transition-transform duration-200 group-hover/pagination:translate-x-0.5 motion-reduce:transition-none" />
                 </>,
                 {

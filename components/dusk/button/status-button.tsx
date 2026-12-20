@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion, useAnimate } from "motion/react";
+import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
 import { Loader2, X } from "lucide-react";
 
 import { Button, type ButtonProps } from "@/components/ui/button";
@@ -25,7 +25,7 @@ const swap = {
   initial: { opacity: 0, y: 8 },
   animate: { opacity: 1, y: 0 },
   exit: { opacity: 0, y: -8 },
-  transition: { type: "spring", duration: 0.25, bounce: 0 },
+  transition: { type: "spring", duration: 0.14, bounce: 0 },
 } as const;
 
 function AnimatedCheck() {
@@ -70,21 +70,22 @@ export function StatusButton({
   onClick,
   ...props
 }: StatusButtonProps) {
+  const reduced = useReducedMotion();
   const [scope, animate] = useAnimate<HTMLSpanElement>();
   const [measureRef, width] = useWidth<HTMLSpanElement>();
   const text = { ...defaultLabels, ...labels };
 
   React.useEffect(() => {
-    if (status === "error" && scope.current) {
+    if (!reduced && status === "error" && scope.current) {
       animate(scope.current, { x: [0, -5, 5, -3, 3, 0] }, { duration: 0.4 });
     }
-  }, [status, animate, scope]);
+  }, [status, animate, scope, reduced]);
 
   const content: Record<ButtonStatus, React.ReactNode> = {
     idle: children,
     loading: (
       <>
-        <Loader2 className="animate-spin" aria-hidden />
+        <Loader2 className="motion-safe:animate-spin" aria-hidden />
         {text.loading}
       </>
     ),
@@ -114,9 +115,9 @@ export function StatusButton({
         "overflow-hidden",
         // dark: + border overrides so the state colors win over every variant.
         status === "success" &&
-          "border-transparent bg-emerald-500 text-white hover:bg-emerald-500/90 dark:bg-emerald-500 dark:hover:bg-emerald-500/90",
+          "border-transparent bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-700 dark:hover:bg-emerald-800",
         status === "error" &&
-          "border-transparent bg-destructive text-white hover:bg-destructive/90 dark:bg-destructive dark:hover:bg-destructive/90",
+          "border-transparent bg-rose-700 text-white hover:bg-rose-800 dark:bg-rose-700 dark:hover:bg-rose-800",
         className
       )}
       {...props}
@@ -126,11 +127,11 @@ export function StatusButton({
         className="inline-flex justify-center"
         initial={false}
         animate={{ width: width ?? "auto" }}
-        transition={{ type: "spring", duration: 0.3, bounce: 0 }}
+        transition={{ duration: reduced ? 0 : 0.22, ease: "easeOut" }}
       >
-        <span ref={measureRef} aria-live="polite" className="relative inline-flex items-center whitespace-nowrap">
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.span key={status} className="inline-flex items-center gap-2" {...swap}>
+        <span ref={measureRef} aria-live="polite" className="relative inline-flex shrink-0 items-center whitespace-nowrap">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span key={status} className="inline-flex items-center gap-2" {...(reduced ? {} : swap)}>
               {content[status]}
             </motion.span>
           </AnimatePresence>
@@ -151,20 +152,29 @@ export function useStatusAction<T>(
   const [status, setStatus] = React.useState<ButtonStatus>("idle");
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  React.useEffect(() => () => clearTimeout(timer.current), []);
+  const running = React.useRef(false);
+  React.useEffect(() => () => {
+    running.current = false;
+    clearTimeout(timer.current);
+  }, []);
 
   const run = React.useCallback(async () => {
+    if (running.current) return;
+    running.current = true;
     clearTimeout(timer.current);
     setStatus("loading");
     try {
       const result = await action();
-      setStatus("success");
+      if (running.current) setStatus("success");
       return result;
     } catch {
-      setStatus("error");
+      if (running.current) setStatus("error");
       return undefined;
     } finally {
-      timer.current = setTimeout(() => setStatus("idle"), resetAfter);
+      if (running.current) {
+        running.current = false;
+        timer.current = setTimeout(() => setStatus("idle"), resetAfter);
+      }
     }
   }, [action, resetAfter]);
 

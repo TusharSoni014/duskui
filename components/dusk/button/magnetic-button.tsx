@@ -28,6 +28,8 @@ export function MagneticButton({
   children,
   onPointerMove,
   onPointerLeave,
+  onPointerCancel,
+  style,
   ...props
 }: MagneticButtonProps) {
   const reduceMotion = useReducedMotion();
@@ -42,8 +44,10 @@ export function MagneticButton({
     onPointerMove?.(event);
     if (reduceMotion || event.pointerType !== "mouse") return;
     const rect = event.currentTarget.getBoundingClientRect();
-    x.set((event.clientX - (rect.left + rect.width / 2)) * strength);
-    y.set((event.clientY - (rect.top + rect.height / 2)) * strength);
+    // Read the resting center, without feeding the current spring offset back into its target.
+    const pull = Math.max(0, Math.min(1, strength));
+    x.set((event.clientX - rect.left - rect.width / 2 + springX.get()) * pull);
+    y.set((event.clientY - rect.top - rect.height / 2 + springY.get()) * pull);
   };
 
   const handleLeave = (event: React.PointerEvent<HTMLButtonElement>) => {
@@ -54,14 +58,19 @@ export function MagneticButton({
 
   return (
     <MotionButton
-      style={{ x: springX, y: springY }}
+      style={{ ...style, x: reduceMotion ? 0 : springX, y: reduceMotion ? 0 : springY }}
+      onPointerCancel={(event) => {
+        x.set(0);
+        y.set(0);
+        onPointerCancel?.(event);
+      }}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       {...props}
     >
       <motion.span
         className="inline-flex items-center [gap:inherit]"
-        style={{ x: labelX, y: labelY }}
+        style={{ x: reduceMotion ? 0 : labelX, y: reduceMotion ? 0 : labelY }}
       >
         {children}
       </motion.span>

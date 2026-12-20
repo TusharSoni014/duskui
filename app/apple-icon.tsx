@@ -16,11 +16,13 @@ export default function AppleIcon() {
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: "#121212",
-          backgroundImage: "radial-gradient(circle at 50% 35%, rgba(52,230,160,0.22), transparent 65%)",
+          backgroundImage: "radial-gradient(circle at 50% 35%, rgba(188,145,255,0.22), transparent 65%)",
         }}
       >
         { }
-        <img src={logoDataUri} width={120} height={120} alt="" />
+        {/* ImageResponse renders this inline SVG without a browser or an image loader. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logoDataUri} width={120} height={120} alt="" />
       </div>
     ),
     size

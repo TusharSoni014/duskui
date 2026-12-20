@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radar-loader",
+  "title": "Radar Loader",
+  "description": "A rotating sweep moves across three range rings. Use it when a device is discovering nearby connections or scanning for updates.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/dusk/loaders/radar-loader.tsx",
+      "content": "\"use client\";\n\nimport { motion, useInView, useReducedMotion } from \"motion/react\";\nimport { useRef } from \"react\";\n\nexport function RadarLoader({\n  label = \"Loading\",\n  size = 40,\n  period = 1.6,\n}: {\n  label?: string;\n  size?: number;\n  period?: number;\n}) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const visible = useInView(ref);\n  const reduced = useReducedMotion();\n  const running = visible && !reduced && period > 0;\n  return (\n    <span\n      ref={ref}\n      role=\"status\"\n      className=\"inline-block shrink-0 align-middle\"\n      style={{ width: size, height: size }}\n    >\n      <span className=\"sr-only\">{label}</span>\n      <svg\n        aria-hidden\n        viewBox=\"0 0 64 64\"\n        className=\"size-full\"\n        stroke=\"currentColor\"\n        fill=\"none\"\n      >\n        {[10, 20, 30].map((r) => (\n          <circle key={r} cx={32} cy={32} r={r} opacity=\".45\" />\n        ))}\n        <path d=\"M2 32H62M32 2V62\" opacity=\".25\" />\n        <g fill=\"currentColor\">\n          <circle cx={19} cy={22} r={2} />\n          <circle cx={48} cy={44} r={2} />\n        </g>\n        <motion.g\n          style={{ transformOrigin: \"32px 32px\" }}\n          animate={{ rotate: running ? [0, 360] : 0 }}\n          transition={\n            running\n              ? { duration: period, repeat: Infinity, ease: \"linear\" }\n              : { duration: 0 }\n          }\n        >\n          <path\n            d=\"M32 32V2A30 30 0 0 1 62 32Z\"\n            fill=\"currentColor\"\n            stroke=\"none\"\n            opacity=\".18\"\n          />\n          <path d=\"M32 32H62\" strokeWidth=\"2\" />\n        </motion.g>\n      </svg>\n    </span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/dusk/loaders/radar-loader.tsx"
+    }
+  ],
+  "categories": [
+    "loaders"
+  ],
+  "type": "registry:component"
+}

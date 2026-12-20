@@ -7,6 +7,7 @@ import {
   useMotionTemplate,
   useMotionValue,
   useTransform,
+  useReducedMotion,
   type AnimationPlaybackControls,
 } from "motion/react";
 
@@ -34,35 +35,56 @@ export function HoldToConfirmButton({
   fillClassName = "bg-[color-mix(in_oklab,var(--color-destructive)_70%,black)] text-white",
   children,
   disabled,
+  loading,
+  type = "button",
   ...props
 }: HoldToConfirmButtonProps) {
   const progress = useMotionValue(0);
   const remaining = useTransform(progress, (v) => (1 - v) * 100);
   const clipPath = useMotionTemplate`inset(0 ${remaining}% 0 0)`;
   const controls = React.useRef<AnimationPlaybackControls | null>(null);
-  const done = React.useRef(false);
+  const active = React.useRef<string | number | null>(null);
+  const reduced = useReducedMotion();
 
-  React.useEffect(() => () => controls.current?.stop(), []);
-
-  const start = () => {
-    if (disabled) return;
-    done.current = false;
+  const reset = React.useCallback(() => {
+    active.current = null;
     controls.current?.stop();
+    progress.set(0);
+  }, [progress]);
+
+  React.useEffect(() => {
+    if (disabled || loading) reset();
+    window.addEventListener("blur", reset);
+    document.addEventListener("visibilitychange", reset);
+    return () => {
+      window.removeEventListener("blur", reset);
+      document.removeEventListener("visibilitychange", reset);
+      reset();
+    };
+  }, [disabled, loading, reset]);
+
+  const start = (source: string | number) => {
+    if (disabled || loading || active.current !== null) return;
+    // A second press must always serve the full hold, even during the reset animation.
+    reset();
+    active.current = source;
     controls.current = animate(progress, 1, {
-      duration: (holdDuration / 1000) * (1 - progress.get()),
+      duration: Math.max(0, holdDuration) / 1000,
       ease: "linear",
       onComplete: () => {
-        done.current = true;
+        if (active.current !== source) return;
+        active.current = null;
+        controls.current = animate(progress, 0, { delay: 0.45, duration: reduced ? 0 : 0.2 });
         onConfirm();
-        controls.current = animate(progress, 0, { delay: 0.6, duration: 0.3 });
       },
     });
   };
 
-  const cancel = () => {
-    if (done.current) return;
+  const cancel = (source: string | number) => {
+    if (active.current !== source) return;
+    active.current = null;
     controls.current?.stop();
-    controls.current = animate(progress, 0, { type: "spring", duration: 0.4, bounce: 0 });
+    controls.current = animate(progress, 0, { duration: reduced ? 0 : 0.18, ease: "easeOut" });
   };
 
   const isActivationKey = (event: React.KeyboardEvent) =>
@@ -70,25 +92,31 @@ export function HoldToConfirmButton({
 
   return (
     <Button
+      {...props}
       variant={variant}
+      loading={loading}
+      type={type}
       disabled={disabled}
       className={cn("overflow-hidden touch-none", className)}
       onPointerDown={(event) => {
-        if (event.button === 0) start();
+        props.onPointerDown?.(event);
+        if (!event.defaultPrevented && event.button === 0 && event.isPrimary) start(event.pointerId);
       }}
-      onPointerUp={cancel}
-      onPointerLeave={cancel}
-      onPointerCancel={cancel}
+      onPointerUp={event => { cancel(event.pointerId); props.onPointerUp?.(event); }}
+      onPointerLeave={event => { cancel(event.pointerId); props.onPointerLeave?.(event); }}
+      onPointerCancel={event => { cancel(event.pointerId); props.onPointerCancel?.(event); }}
+      onBlur={event => { reset(); props.onBlur?.(event); }}
       onKeyDown={(event) => {
-        if (!isActivationKey(event)) return;
+        props.onKeyDown?.(event);
+        if (event.defaultPrevented || !isActivationKey(event)) return;
         event.preventDefault();
-        if (!event.repeat) start();
+        if (!event.repeat) start(event.key);
       }}
       onKeyUp={(event) => {
-        if (isActivationKey(event)) cancel();
+        if (isActivationKey(event)) cancel(event.key);
+        props.onKeyUp?.(event);
       }}
-      onContextMenu={(event) => event.preventDefault()}
-      {...props}
+      onContextMenu={(event) => { props.onContextMenu?.(event); event.preventDefault(); }}
     >
       {children}
       <span className="sr-only"> (press and hold to confirm)</span>

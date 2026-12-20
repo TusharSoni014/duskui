@@ -168,6 +168,20 @@ export function Kanban<C extends KanbanCardData = KanbanCardData>({
   }, [drag]);
   React.useEffect(() => () => cleanup.current?.(), []);
 
+  // Restore any styles owned by the host app when the drag ends or is interrupted.
+  const isDragging = drag !== null;
+  React.useLayoutEffect(() => {
+    if (!isDragging) return;
+    const style = document.body.style;
+    const previous = { cursor: style.cursor, userSelect: style.userSelect };
+    style.setProperty("cursor", "grabbing");
+    style.setProperty("user-select", "none");
+    return () => {
+      style.setProperty("cursor", previous.cursor);
+      style.setProperty("user-select", previous.userSelect);
+    };
+  }, [isDragging]);
+
   // After a keyboard move the card may have re-mounted in another column; keep focus on it.
   React.useLayoutEffect(() => {
     const id = refocus.current;
@@ -176,7 +190,7 @@ export function Kanban<C extends KanbanCardData = KanbanCardData>({
     cardEls.current.get(id)?.focus({ preventScroll: true });
   }, [columns]);
 
-  const findCard = (cardId: string, cols = columnsRef.current) => {
+  const findCard = (cardId: string, cols: KanbanColumnData<C>[]) => {
     for (const column of cols) {
       const index = column.cards.findIndex((c) => c.id === cardId);
       if (index !== -1) return { column, index, card: column.cards[index] };
@@ -185,7 +199,7 @@ export function Kanban<C extends KanbanCardData = KanbanCardData>({
   };
 
   const commit = (move: KanbanMove) => {
-    const found = findCard(move.cardId);
+    const found = findCard(move.cardId, columnsRef.current);
     const target = columnsRef.current.find((c) => c.id === move.to.columnId);
     if (!found || !target) return;
     if (move.from.columnId === move.to.columnId && move.from.index === move.to.index) return;
@@ -250,23 +264,19 @@ export function Kanban<C extends KanbanCardData = KanbanCardData>({
     };
     dragRef.current = state;
     setDrag(state);
-    document.body.style.cursor = "grabbing";
-    document.body.style.userSelect = "none";
-    const found = findCard(s.cardId);
+    const found = findCard(s.cardId, columnsRef.current);
     if (found) setAnnouncement(`Picked up ${getCardLabel(found.card)}.`);
   };
 
   const finishDrag = (cancelled: boolean) => {
     const state = dragRef.current;
-    document.body.style.cursor = "";
-    document.body.style.userSelect = "";
     endSession();
     if (!state) return;
     // The card re-mounts at its destination and glides there from the overlay's last position.
     landing.current = { cardId: state.cardId, left: overlayX.get(), top: overlayY.get() };
     dragRef.current = null;
     setDrag(null);
-    const found = findCard(state.cardId);
+    const found = findCard(state.cardId, columnsRef.current);
     if (cancelled) {
       if (found) setAnnouncement(`Move cancelled. ${getCardLabel(found.card)} returned to ${found.column.title}.`);
       return;
@@ -350,8 +360,8 @@ export function Kanban<C extends KanbanCardData = KanbanCardData>({
       if (s.started) finishDrag(false);
       else endSession();
     };
-    const onCancel = (e: PointerEvent) => {
-      if (e.pointerId !== s.pointerId) return;
+    const onCancel = (e: PointerEvent | FocusEvent) => {
+      if ("pointerId" in e && e.pointerId !== s.pointerId) return;
       if (s.started) finishDrag(true);
       else endSession();
     };
@@ -372,6 +382,7 @@ export function Kanban<C extends KanbanCardData = KanbanCardData>({
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onCancel);
+    window.addEventListener("blur", onCancel);
     window.addEventListener("keydown", onKey);
     window.addEventListener("touchmove", onTouchMove, { passive: false });
     window.addEventListener("contextmenu", onContextMenu);
@@ -380,20 +391,17 @@ export function Kanban<C extends KanbanCardData = KanbanCardData>({
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onCancel);
+      window.removeEventListener("blur", onCancel);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("contextmenu", onContextMenu);
-      if (s.started) {
-        document.body.style.cursor = "";
-        document.body.style.userSelect = "";
-      }
     };
   };
 
   /* ---------------------------------- Keyboard ---------------------------------- */
 
   const moveByKeyboard = (cardId: string, to: { columnId: string; index: number }) => {
-    const found = findCard(cardId);
+    const found = findCard(cardId, columnsRef.current);
     if (!found) return;
     const target = columnsRef.current.find((c) => c.id === to.columnId);
     if (!target) return;

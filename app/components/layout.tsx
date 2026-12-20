@@ -34,6 +34,7 @@ function AnimatedSidebarTrigger() {
     <Button
       variant="ghost"
       size="icon"
+      aria-label="Toggle component sidebar"
       onClick={toggleSidebar}
       className="text-white/60 hover:text-white hover:bg-white/5 relative"
     >
@@ -62,8 +63,8 @@ const AppSidebar = React.memo(function AppSidebar({
 }: {
   currentPath: string;
 }) {
-  const { state } = useSidebar();
-  const isCollapsed = state === "collapsed";
+  const { state, isMobile, setOpenMobile } = useSidebar();
+  const isCollapsed = !isMobile && state === "collapsed";
   const [query, setQuery] = useState("");
   const visible = useMemo(() => searchComponents(query), [query]);
   const activeRef = React.useRef<HTMLAnchorElement>(null);
@@ -106,7 +107,9 @@ const AppSidebar = React.memo(function AppSidebar({
             />
           </div>
 
-          <nav aria-label="Components">
+          <nav aria-label="Components" onClick={event => {
+            if (isMobile && (event.target as HTMLElement).closest("a")) setOpenMobile(false);
+          }}>
             <Link href="/components" className={linkClass(currentPath === "/components")}>
               {currentPath === "/components" && <ActivePill />}
               <span className="relative">Overview</span>
@@ -125,6 +128,7 @@ const AppSidebar = React.memo(function AppSidebar({
                   <li key={component.slug}>
                     <Link
                       ref={active ? activeRef : undefined}
+                      prefetch={false}
                       href={href}
                       aria-current={active ? "page" : undefined}
                       className={linkClass(active)}
@@ -158,13 +162,15 @@ function ActivePill() {
 
 function ComponentsHeader() {
   return (
-    <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b border-white/10 bg-background/80 backdrop-blur-md px-6">
+    <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-white/10 bg-background/95 px-4 backdrop-blur-md sm:px-6">
       <AnimatedSidebarTrigger />
+      <Link href="/components" className="text-sm font-medium text-white/80 hover:text-primary">Components</Link>
       <div className="flex-1" />
       <div className="flex items-center gap-4">
         <GlobalSearch />
         <Link
           href="/"
+          aria-label="DuskUI home"
           className="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors"
         >
           <Home className="w-4 h-4" />

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pixel-loader",
+  "title": "Pixel Loader",
+  "description": "Nine tiles light up in a circular sequence. Use it in a small loading state where a spinning ring would be hard to distinguish.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/dusk/loaders/pixel-loader.tsx",
+      "content": "\"use client\";\n\nimport { motion, useInView, useReducedMotion } from \"motion/react\";\nimport { useRef } from \"react\";\n\nexport function PixelLoader({\n  label = \"Loading\",\n  size = 40,\n  period = 1.6,\n}: {\n  label?: string;\n  size?: number;\n  period?: number;\n}) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const visible = useInView(ref);\n  const reduced = useReducedMotion();\n  const running = visible && !reduced && period > 0;\n  return (\n    <span\n      ref={ref}\n      role=\"status\"\n      className=\"inline-block shrink-0 align-middle\"\n      style={{ width: size, height: size }}\n    >\n      <span className=\"sr-only\">{label}</span>\n      <svg aria-hidden viewBox=\"0 0 32 32\" className=\"size-full\">\n        {[0, 1, 2, 5, 8, 7, 6, 3, 4].map((n, i) => (\n          <motion.rect\n            key={n}\n            x={(n % 3) * 11 + 1}\n            y={Math.floor(n / 3) * 11 + 1}\n            width={8}\n            height={8}\n            rx={1.75}\n            fill=\"currentColor\"\n            animate={{\n              opacity: i === 8 ? 0.25 : running ? [0.22, 1, 0.22] : 0.7,\n            }}\n            transition={\n              running\n                ? {\n                    duration: period,\n                    delay: (i * period) / 8,\n                    repeat: Infinity,\n                    ease: \"easeInOut\",\n                  }\n                : { duration: 0 }\n            }\n          />\n        ))}\n      </svg>\n    </span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/dusk/loaders/pixel-loader.tsx"
+    }
+  ],
+  "categories": [
+    "loaders"
+  ],
+  "type": "registry:component"
+}

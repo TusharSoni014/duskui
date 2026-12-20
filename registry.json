@@ -42,7 +42,8 @@
       "files": [
         {
           "path": "components/dusk/button/status-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/button/status-button.tsx"
         }
       ],
       "categories": [
@@ -64,7 +65,8 @@
       "files": [
         {
           "path": "components/dusk/button/hold-to-confirm-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/button/hold-to-confirm-button.tsx"
         }
       ],
       "categories": [
@@ -85,7 +87,8 @@
       "files": [
         {
           "path": "components/dusk/button/shimmer-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/button/shimmer-button.tsx"
         }
       ],
       "categories": [
@@ -106,7 +109,8 @@
       "files": [
         {
           "path": "components/dusk/button/magnetic-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/button/magnetic-button.tsx"
         }
       ],
       "categories": [
@@ -127,7 +131,8 @@
       "files": [
         {
           "path": "components/dusk/button/spotlight-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/button/spotlight-button.tsx"
         }
       ],
       "categories": [
@@ -149,7 +154,8 @@
       "files": [
         {
           "path": "components/dusk/button/copy-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/button/copy-button.tsx"
         }
       ],
       "categories": [
@@ -188,7 +194,8 @@
       "files": [
         {
           "path": "components/dusk/input/otp-input.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/input/otp-input.tsx"
         }
       ],
       "categories": [
@@ -209,7 +216,8 @@
       "files": [
         {
           "path": "components/dusk/input/floating-label-input.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/input/floating-label-input.tsx"
         }
       ],
       "categories": [
@@ -232,7 +240,8 @@
       "files": [
         {
           "path": "components/dusk/input/password-input.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/input/password-input.tsx"
         }
       ],
       "categories": [
@@ -254,7 +263,8 @@
       "files": [
         {
           "path": "components/dusk/input/search-input.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/input/search-input.tsx"
         }
       ],
       "categories": [
@@ -275,7 +285,8 @@
       "files": [
         {
           "path": "components/dusk/input/shimmer-input.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/input/shimmer-input.tsx"
         }
       ],
       "categories": [
@@ -296,7 +307,8 @@
       "files": [
         {
           "path": "components/dusk/neon/neon-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/neon/neon-button.tsx"
         }
       ],
       "categories": [
@@ -317,7 +329,8 @@
       "files": [
         {
           "path": "components/dusk/neon/glow-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/neon/glow-text.tsx"
         }
       ],
       "categories": [
@@ -338,7 +351,8 @@
       "files": [
         {
           "path": "components/dusk/neon/neon-border.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/neon/neon-border.tsx"
         }
       ],
       "categories": [
@@ -359,7 +373,8 @@
       "files": [
         {
           "path": "components/dusk/neon/electric-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/neon/electric-card.tsx"
         }
       ],
       "categories": [
@@ -380,7 +395,8 @@
       "files": [
         {
           "path": "components/dusk/neon/plasma-loader.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/neon/plasma-loader.tsx"
         }
       ],
       "categories": [
@@ -401,7 +417,8 @@
       "files": [
         {
           "path": "components/dusk/techy/circuit-board.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/techy/circuit-board.tsx"
         }
       ],
       "categories": [
@@ -422,7 +439,8 @@
       "files": [
         {
           "path": "components/dusk/techy/data-stream.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/techy/data-stream.tsx"
         }
       ],
       "categories": [
@@ -443,7 +461,8 @@
       "files": [
         {
           "path": "components/dusk/techy/hologram-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/techy/hologram-card.tsx"
         }
       ],
       "categories": [
@@ -464,7 +483,8 @@
       "files": [
         {
           "path": "components/dusk/techy/binary-rain.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/techy/binary-rain.tsx"
         }
       ],
       "categories": [
@@ -485,7 +505,8 @@
       "files": [
         {
           "path": "components/dusk/techy/tech-grid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/techy/tech-grid.tsx"
         }
       ],
       "categories": [
@@ -507,7 +528,8 @@
       "files": [
         {
           "path": "components/dusk/hacker/terminal-window.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/hacker/terminal-window.tsx"
         }
       ],
       "categories": [
@@ -528,7 +550,8 @@
       "files": [
         {
           "path": "components/dusk/hacker/glitch-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/hacker/glitch-text.tsx"
         }
       ],
       "categories": [
@@ -549,7 +572,8 @@
       "files": [
         {
           "path": "components/dusk/hacker/matrix-rain.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/hacker/matrix-rain.tsx"
         }
       ],
       "categories": [
@@ -571,7 +595,8 @@
       "files": [
         {
           "path": "components/dusk/hacker/cyber-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/hacker/cyber-button.tsx"
         }
       ],
       "categories": [
@@ -590,7 +615,8 @@
       "files": [
         {
           "path": "components/dusk/hacker/scan-line.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/hacker/scan-line.tsx"
         }
       ],
       "categories": [
@@ -611,7 +637,8 @@
       "files": [
         {
           "path": "components/dusk/glass/glass-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/glass/glass-card.tsx"
         }
       ],
       "categories": [
@@ -632,7 +659,8 @@
       "files": [
         {
           "path": "components/dusk/glass/blur-panel.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/glass/blur-panel.tsx"
         }
       ],
       "categories": [
@@ -654,7 +682,8 @@
       "files": [
         {
           "path": "components/dusk/glass/frost-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/glass/frost-button.tsx"
         }
       ],
       "categories": [
@@ -677,7 +706,8 @@
       "files": [
         {
           "path": "components/dusk/glass/crystal-modal.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/glass/crystal-modal.tsx"
         }
       ],
       "categories": [
@@ -699,7 +729,8 @@
       "files": [
         {
           "path": "components/dusk/glass/ice-input.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/glass/ice-input.tsx"
         }
       ],
       "categories": [
@@ -741,7 +772,8 @@
       "files": [
         {
           "path": "components/dusk/card/glow-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/card/glow-card.tsx"
         }
       ],
       "categories": [
@@ -762,7 +794,8 @@
       "files": [
         {
           "path": "components/dusk/card/tilt-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/card/tilt-card.tsx"
         }
       ],
       "categories": [
@@ -783,7 +816,8 @@
       "files": [
         {
           "path": "components/dusk/card/loading-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/card/loading-card.tsx"
         }
       ],
       "categories": [
@@ -828,7 +862,8 @@
       "files": [
         {
           "path": "components/dusk/dialog/morphing-dialog.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/dialog/morphing-dialog.tsx"
         }
       ],
       "categories": [
@@ -852,7 +887,8 @@
       "files": [
         {
           "path": "components/dusk/dialog/confirm-dialog.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/dialog/confirm-dialog.tsx"
         }
       ],
       "categories": [
@@ -875,7 +911,8 @@
       "files": [
         {
           "path": "components/dusk/dialog/drawer-dialog.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/dialog/drawer-dialog.tsx"
         }
       ],
       "categories": [
@@ -918,7 +955,8 @@
       "files": [
         {
           "path": "components/dusk/badge/pulse-badge.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/badge/pulse-badge.tsx"
         }
       ],
       "categories": [
@@ -939,7 +977,8 @@
       "files": [
         {
           "path": "components/dusk/badge/animated-count-badge.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/badge/animated-count-badge.tsx"
         }
       ],
       "categories": [
@@ -960,7 +999,8 @@
       "files": [
         {
           "path": "components/dusk/badge/shimmer-badge.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/badge/shimmer-badge.tsx"
         }
       ],
       "categories": [
@@ -981,7 +1021,8 @@
       "files": [
         {
           "path": "components/dusk/backgrounds/aurora-background.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/backgrounds/aurora-background.tsx"
         }
       ],
       "categories": [
@@ -1002,7 +1043,8 @@
       "files": [
         {
           "path": "components/dusk/backgrounds/background-beams.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/backgrounds/background-beams.tsx"
         }
       ],
       "categories": [
@@ -1023,7 +1065,8 @@
       "files": [
         {
           "path": "components/dusk/backgrounds/particles.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/backgrounds/particles.tsx"
         }
       ],
       "categories": [
@@ -1044,7 +1087,8 @@
       "files": [
         {
           "path": "components/dusk/backgrounds/dot-spotlight.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/backgrounds/dot-spotlight.tsx"
         }
       ],
       "categories": [
@@ -1065,7 +1109,8 @@
       "files": [
         {
           "path": "components/dusk/backgrounds/meteors.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/backgrounds/meteors.tsx"
         }
       ],
       "categories": [
@@ -1086,7 +1131,8 @@
       "files": [
         {
           "path": "components/dusk/text/typewriter.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/text/typewriter.tsx"
         }
       ],
       "categories": [
@@ -1107,7 +1153,8 @@
       "files": [
         {
           "path": "components/dusk/text/number-ticker.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/text/number-ticker.tsx"
         }
       ],
       "categories": [
@@ -1128,7 +1175,8 @@
       "files": [
         {
           "path": "components/dusk/text/word-rotate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/text/word-rotate.tsx"
         }
       ],
       "categories": [
@@ -1149,7 +1197,8 @@
       "files": [
         {
           "path": "components/dusk/text/scroll-reveal-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/text/scroll-reveal-text.tsx"
         }
       ],
       "categories": [
@@ -1170,7 +1219,8 @@
       "files": [
         {
           "path": "components/dusk/text/shiny-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/text/shiny-text.tsx"
         }
       ],
       "categories": [
@@ -1191,7 +1241,8 @@
       "files": [
         {
           "path": "components/dusk/text/split-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/text/split-text.tsx"
         }
       ],
       "categories": [
@@ -1234,7 +1285,8 @@
       "files": [
         {
           "path": "components/dusk/avatar/avatar-group.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/avatar/avatar-group.tsx"
         }
       ],
       "categories": [
@@ -1256,7 +1308,8 @@
       "files": [
         {
           "path": "components/dusk/avatar/status-avatar.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/avatar/status-avatar.tsx"
         }
       ],
       "categories": [
@@ -1300,7 +1353,8 @@
       "files": [
         {
           "path": "components/dusk/progress/circular-progress.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/progress/circular-progress.tsx"
         }
       ],
       "categories": [
@@ -1321,7 +1375,8 @@
       "files": [
         {
           "path": "components/dusk/progress/stepper-progress.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/progress/stepper-progress.tsx"
         }
       ],
       "categories": [
@@ -1343,7 +1398,8 @@
       "files": [
         {
           "path": "components/dusk/progress/segmented-progress.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/progress/segmented-progress.tsx"
         }
       ],
       "categories": [
@@ -1386,7 +1442,8 @@
       "files": [
         {
           "path": "components/dusk/slider/value-slider.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/slider/value-slider.tsx"
         }
       ],
       "categories": [
@@ -1408,7 +1465,8 @@
       "files": [
         {
           "path": "components/dusk/slider/stepped-slider.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/slider/stepped-slider.tsx"
         }
       ],
       "categories": [
@@ -1452,7 +1510,8 @@
       "files": [
         {
           "path": "components/dusk/dropdown-menu/animated-dropdown.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/dropdown-menu/animated-dropdown.tsx"
         }
       ],
       "categories": [
@@ -1495,7 +1554,8 @@
       "files": [
         {
           "path": "components/dusk/popover/animated-popover.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/popover/animated-popover.tsx"
         }
       ],
       "categories": [
@@ -1517,7 +1577,8 @@
       "files": [
         {
           "path": "components/dusk/popover/feedback-popover.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/popover/feedback-popover.tsx"
         }
       ],
       "categories": [
@@ -1561,7 +1622,8 @@
       "files": [
         {
           "path": "components/dusk/tabs/animated-tabs.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/tabs/animated-tabs.tsx"
         }
       ],
       "categories": [
@@ -1582,7 +1644,8 @@
       "files": [
         {
           "path": "components/dusk/tabs/segmented-control.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/tabs/segmented-control.tsx"
         }
       ],
       "categories": [
@@ -1626,7 +1689,8 @@
       "files": [
         {
           "path": "components/dusk/accordion/motion-accordion.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/accordion/motion-accordion.tsx"
         }
       ],
       "categories": [
@@ -1645,7 +1709,8 @@
       "files": [
         {
           "path": "components/dusk/accordion/faq-accordion.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/accordion/faq-accordion.tsx"
         }
       ],
       "categories": [
@@ -1688,7 +1753,8 @@
       "files": [
         {
           "path": "components/dusk/switch/icon-switch.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/switch/icon-switch.tsx"
         }
       ],
       "categories": [
@@ -1709,7 +1775,8 @@
       "files": [
         {
           "path": "components/dusk/switch/loading-switch.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/switch/loading-switch.tsx"
         }
       ],
       "categories": [
@@ -1751,7 +1818,8 @@
       "files": [
         {
           "path": "components/dusk/checkbox/task-checkbox.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/checkbox/task-checkbox.tsx"
         }
       ],
       "categories": [
@@ -1772,7 +1840,8 @@
       "files": [
         {
           "path": "components/dusk/checkbox/checkbox-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/checkbox/checkbox-card.tsx"
         }
       ],
       "categories": [
@@ -1815,7 +1884,8 @@
       "files": [
         {
           "path": "components/dusk/tooltip/animated-tooltip.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/tooltip/animated-tooltip.tsx"
         }
       ],
       "categories": [
@@ -1837,7 +1907,8 @@
       "files": [
         {
           "path": "components/dusk/tooltip/avatar-tooltip-group.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/tooltip/avatar-tooltip-group.tsx"
         }
       ],
       "categories": [
@@ -1858,7 +1929,8 @@
       "files": [
         {
           "path": "components/dusk/marquee/marquee.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/marquee/marquee.tsx"
         }
       ],
       "categories": [
@@ -1880,7 +1952,8 @@
       "files": [
         {
           "path": "components/dusk/bento-grid/bento-grid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/bento-grid/bento-grid.tsx"
         }
       ],
       "categories": [
@@ -1901,7 +1974,8 @@
       "files": [
         {
           "path": "components/dusk/animated-list/animated-list.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/animated-list/animated-list.tsx"
         }
       ],
       "categories": [
@@ -1922,7 +1996,8 @@
       "files": [
         {
           "path": "components/dusk/timeline/timeline.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/timeline/timeline.tsx"
         }
       ],
       "categories": [
@@ -1946,7 +2021,8 @@
       "files": [
         {
           "path": "components/dusk/file-upload/file-upload.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/file-upload/file-upload.tsx"
         }
       ],
       "categories": [
@@ -1991,7 +2067,8 @@
       "files": [
         {
           "path": "components/dusk/select/animated-select.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/select/animated-select.tsx"
         }
       ],
       "categories": [
@@ -2034,7 +2111,8 @@
       "files": [
         {
           "path": "components/dusk/radio-group/radio-cards.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/radio-group/radio-cards.tsx"
         }
       ],
       "categories": [
@@ -2074,7 +2152,8 @@
       "files": [
         {
           "path": "components/dusk/textarea/auto-resize-textarea.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/textarea/auto-resize-textarea.tsx"
         }
       ],
       "categories": [
@@ -2097,7 +2176,8 @@
       "files": [
         {
           "path": "components/dusk/textarea/chat-input.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/textarea/chat-input.tsx"
         }
       ],
       "categories": [
@@ -2164,7 +2244,8 @@
       "files": [
         {
           "path": "components/dusk/toggle-group/animated-toggle-group.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/toggle-group/animated-toggle-group.tsx"
         }
       ],
       "categories": [
@@ -2189,7 +2270,8 @@
       "files": [
         {
           "path": "components/dusk/combobox/combobox.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/combobox/combobox.tsx"
         }
       ],
       "categories": [
@@ -2213,7 +2295,8 @@
       "files": [
         {
           "path": "components/dusk/combobox/multi-combobox.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/combobox/multi-combobox.tsx"
         }
       ],
       "categories": [
@@ -2258,7 +2341,8 @@
       "files": [
         {
           "path": "components/dusk/pagination/animated-pagination.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/pagination/animated-pagination.tsx"
         }
       ],
       "categories": [
@@ -2303,7 +2387,8 @@
       "files": [
         {
           "path": "components/dusk/breadcrumb/collapsible-breadcrumb.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/breadcrumb/collapsible-breadcrumb.tsx"
         }
       ],
       "categories": [
@@ -2326,7 +2411,8 @@
       "files": [
         {
           "path": "components/dusk/carousel/carousel.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/carousel/carousel.tsx"
         }
       ],
       "categories": [
@@ -2342,12 +2428,14 @@
         "motion"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "https://duskui.com/r/carousel.json"
       ],
       "files": [
         {
           "path": "components/dusk/carousel/coverflow-carousel.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/carousel/coverflow-carousel.tsx"
         }
       ],
       "categories": [
@@ -2369,7 +2457,8 @@
       "files": [
         {
           "path": "components/dusk/dock/dock.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/dock/dock.tsx"
         }
       ],
       "categories": [
@@ -2390,7 +2479,8 @@
       "files": [
         {
           "path": "components/dusk/navbar/floating-navbar.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/navbar/floating-navbar.tsx"
         }
       ],
       "categories": [
@@ -2433,7 +2523,8 @@
       "files": [
         {
           "path": "components/dusk/alert/dismissible-alert.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/alert/dismissible-alert.tsx"
         }
       ],
       "categories": [
@@ -2455,7 +2546,8 @@
       "files": [
         {
           "path": "components/dusk/alert/banner-alert.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/alert/banner-alert.tsx"
         }
       ],
       "categories": [
@@ -2501,7 +2593,8 @@
       "files": [
         {
           "path": "components/dusk/alert-dialog/destructive-alert-dialog.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/alert-dialog/destructive-alert-dialog.tsx"
         }
       ],
       "categories": [
@@ -2523,7 +2616,8 @@
       "files": [
         {
           "path": "components/dusk/alert-dialog/session-timeout-dialog.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/alert-dialog/session-timeout-dialog.tsx"
         }
       ],
       "categories": [
@@ -2568,7 +2662,8 @@
       "files": [
         {
           "path": "components/dusk/toast/animated-toast.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/toast/animated-toast.tsx"
         }
       ],
       "categories": [
@@ -2586,12 +2681,14 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://duskui.com/r/toast.json"
+        "https://duskui.com/r/toast.json",
+        "https://duskui.com/r/animated-toast.json"
       ],
       "files": [
         {
           "path": "components/dusk/toast/undo-toast.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/toast/undo-toast.tsx"
         }
       ],
       "categories": [
@@ -2629,7 +2726,8 @@
       "files": [
         {
           "path": "components/dusk/skeleton/skeleton-presets.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/skeleton/skeleton-presets.tsx"
         }
       ],
       "categories": [
@@ -2650,7 +2748,8 @@
       "files": [
         {
           "path": "components/dusk/skeleton/content-loader.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/skeleton/content-loader.tsx"
         }
       ],
       "categories": [
@@ -2694,7 +2793,8 @@
       "files": [
         {
           "path": "components/dusk/hover-card/profile-hover-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/hover-card/profile-hover-card.tsx"
         }
       ],
       "categories": [
@@ -2718,7 +2818,8 @@
       "files": [
         {
           "path": "components/dusk/hover-card/link-preview.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/hover-card/link-preview.tsx"
         }
       ],
       "categories": [
@@ -2738,7 +2839,8 @@
       "files": [
         {
           "path": "components/dusk/confetti/confetti.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/confetti/confetti.tsx"
         }
       ],
       "categories": [
@@ -2759,7 +2861,8 @@
       "files": [
         {
           "path": "components/dusk/sparkles-text/sparkles-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/sparkles-text/sparkles-text.tsx"
         }
       ],
       "categories": [
@@ -2780,7 +2883,8 @@
       "files": [
         {
           "path": "components/dusk/animated-beam/animated-beam.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/animated-beam/animated-beam.tsx"
         }
       ],
       "categories": [
@@ -2801,7 +2905,8 @@
       "files": [
         {
           "path": "components/dusk/orbiting-circles/orbiting-circles.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/orbiting-circles/orbiting-circles.tsx"
         }
       ],
       "categories": [
@@ -2822,7 +2927,8 @@
       "files": [
         {
           "path": "components/dusk/lens/lens.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/lens/lens.tsx"
         }
       ],
       "categories": [
@@ -2843,7 +2949,8 @@
       "files": [
         {
           "path": "components/dusk/theme-toggle/theme-toggle.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/theme-toggle/theme-toggle.tsx"
         }
       ],
       "categories": [
@@ -2864,7 +2971,8 @@
       "files": [
         {
           "path": "components/dusk/morphing-text/morphing-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/morphing-text/morphing-text.tsx"
         }
       ],
       "categories": [
@@ -2887,7 +2995,8 @@
       "files": [
         {
           "path": "components/dusk/expandable-card/expandable-card.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/expandable-card/expandable-card.tsx"
         }
       ],
       "categories": [
@@ -2909,7 +3018,8 @@
       "files": [
         {
           "path": "components/dusk/device-mockup/device-mockup.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/device-mockup/device-mockup.tsx"
         }
       ],
       "categories": [
@@ -2932,7 +3042,8 @@
       "files": [
         {
           "path": "components/dusk/pricing-table/pricing-table.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/pricing-table/pricing-table.tsx"
         }
       ],
       "categories": [
@@ -3067,7 +3178,8 @@
       "files": [
         {
           "path": "components/dusk/command/command-palette.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/command/command-palette.tsx"
         }
       ],
       "categories": [
@@ -3090,7 +3202,8 @@
       "files": [
         {
           "path": "components/dusk/context-menu/animated-context-menu.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/context-menu/animated-context-menu.tsx"
         }
       ],
       "categories": [
@@ -3113,7 +3226,8 @@
       "files": [
         {
           "path": "components/dusk/navigation-menu/mega-menu.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/navigation-menu/mega-menu.tsx"
         }
       ],
       "categories": [
@@ -3136,7 +3250,8 @@
       "files": [
         {
           "path": "components/dusk/sheet/stacked-sheet.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/sheet/stacked-sheet.tsx"
         }
       ],
       "categories": [
@@ -3159,7 +3274,8 @@
       "files": [
         {
           "path": "components/dusk/sheet/side-panel.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/sheet/side-panel.tsx"
         }
       ],
       "categories": [
@@ -3180,7 +3296,8 @@
       "files": [
         {
           "path": "components/dusk/scroll-area/fade-scroll-area.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/scroll-area/fade-scroll-area.tsx"
         }
       ],
       "categories": [
@@ -3203,7 +3320,8 @@
       "files": [
         {
           "path": "components/dusk/scroll-area/scroll-progress.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/scroll-area/scroll-progress.tsx"
         }
       ],
       "categories": [
@@ -3247,7 +3365,8 @@
       "files": [
         {
           "path": "components/dusk/table/data-table.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/table/data-table.tsx"
         }
       ],
       "categories": [
@@ -3269,7 +3388,8 @@
       "files": [
         {
           "path": "components/dusk/table/expandable-table.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/table/expandable-table.tsx"
         }
       ],
       "categories": [
@@ -3321,7 +3441,8 @@
       "files": [
         {
           "path": "components/dusk/calendar/date-picker.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/calendar/date-picker.tsx"
         }
       ],
       "categories": [
@@ -3348,7 +3469,8 @@
       "files": [
         {
           "path": "components/dusk/calendar/date-range-picker.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/calendar/date-range-picker.tsx"
         }
       ],
       "categories": [
@@ -3390,7 +3512,8 @@
       "files": [
         {
           "path": "components/dusk/kbd/shortcut-kbd.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/kbd/shortcut-kbd.tsx"
         }
       ],
       "categories": [
@@ -3433,7 +3556,8 @@
       "files": [
         {
           "path": "components/dusk/empty/animated-empty.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/empty/animated-empty.tsx"
         }
       ],
       "categories": [
@@ -3475,7 +3599,8 @@
       "files": [
         {
           "path": "components/dusk/spinner/loaders.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/spinner/loaders.tsx"
         }
       ],
       "categories": [
@@ -3521,7 +3646,8 @@
       "files": [
         {
           "path": "components/dusk/menubar/animated-menubar.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/menubar/animated-menubar.tsx"
         }
       ],
       "categories": [
@@ -3566,7 +3692,8 @@
       "files": [
         {
           "path": "components/dusk/resizable/resizable-layout.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/resizable/resizable-layout.tsx"
         }
       ],
       "categories": [
@@ -3610,7 +3737,8 @@
       "files": [
         {
           "path": "components/dusk/collapsible/motion-collapsible.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/collapsible/motion-collapsible.tsx"
         }
       ],
       "categories": [
@@ -3632,7 +3760,8 @@
       "files": [
         {
           "path": "components/dusk/collapsible/show-more.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/collapsible/show-more.tsx"
         }
       ],
       "categories": [
@@ -3676,7 +3805,8 @@
       "files": [
         {
           "path": "components/dusk/drawer/responsive-dialog.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/drawer/responsive-dialog.tsx"
         }
       ],
       "categories": [
@@ -3698,7 +3828,8 @@
       "files": [
         {
           "path": "components/dusk/drawer/snap-drawer.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/drawer/snap-drawer.tsx"
         }
       ],
       "categories": [
@@ -3742,7 +3873,8 @@
       "files": [
         {
           "path": "components/dusk/chart/area-chart.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/chart/area-chart.tsx"
         }
       ],
       "categories": [
@@ -3765,7 +3897,8 @@
       "files": [
         {
           "path": "components/dusk/chart/bar-chart.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/chart/bar-chart.tsx"
         }
       ],
       "categories": [
@@ -3788,7 +3921,8 @@
       "files": [
         {
           "path": "components/dusk/chart/radial-stat.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/chart/radial-stat.tsx"
         }
       ],
       "categories": [
@@ -3836,7 +3970,8 @@
       "files": [
         {
           "path": "components/dusk/field/animated-field-error.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/field/animated-field-error.tsx"
         }
       ],
       "categories": [
@@ -3863,7 +3998,8 @@
       "files": [
         {
           "path": "components/dusk/field/signup-form.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/field/signup-form.tsx"
         }
       ],
       "categories": [
@@ -3910,7 +4046,8 @@
       "files": [
         {
           "path": "components/dusk/input-group/copy-input.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/input-group/copy-input.tsx"
         }
       ],
       "categories": [
@@ -3933,7 +4070,8 @@
       "files": [
         {
           "path": "components/dusk/input-group/url-input.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/input-group/url-input.tsx"
         }
       ],
       "categories": [
@@ -3978,7 +4116,8 @@
       "files": [
         {
           "path": "components/dusk/button-group/animated-button-group.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/button-group/animated-button-group.tsx"
         }
       ],
       "categories": [
@@ -4003,7 +4142,8 @@
       "files": [
         {
           "path": "components/dusk/button-group/split-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/button-group/split-button.tsx"
         }
       ],
       "categories": [
@@ -4025,7 +4165,8 @@
       "files": [
         {
           "path": "components/dusk/number-input/number-input.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/number-input/number-input.tsx"
         }
       ],
       "categories": [
@@ -4047,7 +4188,8 @@
       "files": [
         {
           "path": "components/dusk/tag-input/tag-input.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/tag-input/tag-input.tsx"
         }
       ],
       "categories": [
@@ -4068,7 +4210,8 @@
       "files": [
         {
           "path": "components/dusk/hyper-text/hyper-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/hyper-text/hyper-text.tsx"
         }
       ],
       "categories": [
@@ -4089,7 +4232,8 @@
       "files": [
         {
           "path": "components/dusk/text-animate/text-animate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/text-animate/text-animate.tsx"
         }
       ],
       "categories": [
@@ -4110,7 +4254,8 @@
       "files": [
         {
           "path": "components/dusk/flip-words/flip-words.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/flip-words/flip-words.tsx"
         }
       ],
       "categories": [
@@ -4131,7 +4276,8 @@
       "files": [
         {
           "path": "components/dusk/highlighter/highlighter.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/highlighter/highlighter.tsx"
         }
       ],
       "categories": [
@@ -4152,7 +4298,8 @@
       "files": [
         {
           "path": "components/dusk/aurora-text/aurora-text.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/aurora-text/aurora-text.tsx"
         }
       ],
       "categories": [
@@ -4173,7 +4320,8 @@
       "files": [
         {
           "path": "components/dusk/blur-fade/blur-fade.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/blur-fade/blur-fade.tsx"
         }
       ],
       "categories": [
@@ -4194,7 +4342,8 @@
       "files": [
         {
           "path": "components/dusk/custom-cursor/custom-cursor.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/custom-cursor/custom-cursor.tsx"
         }
       ],
       "categories": [
@@ -4216,7 +4365,8 @@
       "files": [
         {
           "path": "components/dusk/scratch-to-reveal/scratch-to-reveal.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/scratch-to-reveal/scratch-to-reveal.tsx"
         }
       ],
       "categories": [
@@ -4235,7 +4385,8 @@
       "files": [
         {
           "path": "components/dusk/progressive-blur/progressive-blur.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/progressive-blur/progressive-blur.tsx"
         }
       ],
       "categories": [
@@ -4257,7 +4408,8 @@
       "files": [
         {
           "path": "components/dusk/file-tree/file-tree.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/file-tree/file-tree.tsx"
         }
       ],
       "categories": [
@@ -4278,7 +4430,8 @@
       "files": [
         {
           "path": "components/dusk/shine-border/shine-border.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/shine-border/shine-border.tsx"
         }
       ],
       "categories": [
@@ -4300,7 +4453,8 @@
       "files": [
         {
           "path": "components/dusk/rainbow-button/rainbow-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/rainbow-button/rainbow-button.tsx"
         }
       ],
       "categories": [
@@ -4322,7 +4476,8 @@
       "files": [
         {
           "path": "components/dusk/pulsating-button/pulsating-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/pulsating-button/pulsating-button.tsx"
         }
       ],
       "categories": [
@@ -4344,7 +4499,8 @@
       "files": [
         {
           "path": "components/dusk/interactive-hover-button/interactive-hover-button.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/interactive-hover-button/interactive-hover-button.tsx"
         }
       ],
       "categories": [
@@ -4366,7 +4522,8 @@
       "files": [
         {
           "path": "components/dusk/moving-border/moving-border.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/moving-border/moving-border.tsx"
         }
       ],
       "categories": [
@@ -4387,7 +4544,8 @@
       "files": [
         {
           "path": "components/dusk/retro-grid/retro-grid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/retro-grid/retro-grid.tsx"
         }
       ],
       "categories": [
@@ -4408,7 +4566,8 @@
       "files": [
         {
           "path": "components/dusk/flickering-grid/flickering-grid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/flickering-grid/flickering-grid.tsx"
         }
       ],
       "categories": [
@@ -4429,7 +4588,8 @@
       "files": [
         {
           "path": "components/dusk/ripple/ripple.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/ripple/ripple.tsx"
         }
       ],
       "categories": [
@@ -4450,7 +4610,8 @@
       "files": [
         {
           "path": "components/dusk/wavy-background/wavy-background.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/wavy-background/wavy-background.tsx"
         }
       ],
       "categories": [
@@ -4471,7 +4632,8 @@
       "files": [
         {
           "path": "components/dusk/lamp/lamp.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/lamp/lamp.tsx"
         }
       ],
       "categories": [
@@ -4493,7 +4655,8 @@
       "files": [
         {
           "path": "components/dusk/globe/globe.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/globe/globe.tsx"
         }
       ],
       "categories": [
@@ -4514,7 +4677,8 @@
       "files": [
         {
           "path": "components/dusk/icon-cloud/icon-cloud.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/icon-cloud/icon-cloud.tsx"
         }
       ],
       "categories": [
@@ -4536,7 +4700,8 @@
       "files": [
         {
           "path": "components/dusk/card-stack/card-stack.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/card-stack/card-stack.tsx"
         }
       ],
       "categories": [
@@ -4557,7 +4722,8 @@
       "files": [
         {
           "path": "components/dusk/countdown/countdown.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/countdown/countdown.tsx"
         }
       ],
       "categories": [
@@ -4579,7 +4745,8 @@
       "files": [
         {
           "path": "components/dusk/vanish-input/vanish-input.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/vanish-input/vanish-input.tsx"
         }
       ],
       "categories": [
@@ -4601,7 +4768,8 @@
       "files": [
         {
           "path": "components/dusk/image-compare/image-compare.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/image-compare/image-compare.tsx"
         }
       ],
       "categories": [
@@ -4623,7 +4791,8 @@
       "files": [
         {
           "path": "components/dusk/sortable-list/sortable-list.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/sortable-list/sortable-list.tsx"
         }
       ],
       "categories": [
@@ -4646,7 +4815,8 @@
       "files": [
         {
           "path": "components/dusk/kanban/kanban.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/kanban/kanban.tsx"
         }
       ],
       "categories": [
@@ -4668,7 +4838,8 @@
       "files": [
         {
           "path": "components/dusk/rating/rating.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/rating/rating.tsx"
         }
       ],
       "categories": [
@@ -4691,11 +4862,450 @@
       "files": [
         {
           "path": "components/dusk/stepper/stepper.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/dusk/stepper/stepper.tsx"
         }
       ],
       "categories": [
         "stepper"
+      ]
+    },
+    {
+      "name": "particle-wave",
+      "type": "registry:component",
+      "title": "Particle Wave",
+      "description": "A ribbon of light built from moving dots. Place it inside a positioned container to give a landing page or music player a sense of depth.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/backgrounds/particle-wave.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/backgrounds/particle-wave.tsx"
+        },
+        {
+          "path": "hooks/use-dusk-canvas.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "categories": [
+        "backgrounds"
+      ]
+    },
+    {
+      "name": "star-tunnel",
+      "type": "registry:component",
+      "title": "Star Tunnel",
+      "description": "Streaks of starlight rush past a moving vanishing point. Use it behind a launch screen or as a transition between scenes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/backgrounds/star-tunnel.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/backgrounds/star-tunnel.tsx"
+        },
+        {
+          "path": "hooks/use-dusk-canvas.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "categories": [
+        "backgrounds"
+      ]
+    },
+    {
+      "name": "prism-grid",
+      "type": "registry:component",
+      "title": "Prism Grid",
+      "description": "A striped sunset over a scrolling perspective grid. Set the sun and grid colors to match a game menu or event page.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/backgrounds/prism-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/backgrounds/prism-grid.tsx"
+        },
+        {
+          "path": "hooks/use-dusk-canvas.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "categories": [
+        "backgrounds"
+      ]
+    },
+    {
+      "name": "constellation",
+      "type": "registry:component",
+      "title": "Constellation",
+      "description": "A slowly shifting network of connected stars. Lines fade with distance and the number of stars scales with the available space.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/backgrounds/constellation.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/backgrounds/constellation.tsx"
+        },
+        {
+          "path": "hooks/use-dusk-canvas.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "categories": [
+        "backgrounds"
+      ]
+    },
+    {
+      "name": "contour-lines",
+      "type": "registry:component",
+      "title": "Contour Lines",
+      "description": "Nested contour lines bend like a moving topographic map. Two colors define the stroke gradient across the canvas.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/backgrounds/contour-lines.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/backgrounds/contour-lines.tsx"
+        },
+        {
+          "path": "hooks/use-dusk-canvas.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "categories": [
+        "backgrounds"
+      ]
+    },
+    {
+      "name": "dot-ripple",
+      "type": "registry:component",
+      "title": "Dot Ripple",
+      "description": "Waves travel through a grid of dots. Move the pointer or tap the surface to set a new center without triggering React renders.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/backgrounds/dot-ripple.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/backgrounds/dot-ripple.tsx"
+        },
+        {
+          "path": "hooks/use-dusk-canvas.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "categories": [
+        "backgrounds"
+      ]
+    },
+    {
+      "name": "reaction-button",
+      "type": "registry:component",
+      "title": "Reaction Button",
+      "description": "A heart pops and releases a ring of particles when someone likes a post. The count updates in place and the button exposes its pressed state.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/button/reaction-button.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/button/reaction-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
+      ]
+    },
+    {
+      "name": "undo-button",
+      "type": "registry:component",
+      "title": "Undo Button",
+      "description": "Queue an action and give people a moment to undo it. A shrinking timer shows when the action will run, and leaving the page cancels the pending work.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/button/undo-button.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/button/undo-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
+      ]
+    },
+    {
+      "name": "split-flap",
+      "type": "registry:component",
+      "title": "Split Flap",
+      "description": "A departure board for short labels, scores and status codes. Only changed characters flip, and screen readers get one complete string.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/dusk/text/split-flap.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/text/split-flap.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
+    },
+    {
+      "name": "ink-reveal",
+      "type": "registry:component",
+      "title": "Ink Reveal",
+      "description": "A brush-like edge uncovers a line of type when it enters the viewport. Text wraps normally and remains selectable during the reveal.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/text/ink-reveal.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/text/ink-reveal.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
+    },
+    {
+      "name": "kinetic-link",
+      "type": "registry:component",
+      "title": "Kinetic Link",
+      "description": "A second line of text rolls into view on hover or keyboard focus. The link keeps its original size and accessible name.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/dusk/text/kinetic-link.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/text/kinetic-link.tsx"
+        }
+      ],
+      "categories": [
+        "text"
+      ]
+    },
+    {
+      "name": "flash-card",
+      "type": "registry:component",
+      "title": "Flash Card",
+      "description": "Flip a study card to check the answer. Both faces share a grid cell so the taller one sets the height and the page stays still.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/card/flash-card.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/card/flash-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
+      "name": "checklist-card",
+      "type": "registry:component",
+      "title": "Checklist Card",
+      "description": "Track a small set of tasks with native checkboxes and an animated progress bar. The parent owns completion state so it can save the list.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/card/checklist-card.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/card/checklist-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
+      "name": "sparkline-card",
+      "type": "registry:component",
+      "title": "Sparkline Card",
+      "description": "Compare a metric across two periods with an animated line chart. Choose a range to update the latest value and its trend.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/card/sparkline-card.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/card/sparkline-card.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
+      "name": "pocket-nav",
+      "type": "registry:component",
+      "title": "Pocket Nav",
+      "description": "A compact navigation bar that expands the current destination into a labeled pill. Each item retains an accessible name when its text is tucked away.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/navigation/pocket-nav.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/navigation/pocket-nav.tsx"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "chapter-rail",
+      "type": "registry:component",
+      "title": "Chapter Rail",
+      "description": "Jump between chapters with a rail of numbered links. The active indicator travels to the current chapter as the selected section changes.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/navigation/chapter-rail.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/navigation/chapter-rail.tsx"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "page-jumper",
+      "type": "registry:component",
+      "title": "Page Jumper",
+      "description": "Jump straight to a page in a long collection. Select the page count to reveal an editable number or use the arrow controls for one step at a time.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/navigation/page-jumper.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/navigation/page-jumper.tsx"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "pixel-loader",
+      "type": "registry:component",
+      "title": "Pixel Loader",
+      "description": "Nine tiles light up in a circular sequence. Use it in a small loading state where a spinning ring would be hard to distinguish.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/loaders/pixel-loader.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/loaders/pixel-loader.tsx"
+        }
+      ],
+      "categories": [
+        "loaders"
+      ]
+    },
+    {
+      "name": "infinity-loader",
+      "type": "registry:component",
+      "title": "Infinity Loader",
+      "description": "One continuous stroke traces a figure eight. The full path stays visible behind it so the symbol still reads when motion is reduced.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/loaders/infinity-loader.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/loaders/infinity-loader.tsx"
+        }
+      ],
+      "categories": [
+        "loaders"
+      ]
+    },
+    {
+      "name": "radar-loader",
+      "type": "registry:component",
+      "title": "Radar Loader",
+      "description": "A rotating sweep moves across three range rings. Use it when a device is discovering nearby connections or scanning for updates.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/loaders/radar-loader.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/loaders/radar-loader.tsx"
+        }
+      ],
+      "categories": [
+        "loaders"
+      ]
+    },
+    {
+      "name": "record-button",
+      "type": "registry:component",
+      "title": "Record Button",
+      "description": "A record control with an elapsed timer and a circle that turns into a stop icon. Connect the controlled state to your recorder or timer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/dusk/button/record-button.tsx",
+          "type": "registry:component",
+          "target": "@components/dusk/button/record-button.tsx"
+        }
+      ],
+      "categories": [
+        "button"
       ]
     }
   ]

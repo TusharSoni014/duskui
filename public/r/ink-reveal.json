@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ink-reveal",
+  "title": "Ink Reveal",
+  "description": "A brush-like edge uncovers a line of type when it enters the viewport. Text wraps normally and remains selectable during the reveal.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/dusk/text/ink-reveal.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\nimport type { ReactNode } from \"react\";\n\nexport function InkReveal({\n  children,\n  duration = 1,\n  className,\n}: {\n  children: ReactNode;\n  duration?: number;\n  className?: string;\n}) {\n  const reduced = useReducedMotion();\n  return (\n    <motion.span\n      className={className}\n      style={{ display: \"inline-block\" }}\n      initial={\n        reduced\n          ? false\n          : {\n              clipPath:\n                \"polygon(-8% 0,-7% 30%,0% 51%,-8% 70%,-3% 100%,-15% 100%,-15% 0)\",\n            }\n      }\n      whileInView={{\n        clipPath:\n          \"polygon(105% 0,108% 30%,115% 51%,106% 70%,109% 100%,-15% 100%,-15% 0)\",\n      }}\n      viewport={{ once: true }}\n      transition={{ duration: reduced ? 0 : duration, ease: \"easeInOut\" }}\n    >\n      {children}\n    </motion.span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/dusk/text/ink-reveal.tsx"
+    }
+  ],
+  "categories": [
+    "text"
+  ],
+  "type": "registry:component"
+}

@@ -25,7 +25,7 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
     <nav
       aria-label="pagination"
       data-slot="pagination"
-      className={cn("mx-auto flex w-full justify-center", className)}
+      className={cn("@container/pagination mx-auto flex w-full min-w-0 justify-center", className)}
       {...props}
     />
   );
@@ -35,7 +35,7 @@ function PaginationContent({ className, ...props }: React.ComponentProps<"ul">) 
   return (
     <ul
       data-slot="pagination-content"
-      className={cn("flex flex-row items-center gap-0.5 sm:gap-1", className)}
+      className={cn("flex max-w-full flex-row items-center gap-1 overflow-x-auto [scrollbar-width:thin] @max-[480px]/pagination:gap-0.5 @max-[320px]/pagination:gap-0 @max-[320px]/pagination:[&_[data-slot=pagination-link]]:w-8 @max-[320px]/pagination:[&_[data-slot=pagination-link]]:px-0 @max-[320px]/pagination:[&_[data-slot=pagination-ellipsis]]:w-6", className)}
       {...props}
     />
   );
@@ -102,7 +102,7 @@ function PaginationPrevious({ className, children, asChild, ...props }: React.Co
         children,
         <>
           <ChevronLeftIcon />
-          <span className="hidden sm:block">Previous</span>
+          <span className="hidden @min-[480px]/pagination:block">Previous</span>
         </>
       )}
     </PaginationLink>
@@ -122,7 +122,7 @@ function PaginationNext({ className, children, asChild, ...props }: React.Compon
         asChild,
         children,
         <>
-          <span className="hidden sm:block">Next</span>
+          <span className="hidden @min-[480px]/pagination:block">Next</span>
           <ChevronRightIcon />
         </>
       )}

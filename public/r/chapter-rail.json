@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chapter-rail",
+  "title": "Chapter Rail",
+  "description": "Jump between chapters with a rail of numbered links. The active indicator travels to the current chapter as the selected section changes.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/dusk/navigation/chapter-rail.tsx",
+      "content": "\"use client\";\n\nimport { useId } from \"react\";\nimport { motion, useReducedMotion } from \"motion/react\";\nexport function ChapterRail({\n  chapters,\n  current,\n  onNavigate,\n}: {\n  chapters: { title: string; href: string }[];\n  current: string;\n  onNavigate?: (href: string) => void;\n}) {\n  const id = useId();\n  const reduced = useReducedMotion();\n  return (\n    <nav aria-label=\"Chapters\" className=\"w-full max-w-64 border-l\">\n      {chapters.map(({ title, href }, i) => (\n        <a\n          key={href}\n          href={href}\n          onClick={() => onNavigate?.(href)}\n          aria-current={current === href ? \"location\" : undefined}\n          className=\"relative flex items-center gap-4 px-5 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground aria-current:text-primary\"\n        >\n          {current === href && (\n            <motion.span\n              layoutId={id}\n              transition={{ duration: reduced ? 0 : 0.22 }}\n              className=\"absolute inset-y-0 -left-px w-0.5 rounded-full bg-primary\"\n            />\n          )}\n          <span className=\"font-mono text-xs\">\n            {String(i + 1).padStart(2, \"0\")}\n          </span>\n          <span className=\"min-w-0 break-words\">{title}</span>\n        </a>\n      ))}\n    </nav>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/dusk/navigation/chapter-rail.tsx"
+    }
+  ],
+  "categories": [
+    "navigation"
+  ],
+  "type": "registry:component"
+}

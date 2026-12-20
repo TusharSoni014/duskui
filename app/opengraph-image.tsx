@@ -19,13 +19,15 @@ export default function OpengraphImage() {
           padding: 80,
           backgroundColor: "#121212",
           backgroundImage:
-            "radial-gradient(circle at 80% 20%, rgba(52,230,160,0.25), transparent 50%)",
+            "radial-gradient(circle at 80% 20%, rgba(188,145,255,0.25), transparent 50%)",
           color: "white",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           { }
+          {/* ImageResponse renders this inline SVG without a browser or an image loader. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logoDataUri} width={72} height={72} alt="" />
           <div style={{ fontSize: 40, fontWeight: 700 }}>DuskUI</div>
         </div>

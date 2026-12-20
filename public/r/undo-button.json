@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "undo-button",
+  "title": "Undo Button",
+  "description": "Queue an action and give people a moment to undo it. A shrinking timer shows when the action will run, and leaving the page cancels the pending work.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/dusk/button/undo-button.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState, useRef } from \"react\";\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { Undo2 } from \"lucide-react\";\n\nexport function UndoButton({\n  onCommit,\n  delay = 5000,\n  label = \"Archive\",\n}: {\n  onCommit: () => void;\n  delay?: number;\n  label?: string;\n}) {\n  const [pending, setPending] = useState(false);\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);\n  const reduced = useReducedMotion();\n  useEffect(() => () => clearTimeout(timer.current), []);\n  function toggle() {\n    if (pending) {\n      clearTimeout(timer.current);\n      setPending(false);\n      return;\n    }\n    setPending(true);\n    timer.current = setTimeout(() => {\n      setPending(false);\n      onCommit();\n    }, delay);\n  }\n  return (\n    <button\n      type=\"button\"\n      className=\"relative inline-grid min-w-32 place-items-center overflow-hidden rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground focus-visible:outline-offset-4 focus-visible:outline-ring\"\n      onClick={toggle}\n    >\n      <span\n        className=\"col-start-1 row-start-1\"\n        style={{ visibility: pending ? \"hidden\" : \"visible\" }}\n      >\n        {label}\n      </span>\n      <span\n        className=\"col-start-1 row-start-1 inline-flex items-center gap-2\"\n        style={{ visibility: pending ? \"visible\" : \"hidden\" }}\n      >\n        <Undo2 size={16} />\n        Undo\n      </span>\n      {pending && !reduced && (\n        <motion.span\n          className=\"absolute inset-x-0 bottom-0 h-1 origin-left bg-primary-foreground/60\"\n          initial={{ scaleX: 1 }}\n          animate={{ scaleX: 0 }}\n          transition={{ duration: delay / 1000, ease: \"linear\" }}\n        />\n      )}\n    </button>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/dusk/button/undo-button.tsx"
+    }
+  ],
+  "categories": [
+    "button"
+  ],
+  "type": "registry:component"
+}

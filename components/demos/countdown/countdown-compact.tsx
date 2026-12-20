@@ -6,10 +6,7 @@ import { Zap } from "lucide-react";
 import { Countdown } from "@/components/dusk/countdown/countdown";
 
 export default function CountdownCompact() {
-  const [ends, setEnds] = React.useState<number | null>(null);
-  React.useEffect(() => {
-    setEnds(Date.now() + 5 * 3_600_000 + 33 * 60_000 + 20_000);
-  }, []);
+  const [ends] = React.useState(() => Date.now() + 5 * 3_600_000 + 33 * 60_000 + 20_000);
 
   return (
     <div className="flex w-full items-center justify-center rounded-xl border border-white/10 bg-background p-6">

@@ -12,6 +12,8 @@ import {
 } from "@/components/docs/doc-primitives";
 import { InstallTabs } from "@/components/docs/install-tabs";
 import { Toc, type TocItem } from "@/components/docs/toc";
+import registry from "@/registry.json";
+import { createInstallResolver } from "@/lib/registry-dependencies";
 import { readSource } from "@/lib/source";
 import { registryUrl } from "@/lib/site";
 
@@ -66,7 +68,12 @@ async function Preview({ Demo, file, minHeight }: Pick<DocExample, "Demo" | "fil
   );
 }
 
-async function ManualInstall({ source, deps }: { source: string; deps: string }) {
+const resolveInstall = createInstallResolver(registry.items);
+
+async function ManualInstall({ source, name }: { source: string; name: string }) {
+  const { files, packages } = resolveInstall(name);
+  const deps = Array.from(packages).join(" ");
+  const helpers = Array.from(files).filter(file => file !== source);
   const code = await readSource(source);
   return (
     <ol className="space-y-5">
@@ -76,9 +83,15 @@ async function ManualInstall({ source, deps }: { source: string; deps: string })
           <CodeBlock code={`npm install ${deps}`} lang="bash" />
         </li>
       )}
+      {await Promise.all(helpers.map(async (path, index) => (
+        <li key={path} className="space-y-3">
+          <p className="text-sm text-white/60">{index + (deps ? 2 : 1)}. Copy the helper into <Code>{path}</Code>.</p>
+          <CodeBlock code={await readSource(path)} title={path.split("/").pop()} maxHeight={300} plain />
+        </li>
+      )))}
       <li className="space-y-3">
         <p className="text-sm text-white/60">
-          {deps ? "2" : "1"}. Copy the source into <Code>{source}</Code>.
+          {helpers.length + (deps ? 2 : 1)}. Copy the source into <Code>{source}</Code>.
         </p>
         <CodeBlock code={code} title={source.split("/").pop()} maxHeight={420} />
       </li>
@@ -132,7 +145,7 @@ export function ComponentDocs({ config }: { config: DocConfig }) {
         <DocHeading id="installation">Installation</DocHeading>
         <InstallTabs
           registryUrl={registryUrl(config.install.registry)}
-          manual={<ManualInstall source={config.install.source} deps={config.install.deps} />}
+          manual={<ManualInstall source={config.install.source} name={config.install.registry} />}
         />
         {config.install.note && <DocText>{config.install.note}</DocText>}
 
@@ -170,7 +183,7 @@ export function ComponentDocs({ config }: { config: DocConfig }) {
                 <Preview Demo={block.Demo} file={block.file} minHeight={block.minHeight} />
                 <InstallTabs
                   registryUrl={registryUrl(block.registry)}
-                  manual={<ManualInstall source={block.source} deps={block.deps} />}
+                  manual={<ManualInstall source={block.source} name={block.registry} />}
                 />
                 {block.props?.length ? <PropsTable rows={block.props} /> : null}
               </section>

@@ -2,9 +2,9 @@
   <title>DuskUI</title>
   <defs>
     <linearGradient id="dusk-fill" x1="9" y1="4" x2="22" y2="28" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#C8FFE6"/>
-      <stop offset="0.45" stop-color="#34E6A0"/>
-      <stop offset="1" stop-color="#0B8F8C"/>
+      <stop offset="0" stop-color="#f8dcff"/>
+      <stop offset="0.45" stop-color="#cc9eff"/>
+      <stop offset="1" stop-color="#9363d8"/>
     </linearGradient>
     <mask id="dusk-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
       <rect width="32" height="32" fill="#fff"/>

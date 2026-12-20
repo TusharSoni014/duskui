@@ -22,7 +22,7 @@ export const siteConfig = {
   ],
   author: { name: "Tushar Verma", twitter: "@tusharsoni014" },
   links: {
-    github: "https://github.com/duskui/duskui",
+    github: "https://github.com/TusharSoni014/duskui",
   },
 } as const;
 

@@ -6,6 +6,8 @@ import { motion } from "motion/react";
 import { CopyButton } from "@/components/dusk/button/copy-button";
 import { cn } from "@/lib/utils";
 
+const subscribe = () => () => {};
+
 const managers = {
   npm: (url: string) => `npx shadcn@latest add ${url}`,
   pnpm: (url: string) => `pnpm dlx shadcn@latest add ${url}`,
@@ -24,7 +26,18 @@ export function InstallTabs({ registryUrl, manual }: InstallTabsProps) {
   const id = React.useId();
   const [mode, setMode] = React.useState<"cli" | "manual">("cli");
   const [pm, setPm] = React.useState<Manager>("npm");
-  const command = managers[pm](registryUrl);
+  // Preview unpublished registry items against the local server.
+  const origin = React.useSyncExternalStore(
+    subscribe,
+    () =>
+      ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)
+        ? window.location.origin
+        : "",
+    () => "",
+  );
+  const command = managers[pm](
+    origin ? origin + new URL(registryUrl).pathname : registryUrl,
+  );
 
   return (
     <div>
@@ -36,7 +49,7 @@ export function InstallTabs({ registryUrl, manual }: InstallTabsProps) {
             aria-pressed={mode === m}
             className={cn(
               "relative rounded-md px-3 py-1 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50",
-              mode === m ? "text-white" : "text-white/55 hover:text-white/80"
+              mode === m ? "text-white" : "text-white/55 hover:text-white/80",
             )}
           >
             {mode === m && (
@@ -62,7 +75,9 @@ export function InstallTabs({ registryUrl, manual }: InstallTabsProps) {
                   aria-pressed={pm === m}
                   className={cn(
                     "relative px-2.5 py-2.5 font-mono text-xs outline-none transition-colors focus-visible:text-white",
-                    pm === m ? "text-white" : "text-white/55 hover:text-white/80"
+                    pm === m
+                      ? "text-white"
+                      : "text-white/55 hover:text-white/80",
                   )}
                 >
                   {m}
@@ -75,7 +90,10 @@ export function InstallTabs({ registryUrl, manual }: InstallTabsProps) {
                 </button>
               ))}
             </div>
-            <CopyButton value={command} className="text-white/50 hover:text-white" />
+            <CopyButton
+              value={command}
+              className="text-white/50 hover:text-white"
+            />
           </div>
           <pre className="overflow-x-auto p-4 font-mono text-[13px] text-white/85">
             <code>
@@ -86,7 +104,7 @@ export function InstallTabs({ registryUrl, manual }: InstallTabsProps) {
         </div>
       </div>
 
-      <div hidden={mode !== "manual"}>{manual}</div>
+      {mode === "manual" && manual}
     </div>
   );
 }

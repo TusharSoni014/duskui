@@ -12,6 +12,138 @@ export type Component = {
 
 const list: Component[] = [
   {
+    name: "Particle Wave",
+    slug: "particle-wave",
+    description: "A ribbon of light built from moving dots. Place it inside a positioned container to give a landing page or music player a sense of depth.",
+    keywords: ["Waveform","Canvas","Reduced motion","background","animated","backgrounds"],
+  },
+  {
+    name: "Star Tunnel",
+    slug: "star-tunnel",
+    description: "Streaks of starlight rush past a moving vanishing point. Use it behind a launch screen or as a transition between scenes.",
+    keywords: ["Star field","Canvas","Reduced motion","background","animated","backgrounds"],
+  },
+  {
+    name: "Prism Grid",
+    slug: "prism-grid",
+    description: "A striped sunset over a scrolling perspective grid. Set the sun and grid colors to match a game menu or event page.",
+    keywords: ["Synthwave","Canvas","Reduced motion","background","animated","backgrounds"],
+  },
+  {
+    name: "Constellation",
+    slug: "constellation",
+    description: "A slowly shifting network of connected stars. Lines fade with distance and the number of stars scales with the available space.",
+    keywords: ["Network","Canvas","Reduced motion","background","animated","backgrounds"],
+  },
+  {
+    name: "Contour Lines",
+    slug: "contour-lines",
+    description: "Nested contour lines bend like a moving topographic map. Two colors define the stroke gradient across the canvas.",
+    keywords: ["Topography","Canvas","Reduced motion","background","animated","backgrounds"],
+  },
+  {
+    name: "Dot Ripple",
+    slug: "dot-ripple",
+    description: "Waves travel through a grid of dots. Move the pointer or tap the surface to set a new center without triggering React renders.",
+    keywords: ["Pointer input","Canvas","Reduced motion","background","animated","backgrounds"],
+  },
+  {
+    name: "Shimmer Button",
+    slug: "shimmer-button",
+    description: "A narrow sweep of light crosses a polished pill button. The effect stays inside the border and leaves the label and click target still.",
+    keywords: ["Light sweep","Native button","Reduced motion","button"],
+  },
+  {
+    name: "Reaction Button",
+    slug: "reaction-button",
+    description: "A heart pops and releases a ring of particles when someone likes a post. The count updates in place and the button exposes its pressed state.",
+    keywords: ["Toggle","Like counter","Controlled","button"],
+  },
+  {
+    name: "Undo Button",
+    slug: "undo-button",
+    description: "Queue an action and give people a moment to undo it. A shrinking timer shows when the action will run, and leaving the page cancels the pending work.",
+    keywords: ["Grace period","Timer","Undo","button"],
+  },
+  {
+    name: "Split Flap",
+    slug: "split-flap",
+    description: "A departure board for short labels, scores and status codes. Only changed characters flip, and screen readers get one complete string.",
+    keywords: ["Mechanical type","Character changes","Reduced motion","text"],
+  },
+  {
+    name: "Ink Reveal",
+    slug: "ink-reveal",
+    description: "A brush-like edge uncovers a line of type when it enters the viewport. Text wraps normally and remains selectable during the reveal.",
+    keywords: ["Scroll reveal","Clip path","Multiline","text"],
+  },
+  {
+    name: "Kinetic Link",
+    slug: "kinetic-link",
+    description: "A second line of text rolls into view on hover or keyboard focus. The link keeps its original size and accessible name.",
+    keywords: ["Hover","Keyboard focus","Inline links","text"],
+  },
+  {
+    name: "Flash Card",
+    slug: "flash-card",
+    description: "Flip a study card to check the answer. Both faces share a grid cell so the taller one sets the height and the page stays still.",
+    keywords: ["Two faces","Keyboard","Study","card"],
+  },
+  {
+    name: "Checklist Card",
+    slug: "checklist-card",
+    description: "Track a small set of tasks with native checkboxes and an animated progress bar. The parent owns completion state so it can save the list.",
+    keywords: ["Progress","Onboarding","Controlled","card"],
+  },
+  {
+    name: "Sparkline Card",
+    slug: "sparkline-card",
+    description: "Compare a metric across two periods with an animated line chart. Choose a range to update the latest value and its trend.",
+    keywords: ["Time series","SVG","Range selector","card"],
+  },
+  {
+    name: "Pocket Nav",
+    slug: "pocket-nav",
+    description: "A compact navigation bar that expands the current destination into a labeled pill. Each item retains an accessible name when its text is tucked away.",
+    keywords: ["Mobile navigation","Active label","Controlled","navigation"],
+  },
+  {
+    name: "Chapter Rail",
+    slug: "chapter-rail",
+    description: "Jump between chapters with a rail of numbered links. The active indicator travels to the current chapter as the selected section changes.",
+    keywords: ["Anchor links","Reading","Active marker","navigation"],
+  },
+  {
+    name: "Page Jumper",
+    slug: "page-jumper",
+    description: "Jump straight to a page in a long collection. Select the page count to reveal an editable number or use the arrow controls for one step at a time.",
+    keywords: ["Pagination","Random access","Keyboard","navigation"],
+  },
+  {
+    name: "Pixel Loader",
+    slug: "pixel-loader",
+    description: "Nine tiles light up in a circular sequence. Use it in a small loading state where a spinning ring would be hard to distinguish.",
+    keywords: ["Pixel grid","Status","Reduced motion","loaders"],
+  },
+  {
+    name: "Infinity Loader",
+    slug: "infinity-loader",
+    description: "One continuous stroke traces a figure eight. The full path stays visible behind it so the symbol still reads when motion is reduced.",
+    keywords: ["SVG stroke","Status","Reduced motion","loaders"],
+  },
+  {
+    name: "Radar Loader",
+    slug: "radar-loader",
+    description: "A rotating sweep moves across three range rings. Use it when a device is discovering nearby connections or scanning for updates.",
+    keywords: ["Scanning","Status","Reduced motion","loaders"],
+  },
+  {
+    name: "Record Button",
+    slug: "record-button",
+    description: "A record control with an elapsed timer and a circle that turns into a stop icon. Connect the controlled state to your recorder or timer.",
+    keywords: ["Elapsed time","Controlled","Toggle","button"],
+  },
+  {
     name: "Aurora Background",
     slug: "aurora-background",
     description:

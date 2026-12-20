@@ -4,7 +4,7 @@ import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
-import { AnimatePresence, motion, type Transition } from "motion/react";
+import { motion } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
@@ -21,8 +21,8 @@ import { cn } from "@/lib/utils";
  */
 const buttonVariants = cva(
   [
-    "relative inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium select-none outline-none",
-    "transition-[color,background-color,border-color,box-shadow,transform] duration-150 ease-out",
+    "relative inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium select-none outline-none",
+    "transition-[color,background-color,border-color,box-shadow,scale] duration-150 ease-out",
     "active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
     "disabled:pointer-events-none disabled:opacity-50 aria-busy:cursor-wait",
     "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
@@ -33,9 +33,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
+          "bg-primary text-primary-foreground shadow-xs inset-shadow-[0_1px_0_#ffffff38,0_-2px_0_#00000020] hover:bg-primary/90 active:inset-shadow-none",
         destructive:
-          "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
+          "bg-[color-mix(in_oklab,var(--destructive)_74%,black)] text-white shadow-xs hover:brightness-110 focus-visible:ring-destructive/40",
         outline:
           "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
@@ -60,11 +60,6 @@ const buttonVariants = cva(
     },
   }
 );
-
-const contentTransition: Transition = {
-  duration: 0.18,
-  ease: "easeOut",
-};
 
 export interface ButtonProps
   extends React.ComponentProps<"button">,
@@ -131,40 +126,30 @@ function Button({
     >
       {/* Both layers share one grid cell, so the button never changes width. */}
       <span className="grid place-items-center [gap:inherit]">
-        <motion.span
+        <span
           data-slot="button-content"
-          className="col-start-1 row-start-1 inline-flex items-center justify-center [gap:inherit]"
-          initial={false}
-          animate={
-            loading
-              ? { opacity: 0, y: -4 }
-              : { opacity: 1, y: 0 }
-          }
-          transition={contentTransition}
+          className={cn(
+            "col-start-1 row-start-1 inline-flex items-center justify-center [gap:inherit] motion-safe:transition-[opacity,translate] motion-safe:duration-150",
+            loading && "-translate-y-0.5 opacity-0"
+          )}
           aria-hidden={loading || undefined}
         >
           {children}
-        </motion.span>
-        <AnimatePresence initial={false}>
-          {loading && (
-            <motion.span
-              key="loader"
-              data-slot="button-loader"
-              className="col-start-1 row-start-1 inline-flex items-center justify-center [gap:inherit]"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 4 }}
-              transition={contentTransition}
-            >
-              <LoaderIcon className="animate-spin" aria-hidden />
-              {loadingText ? (
-                <span>{loadingText}</span>
-              ) : (
-                <span className="sr-only">Loading</span>
-              )}
-            </motion.span>
-          )}
-        </AnimatePresence>
+        </span>
+        {/* Reserve the actual label and icon width even when the loading text is longer. */}
+        {(loading || loadingText != null) && (
+          <span
+            data-slot="button-loader"
+            aria-hidden={!loading || undefined}
+            className={cn(
+              "pointer-events-none col-start-1 row-start-1 inline-flex items-center justify-center [gap:inherit]",
+              loading ? "motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150" : "invisible"
+            )}
+          >
+            <LoaderIcon className={loading ? "motion-safe:animate-spin" : undefined} aria-hidden />
+            {loadingText != null ? <span>{loadingText}</span> : <span className="sr-only">Loading</span>}
+          </span>
+        )}
       </span>
     </button>
   );

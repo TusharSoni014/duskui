@@ -41,8 +41,9 @@ export function GlobalSearch() {
   return (
     <>
       <button
+        aria-label="Search components"
         onClick={() => setOpen(true)}
-        className="flex items-center gap-2 px-3 py-1.5 text-sm text-white/50 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 hover:text-white/70 transition-colors"
+        className="flex items-center gap-2 px-3 py-1.5 text-sm text-white/65 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 hover:text-white/70 transition-colors"
       >
         <Search className="w-4 h-4" />
         <span className="hidden sm:inline">Search components...</span>
@@ -51,7 +52,7 @@ export function GlobalSearch() {
         </kbd>
       </button>
 
-      <CommandDialog open={open} onOpenChange={setOpen}>
+      <CommandDialog open={open} onOpenChange={(next)=>{setOpen(next); if(!next) setQuery("")}}>
         <CommandInput
           placeholder="Search components..."
           value={query}
@@ -63,7 +64,7 @@ export function GlobalSearch() {
             {results.map((component) => (
               <CommandItem
                 key={component.slug}
-                value={`${component.name} ${component.keywords.join(" ")}`}
+                value={`${component.name} ${component.description} ${component.keywords.join(" ")}`}
                 onSelect={() => handleSelect(componentHref(component.slug))}
                 className="flex cursor-pointer flex-col items-start gap-0.5"
               >
