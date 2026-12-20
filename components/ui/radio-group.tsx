@@ -35,7 +35,7 @@ function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof Rad
       className={cn(
         "peer group/radio relative grid aspect-square size-4 shrink-0 place-items-center rounded-full border border-input bg-input/30 text-primary shadow-xs outline-none",
         "transition-[border-color,box-shadow] duration-150 ease-out motion-reduce:transition-none",
-        "data-[state=checked]:border-primary",
+        "data-[state=checked]:border-primary data-[state=checked]:bg-primary/10 data-[state=checked]:ring-2 data-[state=checked]:ring-primary/15 enabled:hover:border-primary/70",
         "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
         "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
         "disabled:cursor-not-allowed disabled:opacity-50",

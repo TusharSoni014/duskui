@@ -15,15 +15,16 @@ const frameworks = [
 ];
 
 export default function ComboboxDemo() {
+  const id = React.useId();
   const [framework, setFramework] = React.useState("");
 
   return (
     <div className="grid w-full max-w-xs gap-2">
-      <label htmlFor="framework" className="text-sm font-medium">
+      <label htmlFor={id} className="text-sm font-medium">
         Framework
       </label>
       <Combobox
-        id="framework"
+        id={id}
         options={frameworks}
         value={framework}
         onValueChange={setFramework}

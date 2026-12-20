@@ -96,7 +96,7 @@ export function ExpandableCard({
             // borderRadius lives in style so Motion keeps the corners round while scaling.
             style={{ borderRadius: list ? 14 : 18 }}
             className={cn(
-              "group/card relative flex overflow-hidden border bg-card text-left text-card-foreground outline-none",
+              "group/card group/scene relative flex overflow-hidden border bg-card text-left text-card-foreground outline-none",
               "transition-colors duration-150 hover:border-foreground/20",
               "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40",
               list ? "items-center gap-4 p-2.5 pr-4" : "flex-col",
@@ -107,7 +107,7 @@ export function ExpandableCard({
               <motion.span
                 layoutId={layoutId(item.id, "media")}
                 transition={morph}
-                style={{ borderRadius: list ? 10 : 0 }}
+                style={list ? { borderRadius: 10 } : undefined}
                 className={cn(
                   "relative block shrink-0 overflow-hidden [&_img]:size-full [&_img]:object-cover",
                   list ? "size-14" : "aspect-[4/3] w-full"
@@ -140,7 +140,7 @@ export function ExpandableCard({
                   layoutId={layoutId(item.id, "description")}
                   layout="position"
                   transition={morph}
-                  className="mt-2 line-clamp-2 block text-sm text-muted-foreground"
+                  className="mt-2 line-clamp-2 text-sm text-muted-foreground"
                 >
                   {item.description}
                 </motion.span>
@@ -197,7 +197,6 @@ export function ExpandableCard({
                       <motion.div
                         layoutId={layoutId(active.id, "media")}
                         transition={morph}
-                        style={{ borderRadius: 0 }}
                         className="relative h-56 w-full shrink-0 overflow-hidden sm:h-64 [&_img]:size-full [&_img]:object-cover"
                       >
                         {active.media}

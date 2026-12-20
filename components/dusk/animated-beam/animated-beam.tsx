@@ -71,18 +71,18 @@ function PulseDash({
   width: number;
   opacity: number;
 }) {
-  // With pathLength=1 a dash of `length` followed by a gap of 2 means only one dash is ever visible.
+  // Normalize to 1000 units so fractional dash offsets remain smooth on long paths.
   // Forward: the dash covers [head - length, head]. Reverse: it covers [head, head + length].
-  const offset = useTransform(head, (h) => (reverse ? -h : length - h));
+  const offset = useTransform(head, (h) => 1000 * (reverse ? -h : length - h));
   return (
     <motion.path
       d={d}
-      pathLength={1}
+      pathLength="1000"
       fill="none"
       stroke={stroke}
       strokeWidth={width}
       strokeLinecap="round"
-      strokeDasharray={`${length} 2`}
+      strokeDasharray={`${length * 1000} 2000`}
       style={{ strokeDashoffset: offset, opacity }}
     />
   );
@@ -106,11 +106,11 @@ export function AnimatedBeam({
   duration = 3,
   delay = 0,
   repeatDelay = 0.6,
-  pathColor = "#ffffff",
+  pathColor = "currentColor",
   pathWidth = 1.5,
-  pathOpacity = 0.1,
+  pathOpacity = 0.22,
   gradientStartColor = "var(--color-primary)",
-  gradientStopColor = "#e4e4e7",
+  gradientStopColor = "currentColor",
   pulseLength = 0.25,
   fromOffset,
   toOffset,
@@ -139,10 +139,14 @@ export function AnimatedBeam({
       const c = container.getBoundingClientRect();
       const a = from.getBoundingClientRect();
       const b = to.getBoundingClientRect();
-      const sx = a.left - c.left + a.width / 2 + fx;
-      const sy = a.top - c.top + a.height / 2 + fy;
-      const ex = b.left - c.left + b.width / 2 + tx;
-      const ey = b.top - c.top + b.height / 2 + ty;
+      if (!c.width || !c.height) return;
+      // DOMRects include ancestor transforms. The SVG lives in local coordinates.
+      const scaleX = container.offsetWidth / c.width;
+      const scaleY = container.offsetHeight / c.height;
+      const sx = (a.left - c.left + a.width / 2) * scaleX - container.clientLeft + fx;
+      const sy = (a.top - c.top + a.height / 2) * scaleY - container.clientTop + fy;
+      const ex = (b.left - c.left + b.width / 2) * scaleX - container.clientLeft + tx;
+      const ey = (b.top - c.top + b.height / 2) * scaleY - container.clientTop + ty;
       // Control point: the midpoint pushed sideways along the line's normal.
       const dx = ex - sx;
       const dy = ey - sy;
@@ -151,8 +155,8 @@ export function AnimatedBeam({
       const cy = (sy + ey) / 2 + (dx / len) * curvature;
       const round = (n: number) => Math.round(n * 100) / 100;
       const next: Geometry = {
-        w: round(c.width),
-        h: round(c.height),
+        w: container.clientWidth,
+        h: container.clientHeight,
         d: `M ${round(sx)},${round(sy)} Q ${round(cx)},${round(cy)} ${round(ex)},${round(ey)}`,
         sx: round(sx),
         sy: round(sy),

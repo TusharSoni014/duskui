@@ -19,7 +19,7 @@ export function ReactionButton({
       aria-label={`Like, ${count} likes`}
       aria-pressed={liked}
       onClick={() => onChange(!liked)}
-      className="flex min-w-24 items-center justify-center gap-2 rounded-full border bg-card px-5 py-3 font-medium text-card-foreground tabular-nums hover:bg-accent focus-visible:outline-ring"
+      className="flex min-w-24 items-center justify-center gap-2 rounded-full border bg-card px-5 py-3 font-medium text-card-foreground tabular-nums transition-colors hover:bg-accent aria-pressed:border-rose-500/40 aria-pressed:bg-rose-500/10 focus-visible:outline-ring"
     >
       <span className="relative">
         <motion.span
@@ -54,7 +54,8 @@ export function ReactionButton({
             );
           })}
       </span>
-      {count}
+      <motion.span key={count} initial={reduced ? false : { y: liked ? 5 : -5, opacity: .4 }}
+        animate={{ y: 0, opacity: 1 }} transition={{ duration: .18 }}>{count}</motion.span>
     </button>
   );
 }

@@ -125,11 +125,11 @@ function Button({
       {...props}
     >
       {/* Both layers share one grid cell, so the button never changes width. */}
-      <span className="grid place-items-center [gap:inherit]">
+      <span className="grid min-w-0 grow [align-items:inherit] [flex-direction:inherit] [gap:inherit] [justify-content:inherit] [grid-template-columns:minmax(0,1fr)]">
         <span
           data-slot="button-content"
           className={cn(
-            "col-start-1 row-start-1 inline-flex items-center justify-center [gap:inherit] motion-safe:transition-[opacity,translate] motion-safe:duration-150",
+            "col-start-1 row-start-1 inline-flex min-w-0 [align-items:inherit] [flex-direction:inherit] [justify-content:inherit] [gap:inherit] motion-safe:transition-[opacity,translate] motion-safe:duration-150",
             loading && "-translate-y-0.5 opacity-0"
           )}
           aria-hidden={loading || undefined}

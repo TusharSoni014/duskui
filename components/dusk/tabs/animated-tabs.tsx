@@ -7,6 +7,7 @@ import {
   LayoutGroup,
   motion,
   useReducedMotion,
+  useIsPresent,
   type Transition,
   type Variants,
 } from "motion/react";
@@ -175,6 +176,12 @@ export function AnimatedTabsPanels({ className, children, ...props }: React.Comp
   );
 }
 
+// Keep the exiting panel out of keyboard navigation during the crossfade.
+function Panel(props: React.ComponentProps<typeof TabsPrimitive.Content>) {
+  const present = useIsPresent();
+  return <TabsPrimitive.Content {...props} inert={!present || props.inert} />;
+}
+
 /** A panel. Slides in slightly from the side of travel; the old panel leaves the other way. */
 export function AnimatedTabsContent({
   value,
@@ -195,7 +202,7 @@ export function AnimatedTabsContent({
   return (
     <AnimatePresence initial={false} custom={direction}>
       {active === value && (
-        <TabsPrimitive.Content key={value} value={value} forceMount asChild {...props}>
+        <Panel key={value} value={value} forceMount asChild {...props}>
           <motion.div
             data-slot="tabs-content"
             custom={direction}
@@ -213,7 +220,7 @@ export function AnimatedTabsContent({
           >
             {children}
           </motion.div>
-        </TabsPrimitive.Content>
+        </Panel>
       )}
     </AnimatePresence>
   );

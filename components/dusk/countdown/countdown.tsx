@@ -198,7 +198,7 @@ export function Countdown({
       className={cn(
         compact
           ? "inline-flex items-baseline gap-2 font-mono text-sm tabular-nums text-foreground"
-          : "inline-flex items-start gap-2 sm:gap-3",
+          : "@container flex w-full max-w-xl flex-wrap items-start justify-center gap-1.5",
         className
       )}
       {...props}
@@ -220,8 +220,8 @@ export function Countdown({
               <div key={unit} aria-hidden className="flex flex-col items-center gap-2">
                 <div
                   className={cn(
-                    "relative flex min-w-[2.6em] justify-center overflow-hidden rounded-xl border border-white/10 bg-card px-2.5 py-2",
-                    "text-2xl font-semibold leading-none text-foreground sm:text-5xl",
+                    "relative flex min-w-[2.4em] justify-center overflow-hidden rounded-xl border border-border bg-card px-[.26em] py-[.35em]",
+                    "text-[clamp(1rem,9cqi,3rem)] font-semibold leading-none text-foreground",
                     "after:pointer-events-none after:absolute after:inset-x-0 after:top-1/2 after:h-px after:bg-black/40",
                     unitClassName
                   )}

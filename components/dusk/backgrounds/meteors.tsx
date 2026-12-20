@@ -126,7 +126,7 @@ export function Meteors({
     const active = () => inView && !document.hidden;
 
     const build = () => {
-      const { width, height } = root.getBoundingClientRect();
+      const { clientWidth: width, clientHeight: height } = root;
       if (!width || !height) return;
       const times = animations.map((a) => a?.currentTime ?? null);
       for (const a of animations) a?.cancel();

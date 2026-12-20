@@ -11,6 +11,10 @@ let observer: IntersectionObserver | undefined;
 
 function ScaledDemo({ slug }: { slug: string }) {
   const Demo = previews[slug];
+  // Dense layouts need enough intrinsic width to keep their real columns.
+  const width = slug === "pricing-table" || slug === "bento-grid" ? 880
+    : slug === "expandable-card" ? 560
+    : slug === "kanban" ? 800 : 440;
   const canvas = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const node = canvas.current;
@@ -35,7 +39,8 @@ function ScaledDemo({ slug }: { slug: string }) {
   return (
     <div
       ref={canvas}
-      className="relative flex min-h-[244px] w-[440px] shrink-0 flex-wrap items-center justify-center gap-3 p-5"
+      style={{ width }}
+      className="relative flex min-h-[244px] shrink-0 flex-wrap items-center justify-center gap-3 p-5"
     >
       <LayoutGroup id={slug}>{Demo && <Demo />}</LayoutGroup>
     </div>

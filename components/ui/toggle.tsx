@@ -16,13 +16,13 @@ import { cn } from "@/lib/utils";
 const toggleVariants = cva(
   [
     "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium text-muted-foreground outline-none select-none",
-    "transition-[color,background-color,border-color,box-shadow] duration-150 ease-out motion-reduce:transition-none",
+    "motion-safe:active:scale-95 transition-[color,background-color,border-color,box-shadow,scale] duration-150 ease-out motion-reduce:transition-none",
     "hover:bg-muted hover:text-foreground",
-    "data-[state=on]:bg-accent data-[state=on]:text-accent-foreground",
+    "data-[state=on]:bg-primary/15 data-[state=on]:text-primary data-[state=on]:inset-ring data-[state=on]:inset-ring-primary/25",
     "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
     "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
     "disabled:pointer-events-none disabled:opacity-50",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-colors [&_svg:not([class*='size-'])]:size-4",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-[color,scale] motion-safe:data-[state=on]:[&_svg]:scale-110 motion-reduce:[&_svg]:transition-none [&_svg:not([class*='size-'])]:size-4",
   ],
   {
     variants: {

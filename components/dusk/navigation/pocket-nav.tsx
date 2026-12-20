@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 export function PocketNav({
   items,
@@ -11,6 +11,7 @@ export function PocketNav({
   value: string;
   onChange: (label: string) => void;
 }) {
+  const id = useId();
   const reduced = useReducedMotion();
   return (
     <nav
@@ -26,11 +27,29 @@ export function PocketNav({
             aria-label={label}
             aria-current={active ? "page" : undefined}
             onClick={() => onChange(label)}
-            className="flex h-11 shrink-0 items-center rounded-xl px-3 outline-offset-[-2px] transition-colors hover:bg-muted aria-current:bg-primary aria-current:text-primary-foreground"
+            className="relative isolate flex h-11 shrink-0 items-center rounded-xl px-3 outline-offset-[-2px] transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-primary-foreground motion-reduce:transition-none"
           >
-            <span aria-hidden className="[&_svg]:size-5">
+            {active && (
+              <motion.span
+                aria-hidden
+                layoutId={id}
+                transition={{
+                  type: "tween",
+                  ease: "easeOut",
+                  duration: reduced ? 0 : 0.22,
+                }}
+                className="absolute inset-0 -z-10 rounded-xl bg-primary"
+              />
+            )}
+            <motion.span
+              aria-hidden
+              className="[&_svg]:size-5"
+              initial={false}
+              animate={{ scale: active && !reduced ? 1.08 : 1 }}
+              transition={{ duration: reduced ? 0 : 0.18 }}
+            >
               {icon}
-            </span>
+            </motion.span>
             <motion.span
               aria-hidden
               initial={false}

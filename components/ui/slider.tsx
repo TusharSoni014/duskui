@@ -54,7 +54,7 @@ function Slider({
       min={min}
       max={max}
       className={cn(
-        "group/slider relative flex w-full touch-none items-center select-none",
+        "group/slider relative flex min-h-6 w-full touch-none items-center select-none",
         "data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
         className
       )}
@@ -98,10 +98,10 @@ function Slider({
           aria-label={thumbLabel(index)}
           aria-labelledby={thumbCount === 1 ? ariaLabelledBy : undefined}
           className={cn(
-            "block size-4 shrink-0 rounded-full border-2 border-primary bg-background outline-none",
+            "block size-[18px] shrink-0 rounded-full border-[3px] border-background bg-primary ring-1 ring-primary/75 outline-none",
             "shadow-sm transition-[scale,box-shadow,background-color] duration-150 ease-out",
             // The thumb being dragged is the focused one: Radix focuses it on pointer down.
-            "group-data-[dragging]/slider:focus:scale-110 group-data-[dragging]/slider:focus:bg-primary",
+            "group-data-[dragging]/slider:focus:scale-110 group-data-[dragging]/slider:focus:ring-[5px] group-data-[dragging]/slider:focus:ring-primary/20",
             "focus-visible:ring-[3px] focus-visible:ring-ring/50",
             "data-[disabled]:pointer-events-none",
             "motion-reduce:transition-none"

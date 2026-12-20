@@ -1,4 +1,3 @@
-import { Mountain } from "lucide-react";
 import {
   MorphingDialog,
   MorphingDialogClose,
@@ -10,11 +9,11 @@ import {
   MorphingDialogTrigger,
 } from "@/components/dusk/dialog/morphing-dialog";
 
+import { Landscape } from "@/components/demos/art/landscape";
+
 function Artwork() {
   return (
-    <div className="grid size-full place-items-center bg-muted">
-      <Mountain className="size-10 text-muted-foreground" aria-hidden />
-    </div>
+    <span className="group/scene relative block size-full overflow-hidden"><Landscape scene="dusk" /></span>
   );
 }
 

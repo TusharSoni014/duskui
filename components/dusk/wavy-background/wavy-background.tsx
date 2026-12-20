@@ -158,11 +158,11 @@ export function WavyBackground({
     };
 
     const resize = () => {
-      const rect = canvas.getBoundingClientRect();
+      const rect = canvas;
       // The blur hides fine detail, so there's no need for full Retina resolution.
       const dpr = Math.min(window.devicePixelRatio || 1, softness > 4 ? 1.25 : 2);
-      width = Math.max(1, rect.width);
-      height = Math.max(1, rect.height);
+      width = Math.max(1, rect.clientWidth);
+      height = Math.max(1, rect.clientHeight);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

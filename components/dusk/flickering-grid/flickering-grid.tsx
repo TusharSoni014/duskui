@@ -148,10 +148,10 @@ export function FlickeringGrid({
     };
 
     const build = () => {
-      const rect = root.getBoundingClientRect();
+      const rect = root;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(1, rect.width);
-      height = Math.max(1, rect.height);
+      width = Math.max(1, rect.clientWidth);
+      height = Math.max(1, rect.clientHeight);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

@@ -12,7 +12,7 @@ export default function AnimatedCountBadgeDemo() {
     <div className="flex flex-col items-center gap-6">
       <div className="flex items-center gap-8">
         <span className="relative inline-flex">
-          <Button variant="outline" size="icon" aria-label={`Notifications, ${count} unread`}>
+          <Button variant="outline" size="icon" title="Mark all as read" onClick={() => setCount(0)} aria-label={`Mark all as read, ${count} unread`}>
             <Bell />
           </Button>
           <AnimatedCountBadge

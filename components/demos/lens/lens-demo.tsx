@@ -1,3 +1,6 @@
+"use client";
+
+import { useId } from "react";
 import { Lens } from "@/components/dusk/lens/lens";
 
 // A tiny deterministic generator, so the skyline is identical on the server and the client.
@@ -17,16 +20,17 @@ while (cursor < 640) {
 }
 
 function Skyline() {
+  const sky = useId();
   return (
     <svg viewBox="0 0 640 320" className="block h-auto w-full" role="img" aria-label="A city skyline at night">
       <defs>
-        <linearGradient id="lens-demo-sky" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={sky} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#020617" />
           <stop offset="0.7" stopColor="#0f172a" />
           <stop offset="1" stopColor="#1e293b" />
         </linearGradient>
       </defs>
-      <rect width="640" height="320" fill="url(#lens-demo-sky)" />
+      <rect width="640" height="320" fill={`url(#${sky})`} />
       {stars.map((s, i) => (
         <circle key={i} cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.r.toFixed(2)} fill="#e2e8f0" opacity="0.8" />
       ))}
@@ -64,7 +68,7 @@ export default function LensDemo() {
       <Lens className="border border-white/10">
         <Skyline />
       </Lens>
-      <p className="mt-3 text-center text-sm text-white/60">Hover, press and hold on touch, or Tab in and use the arrow keys.</p>
+      <p className="mt-3 text-center text-sm text-muted-foreground">Hover, press and hold on touch, or Tab in and use the arrow keys.</p>
     </div>
   );
 }

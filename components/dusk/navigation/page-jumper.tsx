@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 export function PageJumper({
@@ -13,9 +13,17 @@ export function PageJumper({
   onChange: (page: number) => void;
 }) {
   const [editing, setEditing] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
+  useEffect(() => {
+    if (!editing && restoreFocus.current) {
+      restoreFocus.current = false;
+      trigger.current?.focus();
+    }
+  }, [editing]);
   const reduced = useReducedMotion();
   const arrow =
-    "grid size-10 shrink-0 place-items-center rounded-lg hover:bg-muted disabled:opacity-40";
+    "grid size-10 shrink-0 place-items-center rounded-lg transition-[background-color,scale] hover:bg-muted motion-safe:enabled:active:scale-90 disabled:opacity-40";
   return (
     <nav
       aria-label="Pagination"
@@ -30,12 +38,12 @@ export function PageJumper({
       >
         <ChevronLeft size={18} />
       </button>
-      <div className="grid min-w-0 place-items-center text-sm">
+      <div className="grid h-10 w-28 min-w-0 place-items-center text-sm">
         {editing ? (
           <input
             type="number"
             aria-label="Jump to page"
-            className="h-9 w-24 rounded border bg-background px-2"
+            className="h-9 w-full min-w-0 rounded-lg border border-primary bg-background px-2 text-center outline-none focus:ring-2 focus:ring-primary/25"
             min={1}
             max={total}
             defaultValue={page}
@@ -46,11 +54,13 @@ export function PageJumper({
             onKeyDown={(e) => {
               if (e.key === "Escape") {
                 e.preventDefault();
+                restoreFocus.current = true;
                 setEditing(false);
               }
               if (e.key === "Enter") {
                 e.preventDefault();
                 if (e.currentTarget.reportValidity() && e.currentTarget.value) {
+                  restoreFocus.current = true;
                   onChange(e.currentTarget.valueAsNumber);
                   setEditing(false);
                 }
@@ -60,6 +70,7 @@ export function PageJumper({
         ) : (
           <button
             type="button"
+            ref={trigger}
             aria-label={`Page ${page} of ${total}, jump to page`}
             className="h-10 w-28 max-w-full truncate rounded-lg hover:bg-muted"
             onClick={() => setEditing(true)}

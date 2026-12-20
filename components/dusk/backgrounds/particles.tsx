@@ -239,10 +239,10 @@ export function Particles({
     };
 
     const resize = () => {
-      const rect = root.getBoundingClientRect();
+      const rect = root;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(1, rect.width);
-      height = Math.max(1, rect.height);
+      width = Math.max(1, rect.clientWidth);
+      height = Math.max(1, rect.clientHeight);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -253,13 +253,13 @@ export function Particles({
     const onMove = (event: PointerEvent) => {
       if (!running) return;
       const rect = root.getBoundingClientRect();
-      pointer.x = event.clientX - rect.left;
-      pointer.y = event.clientY - rect.top;
+      pointer.x = (event.clientX - rect.left) * width / (rect.width || 1);
+      pointer.y = (event.clientY - rect.top) * height / (rect.height || 1);
       pointer.active =
         pointer.x > -reach &&
         pointer.y > -reach &&
-        pointer.x < rect.width + reach &&
-        pointer.y < rect.height + reach;
+        pointer.x < width + reach &&
+        pointer.y < height + reach;
     };
     const onRelease = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") pointer.active = false;

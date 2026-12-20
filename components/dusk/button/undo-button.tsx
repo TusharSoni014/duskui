@@ -13,47 +13,58 @@ export function UndoButton({
   delay?: number;
   label?: string;
 }) {
-  const [pending, setPending] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [action, setAction] = useState<{
+    end: number;
+    duration: number;
+  } | null>(null);
+  const commit = useRef(onCommit);
   const reduced = useReducedMotion();
-  useEffect(() => () => clearTimeout(timer.current), []);
-  function toggle() {
-    if (pending) {
-      clearTimeout(timer.current);
-      setPending(false);
-      return;
-    }
-    setPending(true);
-    timer.current = setTimeout(() => {
-      setPending(false);
-      onCommit();
-    }, delay);
-  }
+  useEffect(() => {
+    commit.current = onCommit;
+  }, [onCommit]);
+  // A hidden Activity can detach effects and restore the same state later.
+  // Reuse the original deadline when it becomes visible again.
+  useEffect(() => {
+    if (!action) return;
+    const handle = setTimeout(
+      () => {
+        setAction(null);
+        commit.current();
+      },
+      Math.max(0, action.end - Date.now()),
+    );
+    return () => clearTimeout(handle);
+  }, [action]);
+
   return (
     <button
       type="button"
-      className="relative inline-grid min-w-32 place-items-center overflow-hidden rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground focus-visible:outline-offset-4 focus-visible:outline-ring"
-      onClick={toggle}
+      data-pending={!!action}
+      onClick={() => {
+        const duration = Number.isFinite(delay) ? Math.max(0, delay) : 5000;
+        setAction(action ? null : { end: Date.now() + duration, duration });
+      }}
+      className="relative inline-grid min-w-32 place-items-center overflow-hidden rounded-xl border border-transparent bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors focus-visible:outline-offset-4 focus-visible:outline-ring data-[pending=true]:border-border data-[pending=true]:bg-card data-[pending=true]:text-card-foreground"
     >
       <span
-        className="col-start-1 row-start-1"
-        style={{ visibility: pending ? "hidden" : "visible" }}
+        aria-hidden={!!action}
+        className="col-start-1 row-start-1 motion-safe:transition-[opacity,translate] aria-[hidden=true]:-translate-y-2 aria-[hidden=true]:opacity-0"
       >
         {label}
       </span>
       <span
-        className="col-start-1 row-start-1 inline-flex items-center gap-2"
-        style={{ visibility: pending ? "visible" : "hidden" }}
+        aria-hidden={!action}
+        className="col-start-1 row-start-1 inline-flex items-center gap-2 motion-safe:transition-[opacity,translate] aria-[hidden=true]:translate-y-2 aria-[hidden=true]:opacity-0"
       >
-        <Undo2 size={16} />
-        Undo
+        <Undo2 size={16} /> Undo
       </span>
-      {pending && !reduced && (
+      {action && !reduced && (
         <motion.span
-          className="absolute inset-x-0 bottom-0 h-1 origin-left bg-primary-foreground/60"
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-1 origin-left bg-primary"
           initial={{ scaleX: 1 }}
           animate={{ scaleX: 0 }}
-          transition={{ duration: delay / 1000, ease: "linear" }}
+          transition={{ duration: action.duration / 1000, ease: "linear" }}
         />
       )}
     </button>

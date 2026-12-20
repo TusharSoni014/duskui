@@ -35,13 +35,15 @@ type ThumbProps = {
   count: number;
   range: number;
   visible: boolean;
+  offset: number;
+  combined?: string;
   label?: string;
   format: (value: number) => string;
   dragging: boolean;
   onFocusChange: (index: number, focused: boolean) => void;
 };
 
-function ValueThumb({ value, index, count, range, visible, label, format, dragging, onFocusChange }: ThumbProps) {
+function ValueThumb({ value, index, count, range, visible, offset, combined, label, format, dragging, onFocusChange }: ThumbProps) {
   const reduceMotion = useReducedMotion() ?? false;
   // The value as a motion value, so its velocity can tilt the bubble without re-rendering.
   const position = useMotionValue(value);
@@ -82,14 +84,14 @@ function ValueThumb({ value, index, count, range, visible, label, format, draggi
       <span
         aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-0 rounded-full border-2 border-primary bg-background shadow-sm",
+          "pointer-events-none absolute inset-0 grid place-items-center rounded-full border-[3px] border-background bg-primary shadow-sm ring-1 ring-primary/80 after:h-1.5 after:w-0.5 after:rounded-full after:bg-primary-foreground/70",
           "transition-[scale,background-color] duration-150 ease-out motion-reduce:transition-none",
-          dragging && "group-focus/thumb:scale-110"
+          dragging && "group-focus/thumb:scale-110 group-focus/thumb:ring-4 group-focus/thumb:ring-primary/20"
         )}
       />
       <AnimatePresence>
         {visible && (
-          <span key="bubble" aria-hidden className="pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2">
+          <span key="bubble" aria-hidden style={{ left: `calc(50% + ${offset}px)` }} className="pointer-events-none absolute bottom-full mb-3 -translate-x-1/2">
             <motion.span
               className="relative flex origin-bottom flex-col items-center"
               style={{ rotate }}
@@ -99,7 +101,7 @@ function ValueThumb({ value, index, count, range, visible, label, format, draggi
               transition={reduceMotion ? { duration: 0.15 } : { type: "spring", duration: 0.25, bounce: 0.1 }}
             >
               <span className="min-w-9 rounded-md bg-foreground px-2 py-1 text-center text-xs font-medium whitespace-nowrap text-background tabular-nums shadow-md">
-                {format(value)}
+                {combined ?? format(value)}
               </span>
               <span className="-mt-1 size-2 rotate-45 rounded-[1px] bg-foreground" />
             </motion.span>
@@ -133,6 +135,7 @@ export function ValueSlider({
   onPointerDown,
   onPointerUp,
   onLostPointerCapture,
+  onPointerCancel,
   ...props
 }: ValueSliderProps) {
   const [internal, setInternal] = React.useState<number[]>(defaultValue ?? [min]);
@@ -153,6 +156,28 @@ export function ValueSlider({
   }, []);
 
   const interacting = hovered || dragging;
+  const track = React.useRef<HTMLSpanElement>(null);
+  const [trackWidth, setTrackWidth] = React.useState(0);
+  React.useEffect(() => {
+    const node = track.current;
+    if (!node) return;
+    const observer = new ResizeObserver(() => setTrackWidth(node.clientWidth));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  // Merge near neighbours into one value label. Clamp the bubble inside
+  // the track's ends without restricting the thumb itself.
+  const span = Math.max(0, trackWidth - 20);
+  const position = (value: number) => span * (value - min) / (max - min || 1);
+  const gap = values.length === 2 ? position(values[1]) - position(values[0]) : Infinity;
+  const combined = gap < 74 ? values.map(formatValue).join(" – ") : undefined;
+  function bubbleOffset(value: number) {
+    const start = position(value);
+    const center = start + (combined ? gap / 2 : 0);
+    const inset = Math.min(span / 2, combined ? 52 : 20);
+    const delta = Math.max(inset, Math.min(span - inset, center)) - start;
+    return (props.dir === "rtl") !== !!props.inverted ? -delta : delta;
+  }
 
   return (
     <SliderPrimitive.Root
@@ -182,13 +207,17 @@ export function ValueSlider({
         onPointerUp?.(event);
         setDragging(false);
       }}
+      onPointerCancel={(event) => {
+        onPointerCancel?.(event);
+        setDragging(false);
+      }}
       onLostPointerCapture={(event) => {
         onLostPointerCapture?.(event);
         setDragging(false);
       }}
       {...props}
     >
-      <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-muted">
+      <SliderPrimitive.Track ref={track} className="relative h-2 w-full grow overflow-hidden rounded-full bg-muted ring-1 ring-inset ring-foreground/5">
         <SliderPrimitive.Range className="absolute h-full rounded-full bg-primary" />
       </SliderPrimitive.Track>
       {values.map((v, index) => (
@@ -201,7 +230,10 @@ export function ValueSlider({
           label={ariaLabel}
           format={formatValue}
           dragging={dragging}
-          visible={!disabled && (showBubble === "always" || interacting || focused.includes(index))}
+          combined={combined}
+          offset={bubbleOffset(v)}
+          visible={!disabled && (!combined || index === 0) &&
+            (showBubble === "always" || interacting || (combined ? focused.length > 0 : focused.includes(index)))}
           onFocusChange={handleFocus}
         />
       ))}

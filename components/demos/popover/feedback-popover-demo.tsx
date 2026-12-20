@@ -6,9 +6,10 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export default function FeedbackPopoverDemo() {
   return (
-    // Reserve room below the button: the panel opens in place, not in a portal.
-    <div className="flex h-64 w-80 items-start justify-start">
+    <div className="flex h-72 w-full max-w-xs items-center justify-center">
       <FeedbackPopover
+        className="flex w-full justify-center"
+        panelClassName="top-1/2 w-full -translate-y-1/2"
         maxLength={280}
         onSubmit={async (message) => {
           await wait(1100);

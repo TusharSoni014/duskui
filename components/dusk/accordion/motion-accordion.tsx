@@ -115,7 +115,7 @@ export function MotionAccordionItem({
         className={cn(
           "relative isolate rounded-xl border border-transparent px-4 last:border",
           "transition-[border-color,background-color] duration-200 ease-out motion-reduce:transition-none",
-          "data-[state=open]:border-white/10 data-[state=open]:bg-white/[0.02]",
+          "data-[state=open]:border-primary/25 data-[state=open]:bg-card",
           className
         )}
         {...props}
@@ -124,7 +124,7 @@ export function MotionAccordionItem({
           <motion.div
             layoutId="motion-accordion-hover"
             aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-white/[0.04]"
+            className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-foreground/[0.05]"
             transition={{ type: "spring", bounce: 0.15, duration: 0.4 }}
           />
         )}
@@ -136,7 +136,7 @@ export function MotionAccordionItem({
 
 /** The item's toggle button (the DuskUI AccordionTrigger with a rotating chevron). */
 export function MotionAccordionTrigger({ className, ...props }: React.ComponentProps<typeof AccordionTrigger>) {
-  return <AccordionTrigger className={cn("text-[0.9375rem]", className)} {...props} />;
+  return <AccordionTrigger className={cn("text-[0.9375rem] data-[state=open]:text-primary", className)} {...props} />;
 }
 
 const panel = (instant: boolean): Variants => ({

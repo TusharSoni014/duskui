@@ -2,6 +2,7 @@ import {
   ComponentDocs,
   type DocConfig,
 } from "@/components/docs/component-docs";
+import Sizes from "@/components/demos/radar-loader/radar-loader-sizes";
 import Demo from "@/components/demos/radar-loader/radar-loader-demo";
 
 const config: DocConfig = {
@@ -19,8 +20,23 @@ const config: DocConfig = {
     source: "components/dusk/loaders/radar-loader.tsx",
     deps: "motion",
   },
+  examples: [
+    {
+      id: "sizes",
+      title: "Indicator sizes",
+      description:
+        "The sweep stays centred at 26, 48 and 72 pixels. Each contact lights up when the beam reaches it.",
+      Demo: Sizes,
+      file: "components/demos/radar-loader/radar-loader-sizes.tsx",
+    },
+  ],
   api: {
     props: [
+      {
+        name: "className",
+        type: "string",
+        description: "Set the sweep and contact color with a text color class.",
+      },
       {
         name: "label",
         type: "string",
@@ -34,7 +50,7 @@ const config: DocConfig = {
       {
         name: "period",
         type: "number",
-        description: "Seconds per cycle. Set to zero for a static indicator.",
+        description: "Seconds per cycle. Set to zero to pause at the current angle.",
       },
     ],
   },

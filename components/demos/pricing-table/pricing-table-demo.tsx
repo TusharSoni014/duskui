@@ -14,7 +14,7 @@ const plans: PricingPlan[] = [
     name: "Pro",
     description: "For freelancers shipping client work.",
     price: { monthly: 19, yearly: 15 },
-    features: ["Unlimited projects", "All 60+ components", "Figma kit", "Priority support"],
+    features: ["Unlimited projects", "Full component library", "Figma kit", "Priority support"],
     cta: { label: "Get Pro" },
     popular: true,
   },

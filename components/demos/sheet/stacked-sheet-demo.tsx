@@ -31,7 +31,13 @@ export default function StackedSheetDemo() {
   return (
     <StackedSheet>
       <StackedSheetTrigger asChild>
-        <Button variant="outline">Account settings</Button>
+        <Button variant="outline" className="group h-auto w-full [&>span]:w-full max-w-xs justify-between gap-3 rounded-2xl bg-card p-4">
+          <span className="grid size-10 place-items-center rounded-full bg-primary/15 font-semibold text-primary">AK</span>
+          <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
+            Alex Kim<span className="text-xs font-normal text-muted-foreground">Account settings</span>
+          </span>
+          <ChevronRight className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+        </Button>
       </StackedSheetTrigger>
       <StackedSheetContent title="Account" description="Open a section — this sheet steps back underneath.">
         <div className="grid gap-2">

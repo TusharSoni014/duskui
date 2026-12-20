@@ -8,7 +8,7 @@ export default function KineticLinkDemo() {
       href="#installation"
       className="text-3xl font-semibold tracking-tight sm:text-5xl"
     >
-      Installation ↘
+      Installation ↘︎
     </KineticLink>
   );
 }

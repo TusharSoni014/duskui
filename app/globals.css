@@ -130,6 +130,11 @@
   display: none;
 }
 
+/* Keep thumbnails legible without shrinking a long list into a miniature page. */
+[data-gallery-preview="expandable-card"] [aria-haspopup="dialog"]:nth-child(n+3) { display: none; }
+[data-gallery-preview="file-tree"] [role="tree"] { max-height: 16rem; overflow: hidden; }
+[data-gallery-preview="popover"] .h-72 { height: auto; }
+
 .preview-grid {
   background-color: var(--background);
   background-image: radial-gradient(circle, color-mix(in srgb, var(--foreground) 8%, transparent) 1px, transparent 1px);

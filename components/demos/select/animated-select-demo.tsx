@@ -14,15 +14,16 @@ import {
 } from "@/components/dusk/select/animated-select";
 
 export default function AnimatedSelectDemo() {
+  const id = React.useId();
   const [region, setRegion] = React.useState("fra1");
 
   return (
     <div className="grid w-full max-w-xs gap-2">
-      <label htmlFor="deploy-region" className="text-sm font-medium">
+      <label htmlFor={id} className="text-sm font-medium">
         Deploy region
       </label>
       <AnimatedSelect value={region} onValueChange={setRegion} name="region">
-        <AnimatedSelectTrigger id="deploy-region">
+        <AnimatedSelectTrigger id={id}>
           <AnimatedSelectValue placeholder="Choose a region" />
         </AnimatedSelectTrigger>
         <AnimatedSelectContent>

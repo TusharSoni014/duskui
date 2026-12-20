@@ -150,6 +150,8 @@ if (origin) {
         /<script\b[^>]*>[\s\S]*?<\/script>/g,
         "",
       );
+      const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+      assert.equal(new Set(ids).size, ids.length, "Duplicate DOM id at " + path);
       const previews = html.match(/aria-label="Preview or code"/g)?.length;
       const code = [...html.matchAll(
         /id="[^"]+-Code-panel"[^>]*>.*?<pre\b[^>]*><code>(.+?)<\/code>/gs,

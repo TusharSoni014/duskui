@@ -10,8 +10,8 @@ export default function CountdownDemo() {
   const [launch] = React.useState(() => Date.now() + 12 * DAY + 7 * 3_600_000 + 42 * 60_000);
 
   return (
-    <div className="flex w-full flex-col items-center rounded-xl border border-border bg-background px-6 py-12 text-center">
-      <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Dusk 2.0 goes live in</h3>
+    <div className="flex w-full flex-col items-center rounded-xl border border-border bg-background px-3 py-9 text-center">
+      <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Next release in</h3>
       <Countdown target={launch} label="Time until launch" className="mt-8" />
     </div>
   );

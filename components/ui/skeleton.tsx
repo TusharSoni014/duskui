@@ -40,7 +40,7 @@ function Skeleton({ className, animation = "shimmer", children, ...props }: Skel
           data-slot="skeleton-shimmer"
           className={cn(
             "pointer-events-none absolute inset-y-0 left-full -z-10 w-full",
-            "bg-linear-to-r from-transparent via-white/[0.07] to-transparent",
+            "bg-linear-to-r from-transparent via-foreground/[0.085] to-transparent",
             "animate-in slide-in-from-left-[200%] repeat-infinite animation-duration-[1.8s] ease-in-out",
             "motion-reduce:hidden"
           )}

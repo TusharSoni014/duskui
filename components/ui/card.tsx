@@ -32,9 +32,9 @@ function Card({ className, asChild = false, interactive = false, ...props }: Car
       className={cn(
         "relative isolate flex flex-col gap-6 rounded-2xl border bg-card py-6 text-card-foreground",
         "shadow-sm inset-shadow-[0_1px_0_#ffffff08]",
-        "transition-[border-color,box-shadow,background-color] duration-150 ease-out motion-reduce:transition-none",
+        "transition-[border-color,box-shadow,background-color,translate,scale] duration-150 ease-out motion-reduce:transition-none",
         interactive && [
-          "outline-none hover:border-primary/40 hover:bg-accent/40 hover:shadow-md",
+          "motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[.99] outline-none hover:border-primary/40 hover:bg-accent/40 hover:shadow-md",
           "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
         ],
         className

@@ -6,10 +6,12 @@ import { Button } from "@/components/ui/button";
 
 function useFakeRequest(ms = 1800) {
   const [loading, setLoading] = React.useState(false);
-  const run = () => {
-    setLoading(true);
-    setTimeout(() => setLoading(false), ms);
-  };
+  React.useEffect(() => {
+    if (!loading) return;
+    const timer = window.setTimeout(() => setLoading(false), ms);
+    return () => window.clearTimeout(timer);
+  }, [loading, ms]);
+  const run = () => setLoading(true);
   return [loading, run] as const;
 }
 

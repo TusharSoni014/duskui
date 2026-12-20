@@ -18,6 +18,7 @@ const comments = [
 ];
 
 export default function ContentLoaderDemo() {
+  const id = React.useId();
   const [loading, setLoading] = React.useState(true);
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -34,8 +35,8 @@ export default function ContentLoaderDemo() {
 
   return (
     <div className="flex w-full max-w-md flex-col items-center gap-4">
-      <section className="w-full rounded-xl border bg-card p-4" aria-labelledby="comments-heading">
-        <h3 id="comments-heading" className="mb-4 flex items-center gap-2 text-sm font-medium">
+      <section className="w-full rounded-xl border bg-card p-4" aria-labelledby={id}>
+        <h3 id={id} className="mb-4 flex items-center gap-2 text-sm font-medium">
           <MessageSquare className="size-4 text-muted-foreground" aria-hidden />
           Comments
         </h3>

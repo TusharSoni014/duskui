@@ -23,8 +23,9 @@ export const readSource = cache(async (relativePath: string) => {
 });
 
 // Copyable examples must not depend on private files from this docs app.
-// Inline the two shared fixtures from their real sources, including their imports.
+// Inline the shared fixtures from their real sources, including their imports.
 const fixtures = [
+  "components/demos/art/landscape.tsx",
   "components/demos/glass-card/glass-backdrop.tsx",
   "components/demos/file-tree/project-files.ts",
 ];
